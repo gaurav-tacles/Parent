@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "@fontsource/buenard/400.css";
+@import "@fontsource/buenard/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/source-code-pro/400.css";
+@import "@fontsource/source-code-pro/500.css";
+
+@theme {
+  /* Color Palette — Unified PARENT Institutional System */
+  --color-warm-ivory: #F5F4F0;
+  --color-pure-white: #FFFFFF;
+  --color-surface: #F5F4F0;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-tinted: #F2F1ED;
+  --color-deep-charcoal: #17191C;
+  --color-ink: #18212B;
+  --color-on-surface: #18212B;
+  --color-on-surface-muted: #626B75;
+  --color-muted: #8D949B;
+  --color-outline: #E5E3DD;
+  --color-outline-strong: #C7C7C3;
+  --color-primary: #17191C;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #39637F;
+  --color-on-secondary: #FFFFFF;
+  --color-ocean: #527B98;
+  --color-ocean-deep: #344B60;
+  --color-ocean-pale: #EAF0F3;
+  --color-accent: #A9875B;
+  --color-accent-bronze: #765931;
+  --color-on-accent-bronze: #FFFFFF;
+  --color-footer-surface: #17191C;
+  --color-on-footer: #F5F4F0;
+  --color-on-footer-muted: #AAABAF;
+
+  /* Typography */
+  --font-display: "Buenard", Georgia, Cambria, "Times New Roman", serif;
+  --font-headline: "Buenard", Georgia, Cambria, "Times New Roman", serif;
+  --font-title: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-label: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing Cadence */
+  --spacing-gutter-xs: 0.25rem;
+  --spacing-gutter-sm: 0.5rem;
+  --spacing-gutter-md: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  --spacing-gutter-xl: 2rem;
+  --spacing-section-sm: 3.5rem;
+  --spacing-section-md: 4.5rem;
+  --spacing-section-lg: 6rem;
+
+  /* Architectural Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 9999px;
+
+  /* Motion Curves */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-globe-transition: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial Typographic Scale */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+}
+
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.text-headline-lg {
+  font-family: var(--font-headline);
+  font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.text-headline-md {
+  font-family: var(--font-headline);
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+.text-headline-sm {
+  font-family: var(--font-headline);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.text-title-lg {
+  font-family: var(--font-title);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+.text-title-md {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.text-body-lg {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+.text-body-md {
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+.text-body-sm {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.text-label-lg {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.text-label-md {
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.text-label-sm {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+}
+
+/* Earth Stage Resilience & Fallback */
+.earth-sphere-stage {
+  touch-action: none;
+  will-change: transform, opacity;
+}
+
+.earth-fallback-atmosphere {
+  box-shadow:
+    0 0 36px rgba(82, 123, 152, 0.24),
+    inset -14px -14px 32px rgba(23, 25, 28, 0.45),
+    inset 8px 8px 20px rgba(162, 204, 236, 0.22);
+}
+
+.earth-fallback-terminator {
+  background: radial-gradient(
+    circle at 28% 35%,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(24, 33, 43, 0.1) 58%,
+    rgba(23, 25, 28, 0.62) 100%
+  );
+}

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/PageIntro.astro';
+import { JoinInquiryComposer } from '@/components/JoinInquiryComposer';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout
+  title="Join Us"
+  description="Collaborate with PARENT — building independent ventures and foundational technology with long-term institutional perspective."
+>
+  <PageIntro
+    eyebrow="Collaboration & Builders"
+    title="An open door for deliberate builders."
+    description="PARENT is assembling foundational teams and research initiatives with people who value clarity, quiet craft, and multi-decade thinking."
+  />
+
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <span class="text-label-sm uppercase text-accent-bronze">What We Value</span>
+        <h2 class="text-headline-lg text-on-surface text-balance">
+          Ownership without organizational noise.
+        </h2>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          Because our ventures start small and focus on concrete technical problems, contributors hold genuine responsibility for architecture, quality, and outcomes.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+          <span class="text-label-sm uppercase text-ocean-deep">01 · Craftsmanship</span>
+          <h3 class="text-title-lg text-on-surface">First-Principles Engineering</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            Builders who care about resilient systems, clean abstractions, and software that remains maintainable years after initial release.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+          <span class="text-label-sm uppercase text-ocean-deep">02 · Judgment</span>
+          <h3 class="text-title-lg text-on-surface">Calm Autonomy</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            Collaborators comfortable working deliberately without constant oversight, balancing independent execution with institutional stewardship.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+          <span class="text-label-sm uppercase text-ocean-deep">03 · Inquiry</span>
+          <h3 class="text-title-lg text-on-surface">Applied Research</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            Practitioners exploring knowledge systems, developer workflows, and dependable technical utilities with real-world utility.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+          <span class="text-label-sm uppercase text-ocean-deep">04 · Continuity</span>
+          <h3 class="text-title-lg text-on-surface">Long-Term Alignment</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            People who prefer steady, compounding progress over hype cycles or short-term attention.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="scroll-mt-24 bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <span class="text-label-sm uppercase text-accent-bronze">Contact</span>
+        <h2 class="text-headline-lg text-on-surface">Start a conversation.</h2>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          We do not run an automated hiring pipeline or publish fabricated open role counts. If our charter resonates with your work, write to us directly.
+        </p>
+        <div class="p-5 bg-surface-elevated border border-outline rounded-sm flex flex-col gap-1.5 mt-2">
+          <span class="text-label-sm uppercase text-on-surface-muted">Configured Organization Address</span>
+          <a
+            href={`mailto:${siteConfig.contactEmail}`}
+            class="font-label text-label-lg text-on-surface hover:text-ocean-deep transition-colors w-fit"
+          >
+            {siteConfig.contactEmail}
+          </a>
+          <span class="font-mono text-[11px] text-on-surface-muted">
+            {siteConfig.contactEmailNote}
+          </span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <JoinInquiryComposer client:load contactEmail={siteConfig.contactEmail} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

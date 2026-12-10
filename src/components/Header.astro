@@ -1,0 +1,172 @@
+---
+import { siteConfig } from '@/config/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+
+<header class="sticky top-0 z-40 bg-surface/96 border-b border-outline">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-6">
+    <a
+      href="/"
+      aria-current={isActive('/') ? 'page' : undefined}
+      class="inline-flex items-center gap-3 text-on-surface hover:text-ocean-deep transition-colors duration-150 ease-out"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+      <span class="font-label text-label-md tracking-[0.16em] uppercase text-on-surface">
+        {siteConfig.name}
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7">
+      {
+        siteConfig.navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'font-label text-label-md py-1.5 border-b transition-colors duration-150 ease-out',
+                active
+                  ? 'text-on-surface border-accent'
+                  : 'text-on-surface-muted border-transparent hover:text-on-surface hover:border-outline-strong',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/join-us#contact"
+        class="hidden sm:inline-flex items-center justify-center bg-surface-elevated text-on-surface border border-outline-strong px-5 py-2 rounded-sm font-label text-label-md transition-colors duration-150 ease-out hover:bg-surface-tinted hover:border-primary"
+      >
+        Contact
+      </a>
+
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 bg-surface-elevated text-on-surface border border-outline rounded-sm transition-colors duration-150 ease-out hover:bg-surface-tinted"
+      >
+        <svg
+          id="mobile-nav-icon-open"
+          class="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg
+          id="mobile-nav-icon-close"
+          class="w-5 h-5 hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Mobile navigation"
+    class="hidden lg:hidden border-t border-outline bg-surface-elevated px-5 sm:px-8 py-5"
+  >
+    <div class="flex flex-col">
+      <a
+        href="/"
+        aria-current={isActive('/') ? 'page' : undefined}
+        class:list={[
+          'font-label text-label-lg py-3 border-b border-outline',
+          isActive('/') ? 'text-on-surface' : 'text-on-surface-muted hover:text-on-surface',
+        ]}
+      >
+        Home
+      </a>
+      {
+        siteConfig.navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'font-label text-label-lg py-3 border-b border-outline',
+                active ? 'text-on-surface' : 'text-on-surface-muted hover:text-on-surface',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href="/join-us#contact"
+        class="mt-4 inline-flex items-center justify-center bg-primary text-on-primary px-5 py-3 rounded-sm font-label text-label-md"
+      >
+        Contact Organization
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-nav-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openIcon = document.getElementById('mobile-nav-icon-open');
+  const closeIcon = document.getElementById('mobile-nav-icon-close');
+
+  if (toggleBtn && drawer) {
+    const setOpen = (open: boolean) => {
+      drawer.classList.toggle('hidden', !open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      openIcon?.classList.toggle('hidden', open);
+      closeIcon?.classList.toggle('hidden', !open);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!currentlyOpen);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

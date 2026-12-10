@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/PageIntro.astro';
+import { NewsroomFeed } from '@/components/NewsroomFeed';
+import { newsDispatches } from '@/data/newsroom';
+---
+
+<BaseLayout
+  title="Newsroom"
+  description="Institutional dispatches, portfolio updates, and official notices from PARENT."
+>
+  <PageIntro
+    eyebrow="Dispatches & Record"
+    title="Newsroom."
+    description="Official organizational updates, charter notes, and milestones across the PARENT developing portfolio."
+  />
+
+  <section class="bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
+      <NewsroomFeed client:load dispatches={newsDispatches} />
+    </div>
+  </section>
+</BaseLayout>

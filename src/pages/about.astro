@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/PageIntro.astro';
+import { perspectiveItems, philosophyPillars } from '@/data/perspective';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout
+  title="About"
+  description="Institutional charter, mandate, and long-term perspective of the PARENT organization."
+>
+  <PageIntro
+    eyebrow="01 · The Organization"
+    title="Designed for permanence in a short-term world."
+    description="PARENT is an emerging global parent organization built to originate, steward, and unite independent ventures with lasting utility."
+  />
+
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-accent-bronze">Institutional Charter</span>
+        <h2 class="text-headline-md text-on-surface">An ambition without borders.</h2>
+      </div>
+
+      <div class="lg:col-span-8 lg:border-l lg:border-outline lg:pl-10 flex flex-col gap-6">
+        <p class="text-body-lg text-on-surface text-pretty">
+          PARENT exists to conceive, support, and guide enduring software and technology ventures from early inquiry through long-term maturity. Rather than optimizing for rapid exits or quarterly narratives, we provide patient governance, engineering rigor, and operational clarity.
+        </p>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          Each venture begins as a focused exploration of a concrete technical or operational problem. We work in small, accountable teams with clear ownership, letting practical utility and craftsmanship compound over decades.
+        </p>
+
+        <div class="mt-4 p-6 bg-surface border border-outline rounded-sm flex flex-col gap-2">
+          <span class="text-label-sm uppercase text-ocean-deep">Temporary Working Identity</span>
+          <p class="text-body-sm text-on-surface-muted text-pretty">
+            {siteConfig.temporaryIdentityNotice} Until the permanent name and corporate charter are formally published, all early projects operate under the PARENT designation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-accent-bronze">02 · Our Perspective</span>
+        <h2 class="text-headline-lg text-on-surface text-balance">
+          Technology as an initial foundation.
+        </h2>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          Software and digital infrastructure offer durable leverage for building useful systems from first principles, while leaving room for future initiatives across disciplines.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 border-t border-outline">
+        {
+          perspectiveItems.map((item) => (
+            <div class="py-6 border-b border-outline grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 text-label-sm text-accent-bronze">{item.index}</span>
+              <div class="col-span-10 flex flex-col gap-1.5">
+                <h3 class="text-title-lg text-on-surface">{item.title}</h3>
+                <p class="text-body-md text-on-surface-muted text-pretty">{item.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
+      <div class="max-w-2xl mb-12 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-accent-bronze">03 · Guiding Principles</span>
+        <h2 class="text-headline-lg text-on-surface">
+          Three standards across every initiative.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-outline pt-10">
+        {
+          philosophyPillars.map((pillar) => (
+            <article class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-3">
+              <span class="text-label-sm uppercase text-ocean-deep">{pillar.label}</span>
+              <h3 class="text-title-lg text-on-surface">{pillar.title}</h3>
+              <p class="text-body-md text-on-surface-muted text-pretty">{pillar.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/PageIntro.astro';
+import { ventures } from '@/data/ventures';
+---
+
+<BaseLayout
+  title="Products"
+  description="Current ventures and projects developed within PARENT: Scarous, DevLead Labs, DEBPTH, and RegexVault."
+>
+  <PageIntro
+    eyebrow="Developing Portfolio"
+    title="Current ventures and projects."
+    description="Active software, engineering, and knowledge initiatives currently developed and stewarded within the PARENT organization."
+  />
+
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-8">
+      {
+        ventures.map((venture) => (
+          <article
+            id={venture.slug}
+            class="scroll-mt-24 border border-outline rounded-sm bg-surface p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+          >
+            <div class="lg:col-span-4 flex flex-col gap-3 lg:border-r lg:border-outline lg:pr-8">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-label-sm text-accent-bronze">{venture.index}</span>
+                <span class="text-label-sm uppercase text-ocean-deep">{venture.status}</span>
+              </div>
+              <h2 class="text-headline-lg text-on-surface">{venture.name}</h2>
+              <span class="text-label-md text-on-surface-muted">{venture.category}</span>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col gap-5">
+              <p class="text-body-lg text-on-surface text-pretty">{venture.summary}</p>
+              <p class="text-body-md text-on-surface-muted text-pretty">{venture.detail}</p>
+
+              <div class="pt-4 border-t border-outline">
+                <span class="text-label-sm uppercase text-on-surface-muted block mb-3">
+                  Primary Focus Areas
+                </span>
+                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {venture.focusAreas.map((area) => (
+                    <li class="px-3.5 py-2.5 bg-surface-elevated border border-outline rounded-sm text-body-sm text-on-surface">
+                      {area}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex flex-col gap-2 max-w-xl">
+        <span class="text-label-sm uppercase text-accent-bronze">Portfolio Stewardship</span>
+        <h2 class="text-headline-md text-on-surface">Interested in collaborating on a venture?</h2>
+        <p class="text-body-md text-on-surface-muted">
+          We welcome thoughtful conversations with engineers, researchers, and builders aligned with long-term craftsmanship.
+        </p>
+      </div>
+      <a
+        href="/join-us"
+        class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors"
+      >
+        Visit Join Us
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,86 @@
+---
+import { siteConfig } from '@/config/site';
+---
+
+<footer class="relative z-30 bg-footer-surface text-on-footer border-t border-outline">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-16 flex flex-col gap-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-on-footer-muted/20">
+      <div class="md:col-span-5 flex flex-col gap-4">
+        <a href="/" class="inline-flex items-center gap-3 w-fit">
+          <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+          <span class="font-label text-label-md tracking-[0.16em] uppercase text-on-footer">
+            {siteConfig.name}
+          </span>
+        </a>
+        <p class="font-body text-body-sm text-on-footer-muted max-w-sm">
+          {siteConfig.temporaryIdentityNotice}
+        </p>
+        <div class="flex flex-col gap-1 pt-1">
+          <a
+            href={`mailto:${siteConfig.contactEmail}`}
+            class="font-label text-label-md text-on-footer hover:text-accent transition-colors duration-150 w-fit"
+          >
+            {siteConfig.contactEmail}
+          </a>
+          <span class="font-mono text-[11px] text-on-footer-muted/80">
+            {siteConfig.contactEmailNote}
+          </span>
+        </div>
+      </div>
+
+      <div class="md:col-span-4 flex flex-col gap-3">
+        <span class="font-label text-label-sm uppercase text-on-footer-muted">Organization</span>
+        <nav aria-label="Footer organization links" class="grid grid-cols-2 gap-y-2.5 gap-x-6">
+          <a href="/" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+            Home
+          </a>
+          <a href="/about" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+            About
+          </a>
+          <a href="/products" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+            Products
+          </a>
+          <a href="/join-us" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+            Join Us
+          </a>
+          <a href="/leadership" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+            Leadership
+          </a>
+          <a href="/newsroom" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+            Newsroom
+          </a>
+          <a href="/faq" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+            FAQ
+          </a>
+        </nav>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col gap-3">
+        <span class="font-label text-label-sm uppercase text-on-footer-muted">Current Portfolio</span>
+        <div class="flex flex-col gap-2.5">
+          <a href="/products#scarous" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors w-fit">
+            Scarous
+          </a>
+          <a href="/products#devlead-labs" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors w-fit">
+            DevLead Labs
+          </a>
+          <a href="/products#debpth" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors w-fit">
+            DEBPTH
+          </a>
+          <a href="/products#regexvault" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors w-fit">
+            RegexVault
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-on-footer-muted">
+      <p class="font-body text-body-sm">
+        © 2026 {siteConfig.name} (Temporary Working Identity). All rights reserved.
+      </p>
+      <p class="font-mono text-[11px] text-on-footer-muted/85">
+        Earth imagery: NASA Visible Earth (Blue Marble &amp; Black Marble)
+      </p>
+    </div>
+  </div>
+</footer>
