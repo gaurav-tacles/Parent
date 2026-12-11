@@ -13,43 +13,73 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
     [items[0]?.id ?? '']: true,
   });
 
-  const categories: CategoryFilter[] = ['All', 'Organization', 'Portfolio', 'Collaboration'];
+  const categories: CategoryFilter[] = [
+    'All',
+    'Organization',
+    'Portfolio',
+    'Collaboration',
+    'Expansion',
+  ];
 
   const filteredItems =
     activeCategory === 'All'
       ? items
       : items.filter((item) => item.category === activeCategory);
 
+  const allOpen =
+    filteredItems.length > 0 && filteredItems.every((item) => Boolean(openIds[item.id]));
+
   const toggleItem = (id: string) => {
     setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const toggleAllVisible = () => {
+    const nextState = !allOpen;
+    setOpenIds((prev) => {
+      const updated = { ...prev };
+      filteredItems.forEach((item) => {
+        updated[item.id] = nextState;
+      });
+      return updated;
+    });
+  };
+
   return (
     <div className="flex flex-col gap-8">
-      <div
-        role="tablist"
-        aria-label="Filter questions by topic"
-        className="flex flex-wrap gap-2 border-b border-outline pb-5"
-      >
-        {categories.map((cat) => {
-          const selected = activeCategory === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-sm font-label text-label-md border transition-colors duration-150 ${
-                selected
-                  ? 'bg-primary text-on-primary border-primary'
-                  : 'bg-surface-elevated text-on-surface-muted border-outline hover:text-on-surface hover:border-outline-strong'
-              }`}
-            >
-              {cat}
-            </button>
-          );
-        })}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-5">
+        <div
+          role="tablist"
+          aria-label="Filter questions by topic"
+          className="flex flex-wrap gap-2"
+        >
+          {categories.map((cat) => {
+            const selected = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 rounded-sm font-label text-label-md border transition-colors duration-150 ${
+                  selected
+                    ? 'bg-primary text-on-primary border-primary'
+                    : 'bg-surface-elevated text-on-surface-muted border-outline hover:text-on-surface hover:border-outline-strong'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={toggleAllVisible}
+          className="px-3.5 py-2 rounded-sm font-label text-label-md border border-outline bg-surface text-on-surface-muted hover:text-on-surface hover:border-outline-strong transition-colors"
+        >
+          {allOpen ? 'Collapse All' : 'Expand All'}
+        </button>
       </div>
 
       <div className="border-t border-outline">

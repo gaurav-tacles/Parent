@@ -8,12 +8,12 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="FAQ"
-  description="Frequently asked questions regarding PARENT's temporary identity, pre-incorporation status, founders, and active initiatives."
+  description="Direct answers on PARENT’s working identity, pre-incorporation status, active initiatives, Scarous, collaboration, and future direction."
 >
   <PageIntro
     eyebrow="Questions & Context"
     title="Frequently asked questions."
-    description="Clear, factual answers regarding the PARENT temporary identity, founding leadership, current initiatives, and technology-first scope."
+    description="Direct, factual answers covering PARENT’s current pre-incorporation status, active initiatives, and long-term scope."
   />
 
   <section class="border-b border-outline bg-surface-elevated">
@@ -42,17 +42,25 @@ import { siteConfig } from '@/config/site';
                 .
               </>
             ) : (
-              'Review our pre-incorporation correspondence notes and introduction composer on the Join Us page.'
+              'Explore upcoming milestones in the Newsroom or prepare an introduction note on Join Us.'
             )
           }
         </p>
       </div>
-      <a
-        href="/join-us#contact"
-        class="inline-flex items-center justify-center px-5 py-2.5 bg-surface-elevated border border-outline-strong rounded-sm font-label text-label-md text-on-surface hover:bg-surface-tinted transition-colors"
-      >
-        Join Us &amp; Contact
-      </a>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/newsroom"
+          class="inline-flex items-center justify-center px-5 py-2.5 bg-surface-elevated border border-outline-strong rounded-sm font-label text-label-md text-on-surface hover:bg-surface-tinted transition-colors"
+        >
+          Newsroom
+        </a>
+        <a
+          href="/join-us#contact"
+          class="inline-flex items-center justify-center px-5 py-2.5 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors"
+        >
+          Join Us
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>

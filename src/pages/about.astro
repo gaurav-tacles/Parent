@@ -1,65 +1,121 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/PageIntro.astro';
-import { perspectiveItems, philosophyPillars } from '@/data/perspective';
+import { ventures, getProductHref } from '@/data/ventures';
+import { philosophyPillars } from '@/data/perspective';
 import { siteConfig } from '@/config/site';
 ---
 
 <BaseLayout
   title="About"
-  description="Charter, pre-incorporation status, founders, and long-term perspective of the PARENT working organization."
+  description="Institutional narrative, pre-incorporation reality, technology-first foundation, and long-term horizon of PARENT."
 >
   <PageIntro
     eyebrow="01 · The Organization"
     title="Designed for permanence in a short-term world."
-    description="PARENT is a temporary working name for an early-stage, pre-incorporation organization originating independent ventures—starting in technology with long-term ambitions across additional industries."
+    description="PARENT is a temporary working identity for a planned parent organization—starting in software and foundational technology while building toward durable initiatives across industries."
   />
 
+  <!-- Why PARENT Exists & What It Is Built to Become -->
   <section class="border-b border-outline bg-surface-elevated">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
       <div class="lg:col-span-4 flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-accent-bronze">Founding Charter</span>
-        <h2 class="text-headline-md text-on-surface">Technology first, built for the long run.</h2>
+        <span class="text-label-sm uppercase text-accent-bronze">Founding Rationale</span>
+        <h2 class="text-headline-md text-on-surface text-balance">
+          A patient framework for independent initiatives.
+        </h2>
       </div>
 
-      <div class="lg:col-span-8 lg:border-l lg:border-outline lg:pl-10 flex flex-col gap-6">
+      <div class="lg:col-span-8 lg:border-l lg:border-outline lg:pl-10 flex flex-col gap-5">
         <p class="text-body-lg text-on-surface text-pretty">
-          Founded by Patel Gaurav with co-founder Rana Jayraj, PARENT exists to originate, steward, and guide enduring ventures from early inquiry through long-term maturity. Rather than chasing rapid hype cycles, the organization prioritizes steady execution, engineering craft, and patient development.
+          Founded by Patel Gaurav with co-founder Rana Jayraj, PARENT is being built to originate, support, and steward independent projects over a multi-decade horizon rather than optimizing for short-term market cycles.
         </p>
         <p class="text-body-md text-on-surface-muted text-pretty">
-          Software and technology form our initial foundation because they allow a focused team to build practical capability from first principles. Over a multi-decade horizon, our longer-term ambition may extend into additional industries as core initiatives prove their value.
+          Modern software ventures are frequently pressured to expand prematurely before core technical utility is proven. PARENT takes the opposite posture: letting small, focused initiatives establish structural reliability and practical usefulness from first principles before taking on broader organizational scale.
         </p>
-
-        <div class="mt-2 p-6 bg-surface border border-outline rounded-sm flex flex-col gap-2">
-          <span class="text-label-sm uppercase text-ocean-deep">Pre-Incorporation Working Identity</span>
-          <p class="text-body-sm text-on-surface-muted text-pretty">
-            {siteConfig.temporaryIdentityNotice} Active initiatives—Scarous (our first planned commercial launch), DevLead Labs, DEBPTH, and RegexVault—currently progress as pre-incorporation projects and initiatives rather than incorporated legal subsidiaries.
-          </p>
-        </div>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          {siteConfig.temporaryIdentityNotice} Permanent entity naming and formal legal incorporation will follow as foundational work matures.
+        </p>
       </div>
     </div>
   </section>
 
+  <!-- Present Reality vs. Long-Term Ambition -->
   <section class="border-b border-outline bg-surface">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-      <div class="lg:col-span-5 flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-accent-bronze">02 · Our Perspective</span>
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 flex flex-col gap-10">
+      <div class="max-w-2xl flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-ocean-deep">02 · Present vs. Horizon</span>
         <h2 class="text-headline-lg text-on-surface text-balance">
-          Technology as an initial foundation.
+          Separating today’s stage from tomorrow’s ambition.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <article class="bg-surface-elevated border border-outline border-l-2 border-l-accent rounded-sm p-7 sm:p-9 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 pb-3 border-b border-outline">
+            <span class="text-label-sm uppercase text-accent-bronze">Present Reality</span>
+            <span class="text-label-sm text-on-surface-muted">Pre-Incorporation</span>
+          </div>
+          <h3 class="text-headline-sm text-on-surface">Technology-First Foundation</h3>
+          <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-muted">
+            <li>Operating under the temporary working identity PARENT prior to formal incorporation.</li>
+            <li>Focused strictly on software, digital infrastructure, workflows, knowledge systems, and developer utilities.</li>
+            <li>Four pre-release initiatives active today, led by Scarous as the first planned commercial launch.</li>
+            <li>No commercial launches, incorporated subsidiaries, or global offices are claimed at this stage.</li>
+          </ul>
+        </article>
+
+        <article class="bg-surface-elevated border border-outline rounded-sm p-7 sm:p-9 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4 pb-3 border-b border-outline">
+            <span class="text-label-sm uppercase text-ocean-deep">Long-Term Horizon</span>
+            <span class="text-label-sm text-on-surface-muted">Multi-Decade</span>
+          </div>
+          <h3 class="text-headline-sm text-on-surface">Cross-Industry Stewardship</h3>
+          <ul class="flex flex-col gap-2.5 text-body-md text-on-surface-muted">
+            <li>Establishing a permanent corporate identity and formal governance structure as ventures mature.</li>
+            <li>Compounding shared engineering rigor, operational clarity, and institutional memory across projects.</li>
+            <li>Preserving the flexibility to expand beyond software into additional industries where disciplined execution creates lasting value.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How Current Initiatives Fit Into the Larger Direction -->
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <span class="text-label-sm uppercase text-accent-bronze">03 · Initiative Architecture</span>
+        <h2 class="text-headline-lg text-on-surface text-balance">
+          How current projects fit the parent charter.
         </h2>
         <p class="text-body-md text-on-surface-muted text-pretty">
-          Digital infrastructure provides durable leverage for building useful systems from first principles, while leaving room for future initiatives across other sectors.
+          Rather than building isolated experiments, each current project tests a foundational discipline—system reliability, engineering clarity, structured knowledge, or pattern precision.
         </p>
+        <a
+          href="/products"
+          class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-1 hover:border-accent w-fit"
+        >
+          <span>Explore Products Overview →</span>
+        </a>
       </div>
 
       <div class="lg:col-span-7 border-t border-outline">
         {
-          perspectiveItems.map((item) => (
-            <div class="py-6 border-b border-outline grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 text-label-sm text-accent-bronze">{item.index}</span>
-              <div class="col-span-10 flex flex-col gap-1.5">
-                <h3 class="text-title-lg text-on-surface">{item.title}</h3>
-                <p class="text-body-md text-on-surface-muted text-pretty">{item.description}</p>
+          ventures.map((v) => (
+            <div class="py-5 border-b border-outline grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 text-label-sm text-accent-bronze">{v.index}</span>
+              <div class="col-span-10 sm:col-span-7 flex flex-col gap-1">
+                <a
+                  href={getProductHref(v.slug)}
+                  class="text-title-lg text-on-surface hover:text-ocean-deep transition-colors w-fit"
+                >
+                  {v.name}
+                </a>
+                <p class="text-body-sm text-on-surface-muted text-pretty">{v.purpose}</p>
+              </div>
+              <div class="col-span-12 sm:col-span-4 sm:text-right">
+                <span class="text-label-sm uppercase text-ocean-deep">{v.status}</span>
               </div>
             </div>
           ))
@@ -68,23 +124,24 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <section class="bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
-      <div class="max-w-2xl mb-12 flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-accent-bronze">03 · Guiding Principles</span>
-        <h2 class="text-headline-lg text-on-surface">
-          Three standards across every initiative.
-        </h2>
+  <!-- Operating Principles -->
+  <section class="bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-accent-bronze">04 · Operating Philosophy</span>
+        <h2 class="text-headline-lg text-on-surface">Three standards across every initiative.</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-outline pt-10">
+      <div class="lg:col-span-8 border-t border-outline">
         {
-          philosophyPillars.map((pillar) => (
-            <article class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-3">
-              <span class="text-label-sm uppercase text-ocean-deep">{pillar.label}</span>
-              <h3 class="text-title-lg text-on-surface">{pillar.title}</h3>
-              <p class="text-body-md text-on-surface-muted text-pretty">{pillar.description}</p>
-            </article>
+          philosophyPillars.map((pillar, idx) => (
+            <div class="py-6 border-b border-outline grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 text-label-sm text-ocean-deep">0{idx + 1}</span>
+              <div class="col-span-10 flex flex-col gap-1.5">
+                <h3 class="text-title-lg text-on-surface">{pillar.title}</h3>
+                <p class="text-body-md text-on-surface-muted text-pretty">{pillar.description}</p>
+              </div>
+            </div>
           ))
         }
       </div>

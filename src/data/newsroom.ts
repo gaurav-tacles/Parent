@@ -1,47 +1,63 @@
-export interface NewsDispatch {
+export type NewsEntryKind =
+  | 'Published Announcement'
+  | 'Editorial Update'
+  | 'Planned Communication';
+
+export interface NewsEntry {
   id: string;
-  date: string;
+  kind: NewsEntryKind;
+  statusLabel: string;
   category: 'Organization' | 'Portfolio';
   title: string;
   summary: string;
   body: string[];
 }
 
-export const newsDispatches: NewsDispatch[] = [
+/**
+ * Verified published external press announcements.
+ * Intentionally empty during pre-incorporation so sample/placeholder dates are never represented as historical announcements.
+ */
+export const publishedAnnouncements: NewsEntry[] = [];
+
+/**
+ * Verified pre-incorporation editorial context and planned communication milestones.
+ */
+export const newsroomRecords: NewsEntry[] = [
   {
-    id: 'establishing-parent-identity',
-    date: '2026-12',
+    id: 'working-identity-baseline',
+    kind: 'Editorial Update',
+    statusLabel: 'Current Pre-Incorporation Baseline',
     category: 'Organization',
-    title: 'Establishing PARENT: A Pre-Incorporation Working Identity',
+    title: 'Operating Under the Temporary Working Identity PARENT',
     summary:
-      'Introducing the temporary working identity PARENT, founded by Patel Gaurav and co-founded by Rana Jayraj, as we build toward formal organization formation.',
+      'PARENT serves as the pre-incorporation working name while Founder Patel Gaurav and Co-founder Rana Jayraj develop initial technology initiatives.',
     body: [
-      'PARENT serves as the temporary working name for an early-stage, pre-incorporation parent organization founded by Patel Gaurav with co-founder Rana Jayraj. Until a permanent name is finalized, our early software and infrastructure initiatives progress under the PARENT working charter.',
-      'Our initial focus is technology—building durable software systems first while preserving a longer-term ambition that may extend into additional industries over time.',
+      'No permanent corporate name, incorporated holding company, or monitored public press inbox has been finalized at this stage.',
+      'This public site documents the organization’s working charter, active initiatives, and pre-release progress transparently without overstated milestones.',
     ],
   },
   {
-    id: 'initial-portfolio-overview',
-    date: '2026-12',
+    id: 'scarous-planned-launch-track',
+    kind: 'Planned Communication',
+    statusLabel: 'Future Milestone · Not Yet Published',
     category: 'Portfolio',
-    title: 'Current Initiatives: Scarous, DevLead Labs, DEBPTH, and RegexVault',
+    title: 'Planned Commercial Release Notice: Scarous',
     summary:
-      'An overview of the four active projects progressing within PARENT, with Scarous designated as the first planned commercial launch.',
+      'Scarous is designated as PARENT’s first planned commercial launch. Formal release notes, technical documentation, and launch timing remain pending.',
     body: [
-      'PARENT’s current initiatives span infrastructure, developer workflows, knowledge systems, and pattern utilities: Scarous, DevLead Labs, DEBPTH, and RegexVault.',
-      'Scarous serves as the first planned commercial launch, establishing architectural reliability and craftsmanship standards alongside ongoing engineering and research work across DevLead Labs, DEBPTH, and RegexVault.',
+      'Updates covering Scarous’s commercial availability, user experience, and verified product specifications will be published here once confirmed.',
     ],
   },
   {
-    id: 'charter-and-stewardship',
-    date: '2026-11',
+    id: 'permanent-identity-formation-notice',
+    kind: 'Planned Communication',
+    statusLabel: 'Future Milestone · Not Yet Published',
     category: 'Organization',
-    title: 'Founding Approach: Technology First, Multi-Industry Horizon',
+    title: 'Permanent Organization Identity & Incorporation Notice',
     summary:
-      'Why our early work begins in software and digital infrastructure before considering broader sectors.',
+      'Formal entity naming, incorporation status, and verified public communication channels will be announced upon completion.',
     body: [
-      'Starting in technology allows disciplined engineering work to compound without premature organizational overhead or overstated institutional claims.',
-      'As individual initiatives validate their practical usefulness, lessons learned will guide both future technology projects and potential expansion into other industries.',
+      'Until that milestone is confirmed, all initiatives—Scarous, DevLead Labs, DEBPTH, and RegexVault—remain pre-incorporation projects.',
     ],
   },
 ];

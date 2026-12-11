@@ -10,13 +10,13 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
   isEmailConfigured,
 }) => {
   const [name, setName] = useState('');
-  const [area, setArea] = useState('Engineering & Systems Architecture');
+  const [area, setArea] = useState('Engineering & Systems');
   const [message, setMessage] = useState('');
   const [copiedDraft, setCopiedDraft] = useState(false);
 
   const formattedSubject = `[PARENT Inquiry] ${area}${name.trim() ? ` — ${name.trim()}` : ''}`;
-  const formattedBody = `Name: ${name.trim() || '(Not provided)'}\nArea of Focus: ${area}\n\nNote:\n${
-    message.trim() || '(Please include your background or area of inquiry.)'
+  const formattedBody = `Name: ${name.trim() || '(Not provided)'}\nArea of Interest: ${area}\n\nNote:\n${
+    message.trim() || '(Please include your background or area of interest.)'
   }`;
 
   const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
@@ -38,12 +38,12 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
   return (
     <div className="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-10 flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="text-label-sm uppercase text-accent-bronze">Inquiry Preparation</span>
+        <span className="text-label-sm uppercase text-accent-bronze">Local Draft Composer</span>
         <h2 className="text-headline-md text-on-surface">Prepare an introduction</h2>
         <p className="text-body-md text-on-surface-muted text-pretty">
           {isEmailConfigured
             ? 'Compose a note below to open your email client addressed to the configured contact address, or copy the draft directly.'
-            : 'PARENT is currently pre-incorporation and no public operational inbox is active yet. You can prepare and copy a structured introduction note below.'}
+            : 'No backend submission or active public inbox is enabled during pre-incorporation. Use this helper to format and copy a clean introduction draft locally.'}
         </p>
       </div>
 
@@ -60,15 +60,16 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-label-md text-on-surface">Area of Focus</span>
+          <span className="text-label-md text-on-surface">Area of Interest</span>
           <select
             value={area}
             onChange={(e) => setArea(e.target.value)}
             className="w-full px-3.5 py-2.5 bg-surface border border-outline-strong rounded-sm text-body-md text-on-surface focus:border-primary focus:outline-none"
           >
-            <option>Engineering &amp; Systems Architecture</option>
+            <option>Engineering &amp; Systems</option>
             <option>Product &amp; Research</option>
-            <option>Initiative Collaboration</option>
+            <option>Interface &amp; Typography</option>
+            <option>Operational Craft</option>
             <option>General Inquiry</option>
           </select>
         </label>
@@ -109,7 +110,7 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
 
         {!isEmailConfigured && (
           <span className="font-mono text-[11px] text-on-surface-muted">
-            Placeholder: {contactEmail} (not an operational inbox)
+            Local-only draft — not transmitted over the network
           </span>
         )}
       </div>

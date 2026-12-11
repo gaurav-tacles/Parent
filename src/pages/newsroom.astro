@@ -2,22 +2,26 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/PageIntro.astro';
 import { NewsroomFeed } from '@/components/NewsroomFeed';
-import { newsDispatches } from '@/data/newsroom';
+import { publishedAnnouncements, newsroomRecords } from '@/data/newsroom';
 ---
 
 <BaseLayout
   title="Newsroom"
-  description="Institutional dispatches, portfolio updates, and official notices from PARENT."
+  description="Pre-incorporation editorial baseline, official announcement record, and planned communications from PARENT."
 >
   <PageIntro
     eyebrow="Dispatches & Record"
     title="Newsroom."
-    description="Official organizational updates, charter notes, and milestones across the PARENT developing portfolio."
+    description="A transparent distinction between verified published announcements, current pre-incorporation editorial context, and planned future communications."
   />
 
   <section class="bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
-      <NewsroomFeed client:load dispatches={newsDispatches} />
+      <NewsroomFeed
+        client:load
+        published={publishedAnnouncements}
+        records={newsroomRecords}
+      />
     </div>
   </section>
 </BaseLayout>

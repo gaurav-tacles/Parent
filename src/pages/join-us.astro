@@ -3,11 +3,38 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/PageIntro.astro';
 import { JoinInquiryComposer } from '@/components/JoinInquiryComposer';
 import { siteConfig } from '@/config/site';
+
+const contributionAreas = [
+  {
+    index: '01',
+    discipline: 'Engineering & Systems',
+    detail:
+      'Builders focused on resilient architecture, predictable runtime behavior, developer tooling, and durable codebases.',
+  },
+  {
+    index: '02',
+    discipline: 'Product & Research',
+    detail:
+      'Practitioners interested in structured knowledge systems, analytical workflows, and problem-first product design.',
+  },
+  {
+    index: '03',
+    discipline: 'Interface & Typography',
+    detail:
+      'Designers who favor calm, restrained, accessible interfaces over visual clutter and short-lived trends.',
+  },
+  {
+    index: '04',
+    discipline: 'Operational Craft',
+    detail:
+      'People thoughtful about documentation, governance clarity, and building dependable institutional habits early.',
+  },
+];
 ---
 
 <BaseLayout
   title="Join Us"
-  description="Collaborate with PARENT — building foundational technology initiatives at an early pre-incorporation stage."
+  description="Collaborate with PARENT — areas of shared interest, pre-incorporation recruitment status, and introduction preparation."
 >
   <PageIntro
     eyebrow="Collaboration & Builders"
@@ -15,65 +42,61 @@ import { siteConfig } from '@/config/site';
     description="PARENT is shaping its early technology initiatives with people who value clarity, quiet craft, and multi-decade thinking."
   />
 
+  <!-- Who May Be Interested & Contribution Areas -->
   <section class="border-b border-outline bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-5 flex flex-col gap-4">
-        <span class="text-label-sm uppercase text-accent-bronze">What We Value</span>
+        <span class="text-label-sm uppercase text-accent-bronze">Areas of Contribution</span>
         <h2 class="text-headline-lg text-on-surface text-balance">
-          Ownership without organizational noise.
+          Disciplines aligned with our early work.
         </h2>
         <p class="text-body-md text-on-surface-muted text-pretty">
-          Because our initiatives start small and focus on concrete technical problems, contributors hold genuine responsibility for architecture, quality, and outcomes.
+          Because PARENT’s initiatives start small and focus on concrete technical and analytical problems, meaningful contributions span engineering, research, design, and steady execution.
         </p>
+
+        <div class="mt-2 p-5 bg-surface border border-outline border-l-2 border-l-accent rounded-sm flex flex-col gap-1.5">
+          <span class="text-label-sm uppercase text-accent-bronze">Recruitment Disclosure</span>
+          <p class="text-body-sm text-on-surface-muted text-pretty">
+            PARENT is pre-incorporation and is not currently advertising open salaried vacancies, formal internships, or active hiring pipelines. This page serves strictly for exploratory dialogue and future alignment.
+          </p>
+        </div>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <span class="text-label-sm uppercase text-ocean-deep">01 · Craftsmanship</span>
-          <h3 class="text-title-lg text-on-surface">First-Principles Engineering</h3>
-          <p class="text-body-md text-on-surface-muted text-pretty">
-            Builders who care about resilient systems, clean abstractions, and software that remains maintainable years after initial release.
-          </p>
-        </div>
-
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <span class="text-label-sm uppercase text-ocean-deep">02 · Judgment</span>
-          <h3 class="text-title-lg text-on-surface">Calm Autonomy</h3>
-          <p class="text-body-md text-on-surface-muted text-pretty">
-            Collaborators comfortable working deliberately without constant oversight, balancing independent execution with shared standards.
-          </p>
-        </div>
-
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <span class="text-label-sm uppercase text-ocean-deep">03 · Inquiry</span>
-          <h3 class="text-title-lg text-on-surface">Applied Research</h3>
-          <p class="text-body-md text-on-surface-muted text-pretty">
-            Practitioners exploring knowledge systems, developer workflows, and dependable technical utilities with real-world value.
-          </p>
-        </div>
-
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <span class="text-label-sm uppercase text-ocean-deep">04 · Continuity</span>
-          <h3 class="text-title-lg text-on-surface">Long-Term Alignment</h3>
-          <p class="text-body-md text-on-surface-muted text-pretty">
-            People who prefer steady, compounding progress over hype cycles or short-term attention.
-          </p>
-        </div>
+      <div class="lg:col-span-7 border-t border-outline">
+        {
+          contributionAreas.map((area) => (
+            <div class="py-6 border-b border-outline grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 text-label-sm text-ocean-deep">{area.index}</span>
+              <div class="col-span-10 flex flex-col gap-1.5">
+                <h3 class="text-title-lg text-on-surface">{area.discipline}</h3>
+                <p class="text-body-md text-on-surface-muted text-pretty">{area.detail}</p>
+              </div>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
+  <!-- Correspondence Process & Honest Channel Status -->
   <section id="contact" class="scroll-mt-24 bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <div class="lg:col-span-5 flex flex-col gap-4">
-        <span class="text-label-sm uppercase text-accent-bronze">Contact Status</span>
-        <h2 class="text-headline-lg text-on-surface">Pre-incorporation correspondence.</h2>
-        <p class="text-body-md text-on-surface-muted text-pretty">
-          We do not run an automated hiring pipeline or publish fabricated open role counts. Formal external email channels are finalized alongside incorporation.
-        </p>
-        <div class="p-5 bg-surface-elevated border border-outline rounded-sm flex flex-col gap-1.5 mt-2">
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="flex flex-col gap-3">
+          <span class="text-label-sm uppercase text-accent-bronze">Correspondence Status</span>
+          <h2 class="text-headline-lg text-on-surface">How expressions of interest work today.</h2>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            {
+              siteConfig.isEmailConfigured
+                ? 'You can prepare an introduction below and open it in your email client addressed to our configured inbox.'
+                : 'No monitored public contact email or social channels have been finalized during this pre-incorporation stage. The form opposite prepares a local introduction note for your own records until an official inbox is published.'
+            }
+          </p>
+        </div>
+
+        <div class="p-5 bg-surface-elevated border border-outline rounded-sm flex flex-col gap-2">
           <span class="text-label-sm uppercase text-on-surface-muted">
-            {siteConfig.isEmailConfigured ? 'Configured Contact Address' : 'Placeholder Contact Field'}
+            {siteConfig.isEmailConfigured ? 'Configured Contact Address' : 'Contact Channel Status'}
           </span>
           {
             siteConfig.isEmailConfigured ? (
@@ -84,7 +107,7 @@ import { siteConfig } from '@/config/site';
                 {siteConfig.contactEmail}
               </a>
             ) : (
-              <span class="font-mono text-body-md text-on-surface">
+              <span class="font-mono text-body-sm text-on-surface">
                 {siteConfig.contactEmail}
               </span>
             )
@@ -92,6 +115,17 @@ import { siteConfig } from '@/config/site';
           <span class="font-mono text-[11px] text-on-surface-muted">
             {siteConfig.contactEmailNote}
           </span>
+        </div>
+
+        <div class="border-t border-outline pt-4 flex flex-col gap-1.5">
+          <span class="text-label-sm uppercase text-ocean-deep">What Happens Next</span>
+          <p class="text-body-sm text-on-surface-muted text-pretty">
+            {
+              siteConfig.isEmailConfigured
+                ? 'Messages sent through your email client are reviewed manually by founding leadership; there is no automated screening.'
+                : 'Because this static site does not collect form submissions or monitor a public inbox yet, preparing a draft here does not transmit data. Once a verified channel is confirmed, it will be announced in the Newsroom.'
+            }
+          </p>
         </div>
       </div>
 

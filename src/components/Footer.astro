@@ -82,13 +82,27 @@ import { siteConfig } from '@/config/site';
       </div>
     </div>
 
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-on-footer-muted">
-      <p class="font-body text-body-sm">
-        © 2026 {siteConfig.name} (Temporary Working Identity). All rights reserved.
-      </p>
-      <p class="font-mono text-[11px] text-on-footer-muted/85">
-        Earth imagery: NASA Visible Earth (Blue Marble &amp; Black Marble)
-      </p>
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 text-on-footer-muted">
+      <div class="flex flex-col gap-1">
+        <p class="font-body text-body-sm">
+          © 2026 {siteConfig.name} (Temporary Working Identity). All rights reserved.
+        </p>
+        <p class="font-mono text-[11px] text-on-footer-muted/85">
+          Earth imagery: NASA Visible Earth (Blue Marble &amp; Black Marble)
+        </p>
+      </div>
+
+      <nav aria-label="Legal and policy links" class="flex flex-wrap items-center gap-5">
+        <a href="/privacy" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors">
+          Privacy Policy
+        </a>
+        <a href="/terms" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors">
+          Terms of Use
+        </a>
+        <a href="/accessibility" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors">
+          Accessibility
+        </a>
+      </nav>
     </div>
   </div>
 </footer>

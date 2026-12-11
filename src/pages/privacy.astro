@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/PageIntro.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Pre-incorporation privacy notice describing the static, non-tracking operation of the PARENT website."
+>
+  <PageIntro
+    eyebrow="Informational Notice"
+    title="Privacy Policy."
+    description="An accurate description of how this pre-incorporation static website operates in your browser."
+  />
+
+  <section class="bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4 flex flex-col gap-2">
+        <span class="text-label-sm uppercase text-accent-bronze">Current Scope</span>
+        <h2 class="text-headline-md text-on-surface">Static site operation.</h2>
+      </div>
+
+      <div class="lg:col-span-8 flex flex-col gap-6 max-w-3xl">
+        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">No Tracking or Backend Collection</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            This website is served as static pages with bundled fonts and local planetary textures. It does not operate user accounts, third-party advertising trackers, behavioral analytics scripts, or backend form-submission databases.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Local Browser Interactions</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            Interactive controls—including the 3D WebGL Earth capability probe, FAQ filters, Newsroom filters, and the Join Us draft composer—execute locally inside your browser. Using the Copy Introduction Draft button writes only to your device clipboard when you explicitly activate it.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Future Legal Review</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            {siteConfig.temporaryIdentityNotice} If future initiatives introduce interactive accounts, operational contact forms, or commercial services, this policy will be reviewed and updated prior to launch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

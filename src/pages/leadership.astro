@@ -7,37 +7,67 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="Leadership"
-  description="Founders, stewardship principles, and pre-incorporation governance notes for PARENT."
+  description="Founder and Co-founder profiles, stewardship responsibilities, and pre-incorporation governance disclosure for PARENT."
 >
   <PageIntro
     eyebrow="Founders & Stewardship"
     title="Leadership grounded in accountability."
-    description="PARENT is led at its pre-incorporation stage by Founder Patel Gaurav and Co-founder Rana Jayraj, guided by long-term stewardship and measured engineering standards."
+    description="PARENT is led at its pre-incorporation stage by Founder Patel Gaurav and Co-founder Rana Jayraj, with direct responsibility across product architecture and engineering execution."
   />
 
+  <!-- Editorial Leadership Profiles -->
   <section class="border-b border-outline bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-      <div class="lg:col-span-5 flex flex-col gap-3">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 flex flex-col gap-12">
+      <div class="max-w-2xl flex flex-col gap-3">
         <span class="text-label-sm uppercase text-accent-bronze">Founding Leadership</span>
         <h2 class="text-headline-lg text-on-surface text-balance">
-          Direct responsibility from inception.
+          Direct stewardship without premature hierarchy.
         </h2>
         <p class="text-body-md text-on-surface-muted text-pretty">
-          During this early pre-incorporation stage, leadership remains hands-on across architecture, product direction, and initiative stewardship without premature corporate layers.
+          Only verified roles and confirmed pre-incorporation responsibilities are published below. No formal board of directors exists at this stage.
         </p>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {
           siteConfig.founders.map((founder) => (
-            <article class="bg-surface border border-outline rounded-sm p-7 sm:p-8 flex flex-col justify-between gap-4">
-              <div class="flex flex-col gap-2">
-                <span class="text-label-sm uppercase text-ocean-deep">{founder.role}</span>
-                <h3 class="text-headline-md text-on-surface">{founder.name}</h3>
+            <article class="bg-surface border border-outline rounded-sm p-7 sm:p-10 flex flex-col justify-between gap-7">
+              <div class="flex flex-col gap-5">
+                <div class="flex items-start justify-between gap-4 pb-5 border-b border-outline">
+                  <div class="flex items-center gap-4">
+                    <div
+                      aria-hidden="true"
+                      class="w-12 h-12 rounded-sm bg-surface-elevated border border-outline-strong flex items-center justify-center font-mono text-label-md text-on-surface"
+                    >
+                      {founder.initials}
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                      <span class="text-label-sm uppercase text-ocean-deep">{founder.role}</span>
+                      <h3 class="text-headline-md text-on-surface">{founder.name}</h3>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-body-lg text-on-surface text-pretty">{founder.focus}</p>
+
+                <div class="flex flex-col gap-2.5">
+                  <span class="text-label-sm uppercase text-accent-bronze">
+                    Confirmed Responsibilities
+                  </span>
+                  <ul class="flex flex-col gap-2 text-body-md text-on-surface-muted">
+                    {founder.verifiedResponsibilities.map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <p class="text-body-md text-on-surface-muted text-pretty">
-                {founder.focus}
-              </p>
+
+              <footer class="pt-4 border-t border-outline">
+                <span class="text-label-sm text-on-surface-muted">{founder.bioNote}</span>
+              </footer>
             </article>
           ))
         }
@@ -45,69 +75,23 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <section class="border-b border-outline bg-surface">
+  <!-- Governance Posture & Pre-Incorporation Notice -->
+  <section class="bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-      <div class="lg:col-span-5 flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-accent-bronze">Stewardship Principles</span>
-        <h2 class="text-headline-lg text-on-surface text-balance">
-          Principles that govern every decision.
-        </h2>
-        <p class="text-body-md text-on-surface-muted text-pretty">
-          Rather than centralizing every detail, PARENT sets shared technical and ethical standards while giving each active initiative clear day-to-day focus.
-        </p>
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-ocean-deep">Governance Posture</span>
+        <h2 class="text-headline-md text-on-surface">Pre-incorporation transparency.</h2>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <article class="bg-surface-elevated border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <span class="text-label-sm uppercase text-accent-bronze">Horizon</span>
-          <h3 class="text-headline-sm text-on-surface">Long-Term Thinking</h3>
-          <p class="text-body-md text-on-surface-muted text-pretty">
-            We evaluate decisions by their relevance ten years from now, choosing durable architecture over transient trends.
-          </p>
-        </article>
-
-        <article class="bg-surface-elevated border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <span class="text-label-sm uppercase text-ocean-deep">Utility</span>
-          <h3 class="text-headline-sm text-on-surface">Building Useful Things</h3>
-          <p class="text-body-md text-on-surface-muted text-pretty">
-            Every initiative must earn its place through genuine practical value, clear purpose, and measurable craftsmanship.
-          </p>
-        </article>
-
-        <article class="bg-surface-elevated border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <span class="text-label-sm uppercase text-accent-bronze">Stewardship</span>
-          <h3 class="text-headline-sm text-on-surface">Responsible Innovation</h3>
-          <p class="text-body-md text-on-surface-muted text-pretty">
-            Progress carries an obligation of care. We design systems with transparency, restraint, and respect for the people who rely on them.
-          </p>
-        </article>
-
-        <article class="bg-surface-elevated border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <span class="text-label-sm uppercase text-ocean-deep">Continuity</span>
-          <h3 class="text-headline-sm text-on-surface">Lasting Value</h3>
-          <p class="text-body-md text-on-surface-muted text-pretty">
-            We compound knowledge across our projects so each new initiative begins from a stronger technical foundation.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-b border-outline bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4 flex flex-col gap-2">
-        <span class="text-label-sm uppercase text-ocean-deep">Organizational Transparency</span>
-        <h2 class="text-headline-md text-on-surface">Pre-Incorporation Notice</h2>
-      </div>
-
-      <div class="lg:col-span-8 bg-surface border border-outline rounded-sm p-7 sm:p-10 flex flex-col gap-4">
+      <div class="lg:col-span-8 bg-surface-elevated border border-outline rounded-sm p-7 sm:p-10 flex flex-col gap-5">
         <p class="text-body-lg text-on-surface text-pretty">
           {siteConfig.temporaryIdentityNotice}
         </p>
         <p class="text-body-md text-on-surface-muted text-pretty">
-          PARENT is currently pre-incorporation and does not operate a formal board of directors or incorporated legal subsidiaries. Formal governance structures and permanent entity details will be published here once organization formation and permanent naming are finalized.
+          PARENT does not currently operate a formal board of directors, incorporated holding entity, or legally established subsidiaries, and private founder ownership arrangements are not published. Formal governance documentation and executive disclosures will be updated here once legal formation and permanent naming are completed.
         </p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-outline">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-5 border-t border-outline">
           {
             philosophyPillars.map((pillar) => (
               <div class="flex flex-col gap-1">

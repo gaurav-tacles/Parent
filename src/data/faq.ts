@@ -1,58 +1,79 @@
 export interface FaqItem {
   id: string;
-  category: 'Organization' | 'Portfolio' | 'Collaboration';
+  category: 'Organization' | 'Portfolio' | 'Collaboration' | 'Expansion';
   question: string;
   answer: string;
 }
 
 export const faqItems: FaqItem[] = [
   {
-    id: 'temporary-identity',
+    id: 'what-is-parent',
     category: 'Organization',
-    question: 'Why is the organization currently named PARENT?',
+    question: 'What is PARENT?',
     answer:
-      'PARENT is a temporary working name used during our early, pre-incorporation stage while the permanent organization name is still being finalized. It describes our intended role: originating, stewarding, and uniting independent initiatives under one roof.',
+      'PARENT is a temporary working name for a planned parent organization founded by Patel Gaurav with co-founder Rana Jayraj. Its goal is to originate, develop, and steward independent initiatives with long-term practical value.',
   },
   {
-    id: 'who-founded-parent',
+    id: 'organizational-status',
     category: 'Organization',
-    question: 'Who is behind PARENT and what stage is it in?',
+    question: 'What is PARENT’s current organizational status?',
     answer:
-      'PARENT was founded by Patel Gaurav with co-founder Rana Jayraj. The organization is currently at an early, pre-incorporation stage, focused on building foundational products and engineering discipline before formal incorporation.',
+      'PARENT is at an early, pre-incorporation stage. Neither the permanent organization name nor a formal incorporated holding entity has been finalized yet.',
   },
   {
-    id: 'technology-and-future-industries',
+    id: 'today-focus',
     category: 'Organization',
-    question: 'Is PARENT limited solely to software and technology?',
+    question: 'What does the organization focus on today?',
     answer:
-      'Technology is PARENT’s initial focus because software and digital infrastructure allow a small, focused team to build durable capabilities from first principles. Over a longer horizon, our ambition may extend into other industries as our foundational initiatives mature.',
+      'Today, PARENT focuses on software, digital infrastructure, engineering workflows, knowledge systems, and developer utilities—building foundational technical capabilities first.',
   },
   {
-    id: 'current-portfolio',
+    id: 'current-initiatives',
     category: 'Portfolio',
-    question: 'Which initiatives are currently active?',
+    question: 'What are the current initiatives under PARENT?',
     answer:
-      'Current initiatives under PARENT include Scarous (our first planned commercial launch), DevLead Labs (applied engineering workflows and leadership tooling), DEBPTH (structured knowledge systems and analytical interfaces), and RegexVault (pattern libraries and developer utilities). These are active projects and initiatives rather than incorporated subsidiaries.',
+      'Current initiatives are Scarous (digital infrastructure), DevLead Labs (applied engineering workflows), DEBPTH (structured knowledge systems), and RegexVault (pattern libraries and developer utilities).',
   },
   {
-    id: 'first-commercial-launch',
+    id: 'relationship-to-initiatives',
     category: 'Portfolio',
-    question: 'Which initiative is planned to launch commercially first?',
+    question: 'What is the relationship between PARENT and these initiatives?',
     answer:
-      'Scarous is the first planned commercial launch within the PARENT portfolio, focused on resilient digital systems and dependable product architecture.',
+      'Scarous, DevLead Labs, DEBPTH, and RegexVault are active pre-incorporation initiatives and projects developed under the PARENT working identity. They are not separately incorporated legal subsidiaries.',
+  },
+  {
+    id: 'scarous-status',
+    category: 'Portfolio',
+    question: 'What is Scarous’s current status and commercial availability?',
+    answer:
+      'Scarous is designated as PARENT’s first planned commercial launch. None of the four initiatives have commercially launched yet; all remain in active pre-release development.',
+  },
+  {
+    id: 'collaboration',
+    category: 'Collaboration',
+    question: 'How can someone express interest in collaborating?',
+    answer:
+      'Visitors can review areas of potential contribution on the Join Us page and prepare a structured introduction note. No live public vacancies are advertised during pre-incorporation, and formal contact channels are still being finalized.',
+  },
+  {
+    id: 'updates',
+    category: 'Collaboration',
+    question: 'Where can someone find updates about PARENT?',
+    answer:
+      'Verified organizational milestones and future public announcements will be published in the Newsroom and on individual initiative pages under Products as they are confirmed.',
+  },
+  {
+    id: 'future-expansion',
+    category: 'Expansion',
+    question: 'How does PARENT approach expansion beyond technology?',
+    answer:
+      'Technology serves as our initial foundation rather than a permanent boundary. As core software initiatives mature and demonstrate real utility, PARENT may explore additional industries where the same engineering and operational discipline applies.',
   },
   {
     id: 'earth-visualization',
     category: 'Organization',
     question: 'Why does the homepage feature an interactive 3D Earth?',
     answer:
-      'The Earth reflects PARENT’s long-term, globally minded perspective—grounded in the physical world rather than abstract startup clichés. It is rendered in real time using Three.js and WebGL with NASA Visible Earth Blue Marble and Black Marble imagery, independent cloud motion, day/night terminator shading, and atmospheric scattering.',
-  },
-  {
-    id: 'getting-in-touch',
-    category: 'Collaboration',
-    question: 'How is contact handled during the pre-incorporation stage?',
-    answer:
-      'Formal communication channels are still being established alongside incorporation planning. Any example address displayed on this site is a configurable placeholder unless explicitly set to a verified operational inbox via environment configuration.',
+      'The Earth reflects a long-term, globally grounded perspective. It is rendered in real time with Three.js and WebGL using public-domain NASA Visible Earth Blue Marble and Black Marble imagery.',
   },
 ];
