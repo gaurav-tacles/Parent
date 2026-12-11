@@ -9,7 +9,7 @@ import { siteConfig } from '@/config/site';
 <BaseLayout title={siteConfig.name} description={siteConfig.description}>
   <EarthGlobe client:load slot="backdrop" />
 
-  <!-- Section 01 — Hero (Left copy & CTAs, Center interactive 3D Earth, Right restrained editorial balance) -->
+  <!-- Section 01 — Hero (Left copy & CTAs, Center interactive 3D Earth, Right restrained editorial specs) -->
   <section
     id="hero"
     aria-label="Hero"
@@ -22,7 +22,7 @@ import { siteConfig } from '@/config/site';
           <div class="inline-flex items-center gap-3">
             <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
             <span class="text-label-sm uppercase text-accent-bronze">
-              Global Parent Organization
+              {siteConfig.stageLabel}
             </span>
           </div>
 
@@ -31,7 +31,7 @@ import { siteConfig } from '@/config/site';
           </h1>
 
           <p class="text-body-lg text-on-surface-muted text-pretty max-w-prose">
-            PARENT develops, stewards, and unites independent ventures, products, and foundational technology with a long-term institutional perspective.
+            PARENT is an early-stage parent organization—beginning in software and foundational technology while building toward long-horizon initiatives across additional industries.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1 sm:pt-2">
@@ -39,7 +39,7 @@ import { siteConfig } from '@/config/site';
               href="/products"
               class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-lg border border-primary hover:bg-ocean-deep hover:border-ocean-deep transition-colors duration-150"
             >
-              <span>Explore Our Ventures</span>
+              <span>Explore Current Initiatives</span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
@@ -50,7 +50,7 @@ import { siteConfig } from '@/config/site';
               href="/about"
               class="inline-flex items-center justify-center gap-2 bg-surface-elevated text-on-surface border border-outline-strong px-6 py-3 rounded-sm font-label text-label-lg hover:bg-surface-tinted hover:border-primary transition-colors duration-150"
             >
-              <span>Discover Our Organization</span>
+              <span>About the Organization</span>
             </a>
           </div>
         </div>
@@ -66,7 +66,7 @@ import { siteConfig } from '@/config/site';
               id="earth-interaction-hint"
               class="text-label-sm text-on-surface-muted transition-opacity duration-200 select-none"
             >
-              Drag globe to explore
+              Drag or use arrow keys to rotate
             </span>
           </div>
         </div>
@@ -93,19 +93,19 @@ import { siteConfig } from '@/config/site';
         <div class="lg:col-span-5 flex flex-col gap-4">
           <div class="inline-flex items-center gap-3">
             <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-            <span class="text-label-sm uppercase text-on-surface-muted">02 · Institution</span>
+            <span class="text-label-sm uppercase text-on-surface-muted">02 · The Organization</span>
           </div>
           <h2 class="text-headline-lg text-on-surface text-balance">
             Designed for permanence in a short-term world.
           </h2>
           <p class="text-body-md text-on-surface-muted text-pretty max-w-md">
-            PARENT is an emerging global parent organization built to originate, steward, and unite independent ventures with lasting utility.
+            PARENT is a temporary working name for a pre-incorporation organization founded by Patel Gaurav and co-founded by Rana Jayraj to originate and steward durable initiatives.
           </p>
           <a
             href="/about"
             class="mt-2 inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-1 hover:border-accent transition-colors w-fit"
           >
-            <span>Read our institutional charter</span>
+            <span>Read our founding charter</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
@@ -115,16 +115,18 @@ import { siteConfig } from '@/config/site';
 
         <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div class="bg-surface/95 border border-outline rounded-sm p-7 sm:p-8 flex flex-col gap-3">
-            <h3 class="text-title-lg text-on-surface">Institutional Structure</h3>
+            <span class="text-label-sm uppercase text-accent-bronze">Origin &amp; Scope</span>
+            <h3 class="text-title-lg text-on-surface">Technology First, Multi-Industry Horizon</h3>
             <p class="text-body-md text-on-surface-muted text-pretty">
-              PARENT conceives, supports, and guides enduring software and technology ventures from early inquiry through maturity with patient governance and clear standards.
+              Software and digital infrastructure serve as our initial focus because they let a lean team build real capability from first principles—laying groundwork for broader industries ahead.
             </p>
           </div>
 
           <div class="bg-surface/95 border border-outline rounded-sm p-7 sm:p-8 flex flex-col gap-3">
-            <h3 class="text-title-lg text-on-surface">How We Build</h3>
+            <span class="text-label-sm uppercase text-ocean-deep">Execution Model</span>
+            <h3 class="text-title-lg text-on-surface">Patient Venture Stewardship</h3>
             <p class="text-body-md text-on-surface-muted text-pretty">
-              Each venture begins as a focused inquiry into a concrete technical or operational problem. Small, disciplined teams hold clear ownership so utility compounds over time.
+              Each project starts as a concrete technical inquiry with clear ownership. Rather than forcing premature scale, we let practical utility and engineering rigor compound deliberately.
             </p>
           </div>
         </div>
@@ -145,7 +147,7 @@ import { siteConfig } from '@/config/site';
             Long-term thinking, executed with discipline.
           </h2>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Technology is our initial foundation, not our boundary. Every initiative is evaluated on its capacity to compound practical value responsibly over time.
+            Technology is our initial foundation, not our permanent boundary. Every initiative is weighed on its ability to deliver real utility over a ten-year horizon.
           </p>
         </div>
 
@@ -166,22 +168,22 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <!-- Section 04 — Current Ventures & Projects -->
+  <!-- Section 04 — Portfolio / Current Initiatives -->
   <section id="ventures" class="relative z-20 border-b border-outline bg-surface-elevated/84">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline pb-8 mb-10 md:mb-12">
         <div class="flex flex-col gap-3">
           <div class="inline-flex items-center gap-3">
             <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-            <span class="text-label-sm uppercase text-on-surface-muted">04 · Developing Portfolio</span>
+            <span class="text-label-sm uppercase text-on-surface-muted">04 · Current Initiatives</span>
           </div>
           <h2 class="text-headline-lg text-on-surface">
-            Current ventures and projects.
+            Active projects and ventures.
           </h2>
         </div>
 
-        <p class="text-body-sm text-on-surface-muted max-w-xs md:text-right">
-          Active initiatives currently developed and stewarded within the PARENT organization.
+        <p class="text-body-sm text-on-surface-muted max-w-sm md:text-right">
+          Four pre-incorporation initiatives progressing under PARENT—led by Scarous as our first planned commercial launch.
         </p>
       </div>
 
@@ -206,12 +208,20 @@ import { siteConfig } from '@/config/site';
                 </header>
 
                 <h3 class="text-headline-md text-on-surface mb-3">{venture.name}</h3>
-                <p class="text-body-md text-on-surface-muted mb-8 text-pretty max-w-xl">
+                <p class="text-body-md text-on-surface-muted mb-6 text-pretty max-w-xl">
                   {venture.summary}
                 </p>
+
+                <ul class="flex flex-wrap gap-2 mb-8" aria-label={`${venture.name} focus areas`}>
+                  {venture.focusAreas.map((area) => (
+                    <li class="px-2.5 py-1 bg-surface-tinted/80 border border-outline rounded-xs text-[12px] font-label text-on-surface-muted">
+                      {area}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <footer class="pt-4 border-t border-outline flex items-center justify-between">
+              <footer class="pt-4 border-t border-outline flex flex-wrap items-center justify-between gap-3">
                 <a
                   href={`/products#${venture.slug}`}
                   class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-0.5 hover:border-accent hover:text-ocean-deep transition-colors"
@@ -231,14 +241,14 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <!-- Section 05 — Philosophy -->
+  <!-- Section 05 — Philosophy & Operating Principles -->
   <section id="philosophy" class="relative z-20 border-b border-outline bg-surface/82">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="max-w-2xl flex flex-col gap-3">
           <div class="inline-flex items-center gap-3">
             <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-            <span class="text-label-sm uppercase text-on-surface-muted">05 · Philosophy</span>
+            <span class="text-label-sm uppercase text-on-surface-muted">05 · Philosophy &amp; Operating Principles</span>
           </div>
           <h2 class="text-headline-lg text-on-surface text-balance">
             Built with intention. Governed for endurance.
@@ -248,7 +258,7 @@ import { siteConfig } from '@/config/site';
           href="/leadership"
           class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-1 hover:border-accent transition-colors w-fit"
         >
-          <span>Leadership &amp; Stewardship</span>
+          <span>Founders &amp; Stewardship</span>
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
@@ -289,10 +299,10 @@ import { siteConfig } from '@/config/site';
 
         <div class="lg:col-span-7 flex flex-col gap-5">
           <p class="text-body-lg text-on-surface text-pretty max-w-prose">
-            The challenges worth solving rarely belong to a single market or discipline. Our perspective is shaped by the conviction that thoughtful software and principled institutions can connect diverse communities without unnecessary complexity.
+            The problems worth solving rarely belong to a single market or discipline. Our perspective starts with software and technical systems built cleanly enough to serve people across borders without unnecessary complexity.
           </p>
           <p class="text-body-md text-on-surface-muted text-pretty max-w-prose">
-            As our ventures mature, we aim to build across borders with respect for local context and a shared commitment to clarity.
+            As our initial ventures mature toward formal organization formation, we aim to carry the same engineering rigor into new industries when real-world opportunity calls for it.
           </p>
         </div>
       </div>

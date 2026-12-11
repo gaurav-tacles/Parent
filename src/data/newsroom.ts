@@ -12,36 +12,36 @@ export const newsDispatches: NewsDispatch[] = [
     id: 'establishing-parent-identity',
     date: '2026-12',
     category: 'Organization',
-    title: 'Establishing PARENT: A Working Identity for Long-Horizon Venture Stewardship',
+    title: 'Establishing PARENT: A Pre-Incorporation Working Identity',
     summary:
-      'Introducing the temporary working identity PARENT and the institutional framework guiding our early software and infrastructure initiatives.',
+      'Introducing the temporary working identity PARENT, founded by Patel Gaurav and co-founded by Rana Jayraj, as we build toward formal organization formation.',
     body: [
-      'PARENT serves as the temporary working name for an emerging global parent organization dedicated to originating, building, and stewarding independent ventures over a multi-decade horizon.',
-      'Our founding premise is straightforward: enduring technology and useful products require patience, clear ownership, and architectural discipline. Until a permanent organization name is finalized, all public communications and early initiatives operate under the PARENT working charter.',
+      'PARENT serves as the temporary working name for an early-stage, pre-incorporation parent organization founded by Patel Gaurav with co-founder Rana Jayraj. Until a permanent name is finalized, our early software and infrastructure initiatives progress under the PARENT working charter.',
+      'Our initial focus is technology—building durable software systems first while preserving a longer-term ambition that may extend into additional industries over time.',
     ],
   },
   {
     id: 'initial-portfolio-overview',
     date: '2026-12',
     category: 'Portfolio',
-    title: 'Developing Portfolio: Scarous, DevLead Labs, DEBPTH, and RegexVault',
+    title: 'Current Initiatives: Scarous, DevLead Labs, DEBPTH, and RegexVault',
     summary:
-      'An overview of the four active ventures and engineering projects currently progressing inside the organization.',
+      'An overview of the four active projects progressing within PARENT, with Scarous designated as the first planned commercial launch.',
     body: [
-      'PARENT’s initial portfolio spans four focused initiatives across software infrastructure, developer tooling, and knowledge systems: Scarous, DevLead Labs, DEBPTH, and RegexVault.',
-      'Each initiative addresses a distinct technical problem with an emphasis on calm interfaces, dependable architecture, and measurable practical utility.',
+      'PARENT’s current initiatives span infrastructure, developer workflows, knowledge systems, and pattern utilities: Scarous, DevLead Labs, DEBPTH, and RegexVault.',
+      'Scarous serves as the first planned commercial launch, establishing architectural reliability and craftsmanship standards alongside ongoing engineering and research work across DevLead Labs, DEBPTH, and RegexVault.',
     ],
   },
   {
     id: 'charter-and-stewardship',
     date: '2026-11',
     category: 'Organization',
-    title: 'Guiding Principles: Technology as an Initial Foundation',
+    title: 'Founding Approach: Technology First, Multi-Industry Horizon',
     summary:
-      'Why our early focus begins with software and digital infrastructure while preserving room for broader institutional growth.',
+      'Why our early work begins in software and digital infrastructure before considering broader sectors.',
     body: [
-      'Software and digital infrastructure allow small, disciplined teams to build enduring capabilities from first principles without premature organizational complexity.',
-      'As each venture demonstrates real utility, knowledge and engineering standards compound across the organization—establishing the basis for future initiatives.',
+      'Starting in technology allows disciplined engineering work to compound without premature organizational overhead or overstated institutional claims.',
+      'As individual initiatives validate their practical usefulness, lessons learned will guide both future technology projects and potential expansion into other industries.',
     ],
   },
 ];

@@ -8,12 +8,12 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="FAQ"
-  description="Frequently asked questions regarding PARENT's temporary identity, venture structure, and active portfolio."
+  description="Frequently asked questions regarding PARENT's temporary identity, pre-incorporation status, founders, and active initiatives."
 >
   <PageIntro
     eyebrow="Questions & Context"
     title="Frequently asked questions."
-    description="Clear, factual answers regarding the PARENT working organization, current ventures, and long-term governance approach."
+    description="Clear, factual answers regarding the PARENT temporary identity, founding leadership, current initiatives, and technology-first scope."
   />
 
   <section class="border-b border-outline bg-surface-elevated">
@@ -27,23 +27,31 @@ import { siteConfig } from '@/config/site';
   <section class="bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
       <div class="flex flex-col gap-1.5">
-        <span class="text-label-sm uppercase text-accent-bronze">Additional Inquiries</span>
+        <span class="text-label-sm uppercase text-accent-bronze">Additional Context</span>
         <p class="text-body-md text-on-surface">
-          Need information not covered above? Write to{' '}
-          <a
-            href={`mailto:${siteConfig.contactEmail}`}
-            class="underline decoration-outline-strong underline-offset-4 hover:decoration-accent"
-          >
-            {siteConfig.contactEmail}
-          </a>
-          .
+          {
+            siteConfig.isEmailConfigured ? (
+              <>
+                Need information not covered above? Write to{' '}
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  class="underline decoration-outline-strong underline-offset-4 hover:decoration-accent"
+                >
+                  {siteConfig.contactEmail}
+                </a>
+                .
+              </>
+            ) : (
+              'Review our pre-incorporation correspondence notes and introduction composer on the Join Us page.'
+            )
+          }
         </p>
       </div>
       <a
         href="/join-us#contact"
         class="inline-flex items-center justify-center px-5 py-2.5 bg-surface-elevated border border-outline-strong rounded-sm font-label text-label-md text-on-surface hover:bg-surface-tinted transition-colors"
       >
-        Contact Page
+        Join Us &amp; Contact
       </a>
     </div>
   </section>

@@ -7,12 +7,12 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="Join Us"
-  description="Collaborate with PARENT — building independent ventures and foundational technology with long-term institutional perspective."
+  description="Collaborate with PARENT — building foundational technology initiatives at an early pre-incorporation stage."
 >
   <PageIntro
     eyebrow="Collaboration & Builders"
     title="An open door for deliberate builders."
-    description="PARENT is assembling foundational teams and research initiatives with people who value clarity, quiet craft, and multi-decade thinking."
+    description="PARENT is shaping its early technology initiatives with people who value clarity, quiet craft, and multi-decade thinking."
   />
 
   <section class="border-b border-outline bg-surface-elevated">
@@ -23,7 +23,7 @@ import { siteConfig } from '@/config/site';
           Ownership without organizational noise.
         </h2>
         <p class="text-body-md text-on-surface-muted text-pretty">
-          Because our ventures start small and focus on concrete technical problems, contributors hold genuine responsibility for architecture, quality, and outcomes.
+          Because our initiatives start small and focus on concrete technical problems, contributors hold genuine responsibility for architecture, quality, and outcomes.
         </p>
       </div>
 
@@ -40,7 +40,7 @@ import { siteConfig } from '@/config/site';
           <span class="text-label-sm uppercase text-ocean-deep">02 · Judgment</span>
           <h3 class="text-title-lg text-on-surface">Calm Autonomy</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Collaborators comfortable working deliberately without constant oversight, balancing independent execution with institutional stewardship.
+            Collaborators comfortable working deliberately without constant oversight, balancing independent execution with shared standards.
           </p>
         </div>
 
@@ -48,7 +48,7 @@ import { siteConfig } from '@/config/site';
           <span class="text-label-sm uppercase text-ocean-deep">03 · Inquiry</span>
           <h3 class="text-title-lg text-on-surface">Applied Research</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Practitioners exploring knowledge systems, developer workflows, and dependable technical utilities with real-world utility.
+            Practitioners exploring knowledge systems, developer workflows, and dependable technical utilities with real-world value.
           </p>
         </div>
 
@@ -66,19 +66,29 @@ import { siteConfig } from '@/config/site';
   <section id="contact" class="scroll-mt-24 bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-5 flex flex-col gap-4">
-        <span class="text-label-sm uppercase text-accent-bronze">Contact</span>
-        <h2 class="text-headline-lg text-on-surface">Start a conversation.</h2>
+        <span class="text-label-sm uppercase text-accent-bronze">Contact Status</span>
+        <h2 class="text-headline-lg text-on-surface">Pre-incorporation correspondence.</h2>
         <p class="text-body-md text-on-surface-muted text-pretty">
-          We do not run an automated hiring pipeline or publish fabricated open role counts. If our charter resonates with your work, write to us directly.
+          We do not run an automated hiring pipeline or publish fabricated open role counts. Formal external email channels are finalized alongside incorporation.
         </p>
         <div class="p-5 bg-surface-elevated border border-outline rounded-sm flex flex-col gap-1.5 mt-2">
-          <span class="text-label-sm uppercase text-on-surface-muted">Configured Organization Address</span>
-          <a
-            href={`mailto:${siteConfig.contactEmail}`}
-            class="font-label text-label-lg text-on-surface hover:text-ocean-deep transition-colors w-fit"
-          >
-            {siteConfig.contactEmail}
-          </a>
+          <span class="text-label-sm uppercase text-on-surface-muted">
+            {siteConfig.isEmailConfigured ? 'Configured Contact Address' : 'Placeholder Contact Field'}
+          </span>
+          {
+            siteConfig.isEmailConfigured ? (
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                class="font-label text-label-lg text-on-surface hover:text-ocean-deep transition-colors w-fit"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            ) : (
+              <span class="font-mono text-body-md text-on-surface">
+                {siteConfig.contactEmail}
+              </span>
+            )
+          }
           <span class="font-mono text-[11px] text-on-surface-muted">
             {siteConfig.contactEmailNote}
           </span>
@@ -86,7 +96,11 @@ import { siteConfig } from '@/config/site';
       </div>
 
       <div class="lg:col-span-7">
-        <JoinInquiryComposer client:load contactEmail={siteConfig.contactEmail} />
+        <JoinInquiryComposer
+          client:load
+          contactEmail={siteConfig.contactEmail}
+          isEmailConfigured={siteConfig.isEmailConfigured}
+        />
       </div>
     </div>
   </section>

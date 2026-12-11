@@ -16,13 +16,21 @@ import { siteConfig } from '@/config/site';
           {siteConfig.temporaryIdentityNotice}
         </p>
         <div class="flex flex-col gap-1 pt-1">
-          <a
-            href={`mailto:${siteConfig.contactEmail}`}
-            class="font-label text-label-md text-on-footer hover:text-accent transition-colors duration-150 w-fit"
-          >
-            {siteConfig.contactEmail}
-          </a>
-          <span class="font-mono text-[11px] text-on-footer-muted/80">
+          {
+            siteConfig.isEmailConfigured ? (
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                class="font-label text-label-md text-on-footer hover:text-accent transition-colors duration-150 w-fit"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            ) : (
+              <span class="font-mono text-body-sm text-on-footer/90">
+                {siteConfig.contactEmail}
+              </span>
+            )
+          }
+          <span class="font-mono text-[11px] text-on-footer-muted/85">
             {siteConfig.contactEmailNote}
           </span>
         </div>

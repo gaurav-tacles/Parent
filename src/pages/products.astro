@@ -6,12 +6,12 @@ import { ventures } from '@/data/ventures';
 
 <BaseLayout
   title="Products"
-  description="Current ventures and projects developed within PARENT: Scarous, DevLead Labs, DEBPTH, and RegexVault."
+  description="Current technology initiatives under PARENT: Scarous (first planned commercial launch), DevLead Labs, DEBPTH, and RegexVault."
 >
   <PageIntro
-    eyebrow="Developing Portfolio"
+    eyebrow="Current Initiatives"
     title="Current ventures and projects."
-    description="Active software, engineering, and knowledge initiatives currently developed and stewarded within the PARENT organization."
+    description="Active pre-incorporation initiatives developed within PARENT’s initial technology focus, led by Scarous as our first planned commercial launch."
   />
 
   <section class="border-b border-outline bg-surface-elevated">
@@ -29,6 +29,7 @@ import { ventures } from '@/data/ventures';
               </div>
               <h2 class="text-headline-lg text-on-surface">{venture.name}</h2>
               <span class="text-label-md text-on-surface-muted">{venture.category}</span>
+              <span class="text-body-sm text-on-surface-muted">{venture.launchNote}</span>
             </div>
 
             <div class="lg:col-span-8 flex flex-col gap-5">
@@ -57,10 +58,10 @@ import { ventures } from '@/data/ventures';
   <section class="bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div class="flex flex-col gap-2 max-w-xl">
-        <span class="text-label-sm uppercase text-accent-bronze">Portfolio Stewardship</span>
-        <h2 class="text-headline-md text-on-surface">Interested in collaborating on a venture?</h2>
+        <span class="text-label-sm uppercase text-accent-bronze">Initiative Stewardship</span>
+        <h2 class="text-headline-md text-on-surface">Interested in collaborating on an initiative?</h2>
         <p class="text-body-md text-on-surface-muted">
-          We welcome thoughtful conversations with engineers, researchers, and builders aligned with long-term craftsmanship.
+          Learn how we work and prepare an introduction on our Join Us page.
         </p>
       </div>
       <a

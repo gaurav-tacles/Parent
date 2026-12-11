@@ -1,6 +1,6 @@
 # PARENT Website — Production Implementation
 
-Production website for **PARENT** (temporary working identity for a future global parent organization), combining both Stitch institutional designs with a genuinely rendered, photorealistic, interactive Three.js WebGL 3D Earth.
+Production website for **PARENT** (temporary working identity for a pre-incorporation parent organization founded by Patel Gaurav and co-founded by Rana Jayraj), combining both Stitch institutional designs with a genuinely rendered, photorealistic, interactive Three.js WebGL 3D Earth.
 
 ## Technology Stack
 
@@ -28,7 +28,7 @@ The organization's contact email is configurable via environment variable:
 PUBLIC_CONTACT_EMAIL=your-address@example.org
 ```
 
-If unset, it defaults to the configurable placeholder `contact@parent-org.example` defined in `src/config/site.ts`.
+If unset, it defaults to the unverified placeholder `contact@parent-org.example` defined in `src/config/site.ts`, which is explicitly labeled in the UI as a placeholder rather than an active operational inbox.
 
 ## Local Development & Build
 

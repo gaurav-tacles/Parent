@@ -4,6 +4,7 @@ export interface Venture {
   name: string;
   status: string;
   category: string;
+  launchNote: string;
   summary: string;
   detail: string;
   focusAreas: string[];
@@ -16,16 +17,17 @@ export const ventures: Venture[] = [
     slug: 'scarous',
     index: '01',
     name: 'Scarous',
-    status: 'Active Venture',
+    status: 'First Planned Commercial Launch',
     category: 'Digital Infrastructure',
+    launchNote: 'Primary commercial release track',
     summary:
-      'An ongoing venture exploring resilient digital systems, foundational digital infrastructure, and disciplined product architecture built for long-horizon reliability.',
+      'PARENT’s first planned commercial launch, focused on resilient digital systems, foundational infrastructure, and disciplined product architecture built for long-horizon reliability.',
     detail:
-      'Scarous investigates how core software infrastructure can remain legible, durable, and dependable across changing technical environments. Its work centers on structural soundness, predictable operational behavior, and architecture designed for multi-year stewardship rather than short-term iteration.',
+      'Scarous investigates how core software infrastructure can remain legible, durable, and dependable across changing technical environments. As the organization’s first planned commercial launch, it sets the engineering and product-quality standard for subsequent initiatives.',
     focusAreas: [
       'Resilient digital systems',
       'Foundational product architecture',
-      'Dependable operational foundations',
+      'Dependable operational reliability',
     ],
     featuredSpan: 'wide',
     surfaceVariant: 'ivory',
@@ -34,12 +36,13 @@ export const ventures: Venture[] = [
     slug: 'devlead-labs',
     index: '02',
     name: 'DevLead Labs',
-    status: 'Engineering Project',
+    status: 'Engineering Initiative',
     category: 'Engineering Workflows',
+    launchNote: 'Applied engineering & tooling',
     summary:
       'An applied engineering project focused on practical developer workflows, technical leadership tooling, and engineering decision clarity.',
     detail:
-      'DevLead Labs examines the daily craft of software engineering and technical leadership. By studying how engineering teams reason through architecture, maintain quality, and coordinate complex deliverables, it builds practical tools that favor clarity and utility over procedural noise.',
+      'DevLead Labs examines the daily craft of software engineering and technical coordination. By studying how engineering teams reason through architecture, maintain quality, and manage complex work, it develops practical tools that favor clarity over procedural noise.',
     focusAreas: [
       'Practical developer workflows',
       'Technical leadership tooling',
@@ -52,8 +55,9 @@ export const ventures: Venture[] = [
     slug: 'debpth',
     index: '03',
     name: 'DEBPTH',
-    status: 'Research Venture',
+    status: 'Research Initiative',
     category: 'Knowledge Systems',
+    launchNote: 'Structured analysis & interfaces',
     summary:
       'A dedicated initiative examining foundational technology, structured knowledge systems, analytical depth, and calm interfaces for complex information.',
     detail:
@@ -70,8 +74,9 @@ export const ventures: Venture[] = [
     slug: 'regexvault',
     index: '04',
     name: 'RegexVault',
-    status: 'Utility Project',
+    status: 'Utility Initiative',
     category: 'Developer Utilities',
+    launchNote: 'Pattern libraries & validation',
     summary:
       'A focused software project dedicated to structured pattern libraries, pattern validation, developer documentation, and reliable text-processing primitives.',
     detail:

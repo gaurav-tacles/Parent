@@ -43,20 +43,23 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     let disposed = false;
     let rafId = 0;
     let renderer: THREE.WebGLRenderer | null = null;
+    let camera: THREE.PerspectiveCamera | null = null;
     let isDragging = false;
     let inBackgroundState = false;
     let isTabVisible = !document.hidden;
     let resumeTimeout: number | null = null;
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionQuery =
+      typeof window !== 'undefined'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+    let prefersReducedMotion = Boolean(motionQuery?.matches);
 
     // Default metrics before corridor measurement
     let metrics: CorridorMetrics = {
       centerX: window.innerWidth / 2,
       docCenterY: Math.min(window.innerHeight * 0.48, 380),
-      size: window.innerWidth < 768 ? 270 : window.innerWidth < 1200 ? 350 : 430,
+      size: window.innerWidth < 768 ? 256 : window.innerWidth < 1200 ? 350 : 410,
     };
 
     const measureCorridor = () => {
@@ -84,7 +87,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       stage.style.width = `${metrics.size}px`;
       stage.style.height = `${metrics.size}px`;
 
-      if (renderer) {
+      if (renderer && camera) {
         camera.aspect = 1;
         camera.updateProjectionMatrix();
         renderer.setSize(metrics.size, metrics.size, false);
@@ -125,11 +128,15 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         inBackgroundState = shouldDisablePointer;
         setInBackground(shouldDisablePointer);
         stage.style.pointerEvents = shouldDisablePointer ? 'none' : 'auto';
+        stage.style.touchAction = shouldDisablePointer ? 'auto' : 'none';
         if (shouldDisablePointer) {
           isDragging = false;
-          updateHint('Drag globe to explore', false);
+          if (document.activeElement === stage) {
+            stage.blur();
+          }
+          updateHint('Drag or use arrow keys to rotate', false);
         } else {
-          updateHint('Drag globe to explore', true);
+          updateHint('Drag or use arrow keys to rotate', true);
         }
       }
     };
@@ -139,6 +146,33 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       setFallbackActive(true);
     };
 
+    const attachFallbackMode = () => {
+      measureCorridor();
+      updateScrollTransform();
+      activateFallback();
+
+      const onFallbackResize = () => {
+        measureCorridor();
+        updateScrollTransform();
+      };
+      const corridorEl = document.getElementById(corridorId);
+      const ro =
+        typeof ResizeObserver !== 'undefined' && corridorEl
+          ? new ResizeObserver(onFallbackResize)
+          : null;
+      if (ro && corridorEl) ro.observe(corridorEl);
+
+      window.addEventListener('scroll', updateScrollTransform, { passive: true });
+      window.addEventListener('resize', onFallbackResize, { passive: true });
+
+      return () => {
+        disposed = true;
+        ro?.disconnect();
+        window.removeEventListener('scroll', updateScrollTransform);
+        window.removeEventListener('resize', onFallbackResize);
+      };
+    };
+
     // Probe WebGL2/WebGL support before instantiating Three.js to avoid noisy internal console errors
     const probeCanvas = document.createElement('canvas');
     const probeGl =
@@ -146,20 +180,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       probeCanvas.getContext('webgl', { alpha: true });
 
     if (!probeGl) {
-      measureCorridor();
-      updateScrollTransform();
-      activateFallback();
-      const onFallbackResize = () => {
-        measureCorridor();
-        updateScrollTransform();
-      };
-      window.addEventListener('scroll', updateScrollTransform, { passive: true });
-      window.addEventListener('resize', onFallbackResize);
-      return () => {
-        disposed = true;
-        window.removeEventListener('scroll', updateScrollTransform);
-        window.removeEventListener('resize', onFallbackResize);
-      };
+      return attachFallbackMode();
     }
 
     // Initialize WebGL renderer with resilient error handling
@@ -170,21 +191,11 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         powerPreference: 'high-performance',
       });
     } catch {
-      measureCorridor();
-      updateScrollTransform();
-      activateFallback();
-      window.addEventListener('scroll', updateScrollTransform, { passive: true });
-      window.addEventListener('resize', () => {
-        measureCorridor();
-        updateScrollTransform();
-      });
-      return () => {
-        disposed = true;
-      };
+      return attachFallbackMode();
     }
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
+    camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
     camera.position.set(0, 0, 4.05);
 
     measureCorridor();
@@ -316,6 +327,22 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     const atmosMesh = new THREE.Mesh(atmosGeo, atmosMat);
     scene.add(atmosMesh);
 
+    let lastTime = performance.now();
+
+    const renderOnce = () => {
+      if (disposed || !renderer || !camera) return;
+      earthUniforms.uCloudOffset.value =
+        (earthMesh.rotation.y - cloudMesh.rotation.y) / (Math.PI * 2);
+      renderer.render(scene, camera);
+    };
+
+    const scheduleNextFrame = () => {
+      if (!disposed && isTabVisible && !rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+
     // Load NASA Visible Earth textures with quality tier & resilience
     const loader = new THREE.TextureLoader();
 
@@ -342,6 +369,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
           tex.needsUpdate = true;
           texturesToDispose.push(tex);
           onLoad(tex);
+          renderOnce();
         },
         undefined,
         () => {
@@ -388,7 +416,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     // Pointer drag + natural inertia + smooth resume
     let lastX = 0;
     let lastY = 0;
-    const baseAutoVelY = prefersReducedMotion ? 0 : 0.085; // radians/sec
+    let baseAutoVelY = prefersReducedMotion ? 0 : 0.068; // calm ~92s per rotation
     let velY = baseAutoVelY;
     let velX = 0;
     let autoResumeAllowed = !prefersReducedMotion;
@@ -405,6 +433,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       lastX = e.clientX;
       lastY = e.clientY;
       updateHint('Exploring the Earth · Release to resume', true);
+      scheduleNextFrame();
       try {
         stage.setPointerCapture(e.pointerId);
       } catch {
@@ -432,8 +461,8 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       );
 
       // Instantaneous angular velocity for inertia on release
-      velY = THREE.MathUtils.clamp(rotDeltaY * 42, -2.8, 2.8);
-      velX = THREE.MathUtils.clamp(rotDeltaX * 36, -1.6, 1.6);
+      velY = THREE.MathUtils.clamp(rotDeltaY * 42, -2.6, 2.6);
+      velX = THREE.MathUtils.clamp(rotDeltaX * 36, -1.5, 1.5);
     };
 
     const endDrag = () => {
@@ -444,9 +473,36 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         resumeTimeout = window.setTimeout(() => {
           autoResumeAllowed = true;
           if (!inBackgroundState) {
-            updateHint('Drag globe to explore', true);
+            updateHint('Drag or use arrow keys to rotate', true);
           }
+          scheduleNextFrame();
         }, 1200);
+      } else {
+        updateHint('Drag or use arrow keys to rotate', true);
+      }
+    };
+
+    // Keyboard rotation support when focused in hero mode
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (inBackgroundState) return;
+      const step = 0.09;
+      let handled = true;
+      if (e.key === 'ArrowLeft') {
+        earthMesh.rotation.y -= step;
+        cloudMesh.rotation.y -= step * 1.03;
+      } else if (e.key === 'ArrowRight') {
+        earthMesh.rotation.y += step;
+        cloudMesh.rotation.y += step * 1.03;
+      } else if (e.key === 'ArrowUp') {
+        earthGroup.rotation.x = THREE.MathUtils.clamp(earthGroup.rotation.x - step * 0.6, -0.48, 0.48);
+      } else if (e.key === 'ArrowDown') {
+        earthGroup.rotation.x = THREE.MathUtils.clamp(earthGroup.rotation.x + step * 0.6, -0.48, 0.48);
+      } else {
+        handled = false;
+      }
+      if (handled) {
+        e.preventDefault();
+        renderOnce();
       }
     };
 
@@ -454,6 +510,8 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     stage.addEventListener('pointermove', handlePointerMove);
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointerup', endDrag);
+    stage.addEventListener('keydown', handleKeyDown);
 
     // WebGL context loss & restoration handling
     const handleContextLost = (e: Event) => {
@@ -466,9 +524,10 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     };
 
     const handleContextRestored = () => {
-      if (disposed) return;
+      if (disposed || !renderer) return;
       setFallbackActive(false);
-      lastTime = performance.now();
+      applyRendererQuality(qualityProfile);
+      renderOnce();
       scheduleNextFrame();
     };
 
@@ -494,16 +553,29 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       earthUniforms.uEnableCloudShadow.value = qualityProfile.enableCloudShadow ? 1 : 0;
     };
 
-    // Scroll, Resize & Tab Visibility handlers
+    // Scroll, Resize, Font-load, Reduced-Motion & Tab Visibility handlers
     const handleResize = () => {
       measureCorridor();
       updateScrollTransform();
+      renderOnce();
+    };
+
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      prefersReducedMotion = e.matches;
+      baseAutoVelY = prefersReducedMotion ? 0 : 0.068;
+      autoResumeAllowed = !prefersReducedMotion;
+      if (prefersReducedMotion) {
+        velY = 0;
+        velX = 0;
+        renderOnce();
+      } else {
+        scheduleNextFrame();
+      }
     };
 
     const handleVisibilityChange = () => {
       isTabVisible = !document.hidden;
       if (isTabVisible && !disposed && !rafId) {
-        lastTime = performance.now();
         scheduleNextFrame();
       } else if (!isTabVisible && rafId) {
         cancelAnimationFrame(rafId);
@@ -511,25 +583,42 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       }
     };
 
+    const corridorEl = document.getElementById(corridorId);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && corridorEl
+        ? new ResizeObserver(handleResize)
+        : null;
+    if (resizeObserver && corridorEl) {
+      resizeObserver.observe(corridorEl);
+    }
+
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!disposed) {
+          handleResize();
+        }
+      });
+    }
+
     window.addEventListener('scroll', updateScrollTransform, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
     document.addEventListener('visibilitychange', handleVisibilityChange);
+    motionQuery?.addEventListener('change', handleMotionChange);
 
-    // Initial placement
+    // Initial placement & first frame
     updateScrollTransform();
+    renderOnce();
 
-    let lastTime = performance.now();
-
-    const renderFrame = (now: number) => {
+    function renderFrame(now: number) {
       rafId = 0;
-      if (disposed || !isTabVisible || !renderer) return;
+      if (disposed || !isTabVisible || !renderer || !camera) return;
 
       const rawDt = (now - lastTime) / 1000;
       lastTime = now;
       const dt = Math.min(rawDt, 0.05); // clamp large spikes on tab resume
 
       // Adaptive performance monitor during first ~180 frames
-      if (totalSampledFrames < 180 && rawDt > 0) {
+      if (!prefersReducedMotion && totalSampledFrames < 180 && rawDt > 0) {
         totalSampledFrames++;
         if (rawDt > 0.036) {
           slowFrameCount++;
@@ -542,7 +631,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
 
       if (!isDragging) {
         earthMesh.rotation.y += velY * dt;
-        const cloudExtraDrift = prefersReducedMotion ? 0 : 0.018;
+        const cloudExtraDrift = prefersReducedMotion ? 0 : 0.015;
         cloudMesh.rotation.y += (velY + cloudExtraDrift) * dt;
         earthGroup.rotation.x = THREE.MathUtils.clamp(
           earthGroup.rotation.x + velX * dt,
@@ -557,35 +646,41 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         velY = targetVelY + (velY - targetVelY) * damping;
       }
 
-      // Sync surface cloud shadow UV offset with independent cloud mesh rotation
-      earthUniforms.uCloudOffset.value =
-        (earthMesh.rotation.y - cloudMesh.rotation.y) / (Math.PI * 2);
+      renderOnce();
 
-      renderer.render(scene, camera);
-      scheduleNextFrame();
-    };
-
-    const scheduleNextFrame = () => {
-      if (!disposed && isTabVisible && !rafId) {
-        rafId = requestAnimationFrame(renderFrame);
+      // When reduced-motion is enabled and inertia has settled, stop RAF loop to save GPU/battery
+      const inertiaSettled =
+        Math.abs(velY) < 0.0002 && Math.abs(velX) < 0.0002;
+      if (prefersReducedMotion && !isDragging && inertiaSettled) {
+        velY = 0;
+        velX = 0;
+        return;
       }
-    };
 
-    scheduleNextFrame();
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    if (!prefersReducedMotion) {
+      scheduleNextFrame();
+    }
 
     return () => {
       disposed = true;
       if (rafId) cancelAnimationFrame(rafId);
       if (resumeTimeout !== null) window.clearTimeout(resumeTimeout);
 
+      resizeObserver?.disconnect();
       window.removeEventListener('scroll', updateScrollTransform);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('pointerup', endDrag);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
+      motionQuery?.removeEventListener('change', handleMotionChange);
 
       stage.removeEventListener('pointerdown', handlePointerDown);
       stage.removeEventListener('pointermove', handlePointerMove);
       stage.removeEventListener('pointerup', endDrag);
       stage.removeEventListener('pointercancel', endDrag);
+      stage.removeEventListener('keydown', handleKeyDown);
 
       canvas.removeEventListener('webglcontextlost', handleContextLost);
       canvas.removeEventListener('webglcontextrestored', handleContextRestored);
@@ -617,9 +712,11 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         ref={stageRef}
         id="earth-stage"
         role="img"
-        aria-label="Interactive 3D photorealistic Earth globe. Drag to rotate."
-        className="earth-sphere-stage pointer-events-auto absolute left-0 top-0 rounded-full cursor-grab active:cursor-grabbing select-none"
-        style={{ width: '430px', height: '430px', opacity: 1 }}
+        tabIndex={inBackground ? -1 : 0}
+        aria-roledescription="interactive 3D globe"
+        aria-label="Interactive 3D photorealistic Earth globe. Drag or use arrow keys to rotate."
+        className="earth-sphere-stage pointer-events-auto absolute left-0 top-0 rounded-full cursor-grab active:cursor-grabbing select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        style={{ width: '410px', height: '410px', opacity: 1 }}
       >
         <div
           ref={mountRef}

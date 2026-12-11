@@ -2,44 +2,48 @@ import React, { useState } from 'react';
 
 interface JoinInquiryComposerProps {
   contactEmail: string;
+  isEmailConfigured: boolean;
 }
 
 export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
   contactEmail,
+  isEmailConfigured,
 }) => {
   const [name, setName] = useState('');
   const [area, setArea] = useState('Engineering & Systems Architecture');
   const [message, setMessage] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [copiedDraft, setCopiedDraft] = useState(false);
 
-  const subject = encodeURIComponent(
-    `[PARENT Inquiry] ${area}${name.trim() ? ` — ${name.trim()}` : ''}`
-  );
-  const body = encodeURIComponent(
-    `Name: ${name.trim() || '(Not provided)'}\nArea of Interest: ${area}\n\nNote:\n${
-      message.trim() || '(Please include your background or area of inquiry.)'
-    }`
-  );
-  const mailtoHref = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+  const formattedSubject = `[PARENT Inquiry] ${area}${name.trim() ? ` — ${name.trim()}` : ''}`;
+  const formattedBody = `Name: ${name.trim() || '(Not provided)'}\nArea of Focus: ${area}\n\nNote:\n${
+    message.trim() || '(Please include your background or area of inquiry.)'
+  }`;
 
-  const handleCopyEmail = async () => {
+  const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
+    formattedSubject
+  )}&body=${encodeURIComponent(formattedBody)}`;
+
+  const handleCopyDraft = async () => {
     try {
-      await navigator.clipboard.writeText(contactEmail);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      await navigator.clipboard.writeText(
+        `Subject: ${formattedSubject}\n\n${formattedBody}`
+      );
+      setCopiedDraft(true);
+      window.setTimeout(() => setCopiedDraft(false), 2500);
     } catch {
-      setCopied(false);
+      setCopiedDraft(false);
     }
   };
 
   return (
     <div className="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-10 flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="text-label-sm uppercase text-accent-bronze">Direct Correspondence</span>
+        <span className="text-label-sm uppercase text-accent-bronze">Inquiry Preparation</span>
         <h2 className="text-headline-md text-on-surface">Prepare an introduction</h2>
         <p className="text-body-md text-on-surface-muted text-pretty">
-          Compose a message below to open your email client addressed to the organization&apos;s
-          configured contact address, or copy the address directly.
+          {isEmailConfigured
+            ? 'Compose a note below to open your email client addressed to the configured contact address, or copy the draft directly.'
+            : 'PARENT is currently pre-incorporation and no public operational inbox is active yet. You can prepare and copy a structured introduction note below.'}
         </p>
       </div>
 
@@ -64,8 +68,8 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
           >
             <option>Engineering &amp; Systems Architecture</option>
             <option>Product &amp; Research</option>
-            <option>Venture Collaboration</option>
-            <option>General Institutional Inquiry</option>
+            <option>Initiative Collaboration</option>
+            <option>General Inquiry</option>
           </select>
         </label>
       </div>
@@ -82,20 +86,32 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
       </label>
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
-        <a
-          href={mailtoHref}
-          className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors duration-150"
-        >
-          <span>Open in Email Client</span>
-        </a>
+        {isEmailConfigured && (
+          <a
+            href={mailtoHref}
+            className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors duration-150"
+          >
+            <span>Open in Email Client</span>
+          </a>
+        )}
 
         <button
           type="button"
-          onClick={handleCopyEmail}
-          className="inline-flex items-center justify-center gap-2 bg-surface-elevated text-on-surface border border-outline-strong px-5 py-3 rounded-sm font-label text-label-md hover:bg-surface-tinted transition-colors duration-150"
+          onClick={handleCopyDraft}
+          className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm font-label text-label-md transition-colors duration-150 ${
+            isEmailConfigured
+              ? 'bg-surface-elevated text-on-surface border border-outline-strong hover:bg-surface-tinted'
+              : 'bg-primary text-on-primary border border-primary hover:bg-ocean-deep hover:border-ocean-deep'
+          }`}
         >
-          <span>{copied ? 'Address Copied' : `Copy ${contactEmail}`}</span>
+          <span>{copiedDraft ? 'Introduction Draft Copied' : 'Copy Introduction Draft'}</span>
         </button>
+
+        {!isEmailConfigured && (
+          <span className="font-mono text-[11px] text-on-surface-muted">
+            Placeholder: {contactEmail} (not an operational inbox)
+          </span>
+        )}
       </div>
     </div>
   );

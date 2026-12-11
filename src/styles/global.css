@@ -99,6 +99,11 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
+
+  footer :focus-visible {
+    outline: 2px solid var(--color-on-footer);
+    outline-offset: 2px;
+  }
 }
 
 /* Editorial Typographic Scale */

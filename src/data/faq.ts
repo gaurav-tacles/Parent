@@ -11,48 +11,48 @@ export const faqItems: FaqItem[] = [
     category: 'Organization',
     question: 'Why is the organization currently named PARENT?',
     answer:
-      'PARENT is a temporary working name used while the organization establishes its foundational ventures and finalizes its permanent institutional identity. The name reflects the structural role of the organization: originating, stewarding, and uniting independent ventures.',
+      'PARENT is a temporary working name used during our early, pre-incorporation stage while the permanent organization name is still being finalized. It describes our intended role: originating, stewarding, and uniting independent initiatives under one roof.',
   },
   {
-    id: 'what-parent-does',
+    id: 'who-founded-parent',
     category: 'Organization',
-    question: 'What is the purpose of PARENT?',
+    question: 'Who is behind PARENT and what stage is it in?',
     answer:
-      'PARENT brings ideas, foundational technology, and independent ventures together with a multi-decade perspective. Rather than optimizing for short-term cycles, the organization focuses on steady governance, engineering craft, and sustainable venture development.',
+      'PARENT was founded by Patel Gaurav with co-founder Rana Jayraj. The organization is currently at an early, pre-incorporation stage, focused on building foundational products and engineering discipline before formal incorporation.',
+  },
+  {
+    id: 'technology-and-future-industries',
+    category: 'Organization',
+    question: 'Is PARENT limited solely to software and technology?',
+    answer:
+      'Technology is PARENT’s initial focus because software and digital infrastructure allow a small, focused team to build durable capabilities from first principles. Over a longer horizon, our ambition may extend into other industries as our foundational initiatives mature.',
   },
   {
     id: 'current-portfolio',
     category: 'Portfolio',
-    question: 'Which ventures and projects are currently active?',
+    question: 'Which initiatives are currently active?',
     answer:
-      'The active developing portfolio currently includes Scarous (digital infrastructure and resilient systems), DevLead Labs (engineering workflows and leadership tooling), DEBPTH (structured knowledge systems and analytical depth), and RegexVault (structured pattern libraries and developer utilities).',
+      'Current initiatives under PARENT include Scarous (our first planned commercial launch), DevLead Labs (applied engineering workflows and leadership tooling), DEBPTH (structured knowledge systems and analytical interfaces), and RegexVault (pattern libraries and developer utilities). These are active projects and initiatives rather than incorporated subsidiaries.',
   },
   {
-    id: 'technology-focus',
-    category: 'Organization',
-    question: 'Is PARENT exclusively a software company?',
-    answer:
-      'Technology and software serve as our initial foundation because they provide disciplined leverage for building durable systems from first principles. Over a long horizon, technology is our starting point rather than a permanent boundary.',
-  },
-  {
-    id: 'venture-autonomy',
+    id: 'first-commercial-launch',
     category: 'Portfolio',
-    question: 'How do ventures operate within the organization?',
+    question: 'Which initiative is planned to launch commercially first?',
     answer:
-      'Each venture begins as a focused inquiry into a concrete technical or operational problem. Teams work with direct ownership and measured autonomy while sharing common engineering standards, ethical restraint, and institutional continuity.',
+      'Scarous is the first planned commercial launch within the PARENT portfolio, focused on resilient digital systems and dependable product architecture.',
   },
   {
     id: 'earth-visualization',
     category: 'Organization',
     question: 'Why does the homepage feature an interactive 3D Earth?',
     answer:
-      'The Earth reflects PARENT’s global perspective—grounded in the physical world rather than abstract startup tropes. It is rendered in real time using Three.js and WebGL with NASA Visible Earth Blue Marble and Black Marble imagery, independent cloud motion, day/night terminator shading, and atmospheric scattering.',
+      'The Earth reflects PARENT’s long-term, globally minded perspective—grounded in the physical world rather than abstract startup clichés. It is rendered in real time using Three.js and WebGL with NASA Visible Earth Blue Marble and Black Marble imagery, independent cloud motion, day/night terminator shading, and atmospheric scattering.',
   },
   {
     id: 'getting-in-touch',
     category: 'Collaboration',
-    question: 'How can builders, researchers, or partners contact PARENT?',
+    question: 'How is contact handled during the pre-incorporation stage?',
     answer:
-      'Prospective collaborators and builders can review our open principles on the Join Us page and reach out directly through the configured organization contact address listed in the footer and on the Join Us page.',
+      'Formal communication channels are still being established alongside incorporation planning. Any example address displayed on this site is a configurable placeholder unless explicitly set to a verified operational inbox via environment configuration.',
   },
 ];

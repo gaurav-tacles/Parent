@@ -70,7 +70,7 @@ export function detectInitialQuality(
 
   const isSoftwareOrLowGpu =
     /swiftshader|llvmpipe|software|mali-4|adreno 3|powervr/i.test(rendererInfo);
-  const isIntegrated = /intel|uhd|iris|vega|radeon\(tm\) graphics|apple gpu/i.test(rendererInfo);
+  const isIntegrated = /intel|uhd|iris|vega|radeon\(tm\) graphics/i.test(rendererInfo);
   const isMobileViewport = viewportWidth < 768;
 
   let tier: QualityTier = 'high';
