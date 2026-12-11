@@ -7,11 +7,37 @@ import { siteConfig } from '@/config/site';
 interface Props {
   title: string;
   description?: string;
+  noIndex?: boolean;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description = siteConfig.description } = Astro.props;
+const {
+  title,
+  description = siteConfig.description,
+  noIndex = false,
+  ogType = 'website',
+} = Astro.props;
+
 const currentPath = Astro.url.pathname;
-const fullTitle = title === siteConfig.name ? `${siteConfig.name} — ${siteConfig.tagline}` : `${title} — ${siteConfig.name}`;
+const fullTitle =
+  title === siteConfig.name
+    ? `${siteConfig.name} — ${siteConfig.tagline}`
+    : `${title} — ${siteConfig.name}`;
+
+// Only generate canonical/og:url when an explicit PUBLIC_SITE_URL is configured (never fabricate a domain)
+const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
+const canonicalUrl = siteConfig.siteUrl ? `${siteConfig.siteUrl}${normalizedPath}` : null;
+
+const websiteSchema =
+  currentPath === '/' && siteConfig.siteUrl
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: siteConfig.name,
+        description: siteConfig.description,
+        url: siteConfig.siteUrl,
+      })
+    : null;
 ---
 
 <!doctype html>
@@ -22,7 +48,25 @@ const fullTitle = title === siteConfig.name ? `${siteConfig.name} — ${siteConf
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F5F4F0" />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph & Social Metadata -->
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {websiteSchema && <script type="application/ld+json" set:html={websiteSchema} />}
   </head>
   <body class="bg-surface text-on-surface font-body antialiased flex flex-col min-h-screen">
     <a

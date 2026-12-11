@@ -18,6 +18,8 @@ export interface SiteConfig {
   temporaryIdentityNotice: string;
   tagline: string;
   description: string;
+  siteUrl: string | null;
+  isSiteUrlConfigured: boolean;
   contactEmail: string;
   isEmailConfigured: boolean;
   contactEmailNote: string;
@@ -25,8 +27,21 @@ export interface SiteConfig {
   navItems: NavItem[];
 }
 
+function normalizeSiteUrl(rawUrl: string | undefined): string | null {
+  const trimmed = rawUrl?.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    return parsed.origin + parsed.pathname.replace(/\/+$/, '');
+  } catch {
+    return null;
+  }
+}
+
 const rawConfiguredEmail = (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || '';
 const isEmailConfigured = rawConfiguredEmail.length > 0;
+const siteUrl = normalizeSiteUrl(import.meta.env.PUBLIC_SITE_URL as string | undefined);
 
 export const siteConfig: SiteConfig = {
   name: 'PARENT',
@@ -36,6 +51,8 @@ export const siteConfig: SiteConfig = {
   tagline: 'Building What Comes Next.',
   description:
     'PARENT is a pre-incorporation working identity for a planned parent organization founded by Patel Gaurav and co-founded by Rana Jayraj, starting in technology with long-term ambitions across additional industries.',
+  siteUrl,
+  isSiteUrlConfigured: Boolean(siteUrl),
   contactEmail: isEmailConfigured ? rawConfiguredEmail : 'contact@parent-org.example',
   isEmailConfigured,
   contactEmailNote: isEmailConfigured

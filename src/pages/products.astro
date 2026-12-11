@@ -36,7 +36,7 @@ const supportingVentures = ventures.filter((v) => v.priority !== 'primary-launch
           ventures.map((v) => (
             <a
               href={getProductHref(v.slug)}
-              class="inline-flex items-center gap-2 px-3.5 py-2 bg-surface border border-outline rounded-sm text-label-md text-on-surface hover:border-primary hover:bg-surface-tinted transition-colors"
+              class="min-h-11 sm:min-h-0 inline-flex items-center gap-2 px-3.5 py-2 bg-surface border border-outline rounded-sm text-label-md text-on-surface hover:border-primary hover:bg-surface-tinted transition-colors"
             >
               <span class="text-label-sm text-accent-bronze">{v.index}</span>
               <span>{v.name}</span>

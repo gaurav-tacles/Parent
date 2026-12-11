@@ -1,4 +1,4 @@
-import type * as THREE from 'three';
+import type { WebGLRenderer } from 'three';
 
 export type QualityTier = 'high' | 'medium' | 'low';
 
@@ -55,7 +55,7 @@ function detectGpuRenderer(gl: WebGLRenderingContext | WebGL2RenderingContext): 
 }
 
 export function detectInitialQuality(
-  renderer: THREE.WebGLRenderer,
+  renderer: WebGLRenderer,
   viewportWidth: number
 ): EarthQualityProfile {
   const gl = renderer.getContext();

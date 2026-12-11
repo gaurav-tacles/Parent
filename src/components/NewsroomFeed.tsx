@@ -89,7 +89,7 @@ export const NewsroomFeed: React.FC<NewsroomFeedProps> = ({ published, records }
                     type="button"
                     aria-pressed={active}
                     onClick={() => setCategoryFilter(cat)}
-                    className={`px-3.5 py-1.5 rounded-sm font-label text-label-md border transition-colors duration-150 ${
+                    className={`min-h-11 sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-sm font-label text-label-md border transition-colors duration-150 ${
                       active
                         ? 'bg-primary text-on-primary border-primary'
                         : 'bg-surface-elevated text-on-surface-muted border-outline hover:text-on-surface hover:border-outline-strong'
@@ -110,7 +110,7 @@ export const NewsroomFeed: React.FC<NewsroomFeedProps> = ({ published, records }
                     type="button"
                     aria-pressed={active}
                     onClick={() => setKindFilter(k)}
-                    className={`px-3.5 py-1.5 rounded-sm font-label text-label-md border transition-colors duration-150 ${
+                    className={`min-h-11 sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-sm font-label text-label-md border transition-colors duration-150 ${
                       active
                         ? 'bg-ocean-deep text-on-primary border-ocean-deep'
                         : 'bg-surface-elevated text-on-surface-muted border-outline hover:text-on-surface hover:border-outline-strong'
@@ -124,35 +124,57 @@ export const NewsroomFeed: React.FC<NewsroomFeedProps> = ({ published, records }
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6">
-          {visibleRecords.map((entry) => (
-            <article
-              key={entry.id}
-              id={entry.id}
-              className="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8"
-            >
-              <div className="md:col-span-4 flex flex-col gap-2 border-b md:border-b-0 md:border-r border-outline pb-4 md:pb-0 md:pr-6">
-                <span className="text-label-sm uppercase text-accent-bronze">{entry.kind}</span>
-                <span className="text-label-sm text-on-surface-muted">{entry.statusLabel}</span>
-                <span className="text-label-sm uppercase text-ocean-deep mt-1">
-                  {entry.category}
-                </span>
-              </div>
+        <p className="sr-only" aria-live="polite">
+          Showing {visibleRecords.length} of {records.length} editorial and planned entries
+        </p>
 
-              <div className="md:col-span-8 flex flex-col gap-3">
-                <h3 className="text-headline-sm text-on-surface text-balance">{entry.title}</h3>
-                <p className="text-body-lg text-on-surface text-pretty">{entry.summary}</p>
-                <div className="flex flex-col gap-2.5 pt-2 border-t border-outline">
-                  {entry.body.map((paragraph, idx) => (
-                    <p key={idx} className="text-body-md text-on-surface-muted text-pretty">
-                      {paragraph}
-                    </p>
-                  ))}
+        {visibleRecords.length === 0 ? (
+          <div className="bg-surface-elevated border border-outline rounded-sm p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-body-md text-on-surface-muted">
+              No records match the selected topic and entry type combination.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setCategoryFilter('All');
+                setKindFilter('All');
+              }}
+              className="min-h-11 sm:min-h-0 px-4 py-2 bg-surface border border-outline-strong rounded-sm font-label text-label-md text-on-surface hover:bg-surface-tinted transition-colors"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-6">
+            {visibleRecords.map((entry) => (
+              <article
+                key={entry.id}
+                id={entry.id}
+                className="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8"
+              >
+                <div className="md:col-span-4 flex flex-col gap-2 border-b md:border-b-0 md:border-r border-outline pb-4 md:pb-0 md:pr-6">
+                  <span className="text-label-sm uppercase text-accent-bronze">{entry.kind}</span>
+                  <span className="text-label-sm text-on-surface-muted">{entry.statusLabel}</span>
+                  <span className="text-label-sm uppercase text-ocean-deep mt-1">
+                    {entry.category}
+                  </span>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
+
+                <div className="md:col-span-8 flex flex-col gap-3">
+                  <h3 className="text-headline-sm text-on-surface text-balance">{entry.title}</h3>
+                  <p className="text-body-lg text-on-surface text-pretty">{entry.summary}</p>
+                  <div className="flex flex-col gap-2.5 pt-2 border-t border-outline">
+                    {entry.body.map((paragraph, idx) => (
+                      <p key={idx} className="text-body-md text-on-surface-muted text-pretty">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

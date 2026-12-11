@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import type { FaqItem } from '@/data/faq';
 
 interface FaqAccordionProps {
@@ -12,6 +12,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     [items[0]?.id ?? '']: true,
   });
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const categories: CategoryFilter[] = [
     'All',
@@ -44,6 +45,20 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
     });
   };
 
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % categories.length;
+    else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + categories.length) % categories.length;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = categories.length - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setActiveCategory(categories[nextIndex]);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-5">
@@ -52,16 +67,20 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
           aria-label="Filter questions by topic"
           className="flex flex-wrap gap-2"
         >
-          {categories.map((cat) => {
+          {categories.map((cat, idx) => {
             const selected = activeCategory === cat;
             return (
               <button
                 key={cat}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
                 type="button"
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-sm font-label text-label-md border transition-colors duration-150 ${
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                className={`min-h-11 sm:min-h-0 px-4 py-2 rounded-sm font-label text-label-md border transition-colors duration-150 ${
                   selected
                     ? 'bg-primary text-on-primary border-primary'
                     : 'bg-surface-elevated text-on-surface-muted border-outline hover:text-on-surface hover:border-outline-strong'
@@ -76,11 +95,15 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
         <button
           type="button"
           onClick={toggleAllVisible}
-          className="px-3.5 py-2 rounded-sm font-label text-label-md border border-outline bg-surface text-on-surface-muted hover:text-on-surface hover:border-outline-strong transition-colors"
+          className="min-h-11 sm:min-h-0 px-4 py-2 rounded-sm font-label text-label-md border border-outline bg-surface text-on-surface-muted hover:text-on-surface hover:border-outline-strong transition-colors"
         >
           {allOpen ? 'Collapse All' : 'Expand All'}
         </button>
       </div>
+
+      <p className="sr-only" aria-live="polite">
+        Showing {filteredItems.length} of {items.length} questions in {activeCategory}
+      </p>
 
       <div className="border-t border-outline">
         {filteredItems.map((item) => {
@@ -110,7 +133,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
 
                   <span
                     aria-hidden="true"
-                    className="mt-1 shrink-0 w-7 h-7 inline-flex items-center justify-center border border-outline rounded-sm bg-surface-elevated text-on-surface text-label-md"
+                    className="mt-1 shrink-0 w-8 h-8 inline-flex items-center justify-center border border-outline rounded-sm bg-surface-elevated text-on-surface text-label-md"
                   >
                     {isOpen ? '−' : '+'}
                   </span>

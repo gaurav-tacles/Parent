@@ -1,12 +1,12 @@
 @import "tailwindcss";
-@import "@fontsource/buenard/400.css";
-@import "@fontsource/buenard/700.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
-@import "@fontsource/source-code-pro/400.css";
-@import "@fontsource/source-code-pro/500.css";
+@import "@fontsource/buenard/latin-400.css";
+@import "@fontsource/buenard/latin-700.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
+@import "@fontsource/source-code-pro/latin-400.css";
+@import "@fontsource/source-code-pro/latin-500.css";
 
 @theme {
   /* Color Palette — Unified PARENT Institutional System */

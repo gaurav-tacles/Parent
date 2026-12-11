@@ -6,12 +6,12 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="Privacy Policy"
-  description="Pre-incorporation privacy notice describing the static, non-tracking operation of the PARENT website."
+  description="Pre-incorporation privacy notice describing the static operation, local-only interactions, and hosting log considerations of the PARENT website."
 >
   <PageIntro
     eyebrow="Informational Notice"
     title="Privacy Policy."
-    description="An accurate description of how this pre-incorporation static website operates in your browser."
+    description="An accurate description of how this pre-incorporation static website operates in your browser and what remains subject to hosting configuration."
   />
 
   <section class="bg-surface-elevated">
@@ -23,23 +23,30 @@ import { siteConfig } from '@/config/site';
 
       <div class="lg:col-span-8 flex flex-col gap-6 max-w-3xl">
         <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">No Tracking or Backend Collection</h3>
+          <h3 class="text-title-lg text-on-surface">No Application Tracking, Cookies, or Backend Collection</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            This website is served as static pages with bundled fonts and local planetary textures. It does not operate user accounts, third-party advertising trackers, behavioral analytics scripts, or backend form-submission databases.
+            This website is built as static pages with self-hosted fonts and local planetary textures—no external font CDNs or third-party behavioral analytics scripts are loaded at runtime. The application code does not set cookies, persist browser storage (<code class="font-mono text-[0.9em] text-on-surface">localStorage</code> or <code class="font-mono text-[0.9em] text-on-surface">sessionStorage</code>), operate user accounts, or submit form data to a backend database.
           </p>
         </div>
 
         <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
           <h3 class="text-title-lg text-on-surface">Local Browser Interactions</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Interactive controls—including the 3D WebGL Earth capability probe, FAQ filters, Newsroom filters, and the Join Us draft composer—execute locally inside your browser. Using the Copy Introduction Draft button writes only to your device clipboard when you explicitly activate it.
+            Interactive controls—including the 3D WebGL Earth capability probe, FAQ filters, Newsroom filters, and the Join Us draft composer—execute locally inside your browser. Using the Copy Introduction Draft button writes only to your device clipboard when you explicitly activate it. If a verified contact email is configured later via <code class="font-mono text-[0.9em] text-on-surface">PUBLIC_CONTACT_EMAIL</code>, opening a mailto link launches your local email application outside this website.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Infrastructure &amp; Hosting Request Logs</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            When this static website is deployed to a public hosting platform or content delivery network (CDN), that hosting provider may automatically record standard HTTP access logs (such as IP address, browser user-agent, requested path, and timestamp) to deliver pages securely and mitigate abuse. Exact log retention practices depend on the finalized hosting provider and deployment configuration, which remain pending public launch confirmation.
           </p>
         </div>
 
         <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
           <h3 class="text-title-lg text-on-surface">Future Legal Review</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            {siteConfig.temporaryIdentityNotice} If future initiatives introduce interactive accounts, operational contact forms, or commercial services, this policy will be reviewed and updated prior to launch.
+            {siteConfig.temporaryIdentityNotice} This notice describes current technical operation and is not a substitute for formal legal review. Once a permanent legal entity, jurisdiction, hosting provider, and monitored contact channel are finalized—or if future initiatives introduce accounts or operational forms—this policy will be updated accordingly.
           </p>
         </div>
       </div>

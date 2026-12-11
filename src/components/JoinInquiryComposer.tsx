@@ -12,12 +12,13 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
   const [name, setName] = useState('');
   const [area, setArea] = useState('Engineering & Systems');
   const [message, setMessage] = useState('');
-  const [copiedDraft, setCopiedDraft] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
 
   const formattedSubject = `[PARENT Inquiry] ${area}${name.trim() ? ` — ${name.trim()}` : ''}`;
   const formattedBody = `Name: ${name.trim() || '(Not provided)'}\nArea of Interest: ${area}\n\nNote:\n${
     message.trim() || '(Please include your background or area of interest.)'
   }`;
+  const fullDraft = `Subject: ${formattedSubject}\n\n${formattedBody}`;
 
   const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
     formattedSubject
@@ -25,18 +26,20 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
 
   const handleCopyDraft = async () => {
     try {
-      await navigator.clipboard.writeText(
-        `Subject: ${formattedSubject}\n\n${formattedBody}`
-      );
-      setCopiedDraft(true);
-      window.setTimeout(() => setCopiedDraft(false), 2500);
+      await navigator.clipboard.writeText(fullDraft);
+      setCopyStatus('copied');
+      window.setTimeout(() => setCopyStatus('idle'), 2500);
     } catch {
-      setCopiedDraft(false);
+      setCopyStatus('manual');
     }
   };
 
   return (
-    <div className="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-10 flex flex-col gap-6">
+    <form
+      onSubmit={(e) => e.preventDefault()}
+      aria-label="Local introduction draft composer"
+      className="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-10 flex flex-col gap-6"
+    >
       <div className="flex flex-col gap-2">
         <span className="text-label-sm uppercase text-accent-bronze">Local Draft Composer</span>
         <h2 className="text-headline-md text-on-surface">Prepare an introduction</h2>
@@ -99,13 +102,17 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
         <button
           type="button"
           onClick={handleCopyDraft}
-          className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm font-label text-label-md transition-colors duration-150 ${
+          className={`min-h-11 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm font-label text-label-md transition-colors duration-150 ${
             isEmailConfigured
               ? 'bg-surface-elevated text-on-surface border border-outline-strong hover:bg-surface-tinted'
               : 'bg-primary text-on-primary border border-primary hover:bg-ocean-deep hover:border-ocean-deep'
           }`}
         >
-          <span>{copiedDraft ? 'Introduction Draft Copied' : 'Copy Introduction Draft'}</span>
+          <span>
+            {copyStatus === 'copied'
+              ? 'Introduction Draft Copied'
+              : 'Copy Introduction Draft'}
+          </span>
         </button>
 
         {!isEmailConfigured && (
@@ -114,6 +121,18 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
           </span>
         )}
       </div>
-    </div>
+
+      <div role="status" aria-live="polite" className="text-body-sm text-on-surface-muted">
+        {copyStatus === 'copied' && 'Formatted introduction draft copied to your clipboard.'}
+        {copyStatus === 'manual' && (
+          <div className="mt-2 p-4 bg-surface border border-outline rounded-sm flex flex-col gap-2">
+            <span>Clipboard access is unavailable in this browser context. Copy the draft manually below:</span>
+            <pre className="font-mono text-[12px] text-on-surface whitespace-pre-wrap select-all">
+              {fullDraft}
+            </pre>
+          </div>
+        )}
+      </div>
+    </form>
   );
 };
