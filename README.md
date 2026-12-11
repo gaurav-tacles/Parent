@@ -15,7 +15,7 @@ Production website for **PARENT** (temporary working identity for a pre-incorpor
 1. `/` — Home (Integrated 3-column hero with interactive 3D Earth, scroll-to-background transition, Organization Intro, Perspective, Portfolio, Philosophy, Global Perspective, Closing)
 2. `/about` — About (Charter, Institutional Structure, Perspective, Guiding Principles)
 3. `/join-us` — Join Us (Builder principles & email correspondence composer)
-4. `/products` — Products (Detailed profiles for Scarous, DevLead Labs, DEBPTH, RegexVault)
+4. `/products` — Products (Overview + individual detail pages at `/products/scarous`, `/products/devlead-labs`, `/products/debpth`, `/products/regexvault`)
 5. `/faq` — FAQ (Interactive accessible accordion with category filtering)
 6. `/leadership` — Leadership (Governance philosophy & transparency notice)
 7. `/newsroom` — Newsroom (Official dispatches with category filter)

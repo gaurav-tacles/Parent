@@ -1,0 +1,55 @@
+---
+import type { CaseStudy } from '@/data/caseStudies';
+
+interface Props {
+  productName: string;
+  entries: CaseStudy[];
+}
+
+const { productName, entries } = Astro.props;
+---
+
+{
+  entries.length > 0 && (
+    <section class="border-b border-outline bg-surface">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
+        <div class="flex flex-col gap-3 mb-10">
+          <span class="text-label-sm uppercase text-accent-bronze">Verified Case Studies</span>
+          <h2 class="text-headline-lg text-on-surface">
+            Applied work from {productName}.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {entries.map((study) => (
+            <article class="bg-surface-elevated border border-outline rounded-sm p-7 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-3">
+                <time datetime={study.publishedDate} class="text-label-sm text-on-surface-muted">
+                  {study.publishedDate}
+                </time>
+                <h3 class="text-headline-sm text-on-surface">{study.title}</h3>
+                <p class="text-body-md text-on-surface-muted text-pretty">{study.summary}</p>
+                {study.outcomes.length > 0 && (
+                  <ul class="flex flex-col gap-1.5 pt-2 border-t border-outline">
+                    {study.outcomes.map((item) => (
+                      <li class="text-body-sm text-on-surface">{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              {study.href && (
+                <a
+                  href={study.href}
+                  class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-0.5 hover:border-accent w-fit"
+                >
+                  <span>Read Case Study</span>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,46 @@
+---
+interface Props {
+  productName: string;
+}
+
+const { productName } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="border-b border-outline bg-surface">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-3.5 flex flex-wrap items-center justify-between gap-4">
+    <ol class="flex items-center gap-2 text-label-sm uppercase">
+      <li>
+        <a
+          href="/products"
+          class="text-on-surface-muted hover:text-on-surface transition-colors"
+        >
+          Products
+        </a>
+      </li>
+      <li aria-hidden="true" class="text-outline-strong">/</li>
+      <li aria-current="page" class="text-accent-bronze">
+        {productName}
+      </li>
+    </ol>
+
+    <a
+      href="/products"
+      class="inline-flex items-center gap-2 font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors"
+    >
+      <svg
+        class="w-3.5 h-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
+      </svg>
+      <span>All Initiatives</span>
+    </a>
+  </div>
+</nav>

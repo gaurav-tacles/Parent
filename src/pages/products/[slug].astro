@@ -1,0 +1,299 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductBreadcrumb from '@/components/ProductBreadcrumb.astro';
+import CaseStudySection from '@/components/CaseStudySection.astro';
+import { ventures, getProductHref, type Venture } from '@/data/ventures';
+import { getCaseStudiesForProduct } from '@/data/caseStudies';
+import { siteConfig } from '@/config/site';
+
+export function getStaticPaths() {
+  return ventures.map((venture) => ({
+    params: { slug: venture.slug },
+    props: { venture },
+  }));
+}
+
+interface Props {
+  venture: Venture;
+}
+
+const { venture } = Astro.props;
+const relatedCaseStudies = getCaseStudiesForProduct(venture.slug);
+const otherVentures = ventures.filter((item) => item.slug !== venture.slug);
+const isPrimaryLaunch = venture.priority === 'primary-launch';
+---
+
+<BaseLayout
+  title={`${venture.name} — Products`}
+  description={`${venture.name} (${venture.category}) — ${venture.summary}`}
+>
+  <ProductBreadcrumb productName={venture.name} />
+
+  <!-- 1. Product Identity & Introduction -->
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <div class="inline-flex items-center gap-3">
+          <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
+          <span class="text-label-sm uppercase text-accent-bronze">
+            {venture.index} · {venture.category}
+          </span>
+        </div>
+
+        <h1 class="text-display-xl text-on-surface text-balance">{venture.name}</h1>
+
+        <p class="text-body-lg text-on-surface-muted text-pretty max-w-2xl">
+          {venture.summary}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="/join-us#contact"
+            class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md border border-primary hover:bg-ocean-deep hover:border-ocean-deep transition-colors duration-150"
+          >
+            Collaborate or Follow Updates
+          </a>
+          <a
+            href="/products"
+            class="inline-flex items-center justify-center px-6 py-3 bg-surface-elevated text-on-surface rounded-sm font-label text-label-md border border-outline-strong hover:bg-surface-tinted hover:border-primary transition-colors duration-150"
+          >
+            Back to All Products
+          </a>
+        </div>
+      </div>
+
+      <!-- Restrained Status Ledger -->
+      <aside
+        aria-label={`${venture.name} status details`}
+        class="lg:col-span-5 bg-surface-elevated border border-outline rounded-sm p-6 sm:p-8 flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-4 pb-3 border-b border-outline">
+          <span class="text-label-sm uppercase text-on-surface-muted">Initiative Record</span>
+          <span class="text-label-sm uppercase text-ocean-deep">{venture.index}</span>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Development Status</dt>
+            <dd class="text-body-md font-medium text-on-surface">
+              {venture.status}
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Release Stage</dt>
+            <dd class="text-body-md text-on-surface">{venture.stage}</dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Parent Organization</dt>
+            <dd class="text-body-sm text-on-surface-muted">
+              {siteConfig.name} ({siteConfig.stageLabel})
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Public Release Portal</dt>
+            <dd class="text-body-sm text-on-surface-muted">
+              {
+                venture.publicUrl ? (
+                  <a
+                    href={venture.publicUrl}
+                    class="underline decoration-outline-strong underline-offset-4 hover:decoration-accent text-on-surface"
+                  >
+                    {venture.publicUrl}
+                  </a>
+                ) : (
+                  'Pre-release — external portal not yet published'
+                )
+              }
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Purpose & Problem Statement -->
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+      <div class="bg-surface border border-outline rounded-sm p-7 sm:p-9 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-accent-bronze">Problem Addressed</span>
+        <h2 class="text-headline-md text-on-surface">Why this work exists.</h2>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          {venture.problemStatement}
+        </p>
+      </div>
+
+      <div class="bg-surface border border-outline rounded-sm p-7 sm:p-9 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-ocean-deep">Core Purpose</span>
+        <h2 class="text-headline-md text-on-surface">What {venture.name} is designed to deliver.</h2>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          {venture.purpose}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Product Overview -->
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-accent-bronze">Overview</span>
+        <h2 class="text-headline-lg text-on-surface text-balance">
+          Architectural focus and direction.
+        </h2>
+      </div>
+
+      <div class="lg:col-span-8 lg:border-l lg:border-outline lg:pl-10 flex flex-col gap-5">
+        {
+          venture.overview.map((paragraph) => (
+            <p class="text-body-lg text-on-surface-muted text-pretty">{paragraph}</p>
+          ))
+        }
+        {
+          venture.intendedAudience && (
+            <div class="mt-2 pt-5 border-t border-outline flex flex-col gap-1">
+              <span class="text-label-sm uppercase text-ocean-deep">Intended Audience</span>
+              <p class="text-body-md text-on-surface">{venture.intendedAudience}</p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Verified Capabilities / Areas of Development -->
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
+      <div class="max-w-2xl mb-10 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-accent-bronze">Areas of Development</span>
+        <h2 class="text-headline-lg text-on-surface">
+          Primary technical focus areas.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          venture.capabilities.map((cap, idx) => (
+            <article class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-3">
+              <span class="text-label-sm text-accent-bronze">0{idx + 1}</span>
+              <h3 class="text-title-lg text-on-surface">{cap.title}</h3>
+              <p class="text-body-md text-on-surface-muted text-pretty">{cap.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Optional Verified Visuals (Rendered strictly when real assets exist) -->
+  {
+    venture.assets.length > 0 && (
+      <section class="border-b border-outline bg-surface">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
+          <div class="mb-8 flex flex-col gap-2">
+            <span class="text-label-sm uppercase text-accent-bronze">Product Documentation</span>
+            <h2 class="text-headline-md text-on-surface">Interface &amp; architecture artifacts.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {venture.assets.map((asset) => (
+              <figure class="bg-surface-elevated border border-outline rounded-sm overflow-hidden">
+                <img src={asset.src} alt={asset.alt} class="w-full h-auto block" loading="lazy" />
+                <figcaption class="px-5 py-3 border-t border-outline text-body-sm text-on-surface-muted">
+                  {asset.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 6. Current Development Status -->
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-4 flex flex-col gap-2">
+        <span class="text-label-sm uppercase text-ocean-deep">Status &amp; Transparency</span>
+        <h2 class="text-headline-md text-on-surface">Current stage.</h2>
+      </div>
+
+      <div class="lg:col-span-8 bg-surface-elevated border border-outline rounded-sm p-7 sm:p-9 flex flex-col gap-4">
+        <p class="text-body-lg text-on-surface text-pretty">
+          {
+            isPrimaryLaunch
+              ? `${venture.name} is PARENT’s first planned commercial launch and remains in active pre-release development.`
+              : `${venture.name} is an active pre-incorporation initiative within PARENT’s initial technology portfolio.`
+          }
+        </p>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          All initiatives under {siteConfig.name} currently progress as pre-incorporation projects stewarded by Founder Patel Gaurav and Co-founder Rana Jayraj rather than separate incorporated legal subsidiaries. Product previews, documentation URLs, and launch milestones will be published here once finalized.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Conditional Case Studies (Renders nothing when no verified case studies exist) -->
+  <CaseStudySection productName={venture.name} entries={relatedCaseStudies} />
+
+  <!-- 8 & 9. Other Initiatives + Collaboration CTA -->
+  <section class="bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-12">
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-4">
+          <span class="text-label-sm uppercase text-on-surface-muted">Other PARENT Initiatives</span>
+          <a
+            href="/products"
+            class="font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors"
+          >
+            View Complete Portfolio Overview →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {
+            otherVentures.map((sibling) => (
+              <article class="bg-surface border border-outline rounded-sm p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-label-sm text-accent-bronze">{sibling.index}</span>
+                    <span class="text-label-sm uppercase text-ocean-deep">{sibling.category}</span>
+                  </div>
+                  <h3 class="text-title-lg text-on-surface">{sibling.name}</h3>
+                  <p class="text-body-sm text-on-surface-muted text-pretty">{sibling.summary}</p>
+                </div>
+
+                <a
+                  href={getProductHref(sibling.slug)}
+                  class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-0.5 hover:border-accent hover:text-ocean-deep transition-colors w-fit"
+                >
+                  <span>Explore {sibling.name}</span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="border border-outline bg-surface rounded-sm p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-xl">
+          <span class="text-label-sm uppercase text-accent-bronze">Collaboration &amp; Updates</span>
+          <h2 class="text-headline-md text-on-surface">
+            Interested in {venture.name} or PARENT’s work?
+          </h2>
+          <p class="text-body-md text-on-surface-muted">
+            Review our pre-incorporation correspondence notes and prepare an introduction on the Join Us page.
+          </p>
+        </div>
+        <a
+          href="/join-us#contact"
+          class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors shrink-0"
+        >
+          Go to Join Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
