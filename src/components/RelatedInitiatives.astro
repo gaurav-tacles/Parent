@@ -1,0 +1,69 @@
+---
+import { ventures, getProductHref, type Venture } from '@/data/ventures';
+
+interface Props {
+  currentSlug: Venture['slug'];
+  currentName: string;
+}
+
+const { currentSlug, currentName } = Astro.props;
+const otherVentures = ventures.filter((item) => item.slug !== currentSlug);
+---
+
+<section class="bg-surface-elevated">
+  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-12">
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-4">
+        <span class="text-label-sm uppercase text-on-surface-muted">Other PARENT Initiatives</span>
+        <a
+          href="/products"
+          class="font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors"
+        >
+          View Complete Portfolio Overview →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          otherVentures.map((sibling) => (
+            <article class="bg-surface border border-outline rounded-sm p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-label-sm text-accent-bronze">{sibling.index}</span>
+                  <span class="text-label-sm uppercase text-ocean-deep">{sibling.category}</span>
+                </div>
+                <h3 class="text-title-lg text-on-surface">{sibling.name}</h3>
+                <p class="text-body-sm text-on-surface-muted text-pretty">{sibling.summary}</p>
+              </div>
+
+              <a
+                href={getProductHref(sibling.slug)}
+                class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-0.5 hover:border-accent hover:text-ocean-deep transition-colors w-fit"
+              >
+                <span>Explore {sibling.name}</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="border border-outline bg-surface rounded-sm p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="flex flex-col gap-2 max-w-xl">
+        <span class="text-label-sm uppercase text-accent-bronze">Collaboration &amp; Updates</span>
+        <h2 class="text-headline-md text-on-surface">
+          Interested in {currentName} or PARENT’s work?
+        </h2>
+        <p class="text-body-md text-on-surface-muted">
+          Review our pre-incorporation correspondence notes and prepare an introduction on the Join Us page.
+        </p>
+      </div>
+      <a
+        href="/join-us#contact"
+        class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors shrink-0"
+      >
+        Go to Join Us
+      </a>
+    </div>
+  </div>
+</section>

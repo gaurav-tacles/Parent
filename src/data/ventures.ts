@@ -9,6 +9,13 @@ export interface ProductAsset {
   caption: string;
 }
 
+export interface MaturityBreakdown {
+  established: string;
+  inDevelopment: string;
+  plannedDirection: string;
+  longTermHorizon: string;
+}
+
 export interface Venture {
   slug: 'scarous' | 'devlead-labs' | 'debpth' | 'regexvault';
   index: string;
@@ -24,6 +31,8 @@ export interface Venture {
   overview: string[];
   capabilities: ProductCapability[];
   focusAreas: string[];
+  maturity: MaturityBreakdown;
+  pendingDocumentation: string[];
   intendedAudience?: string;
   publicUrl?: string;
   assets: ProductAsset[];
@@ -49,7 +58,7 @@ export const ventures: Venture[] = [
       'PARENT’s first planned commercial launch, focused on resilient digital systems, foundational infrastructure, and disciplined product architecture built for long-horizon reliability.',
     overview: [
       'Scarous investigates how core digital infrastructure can remain legible, durable, and dependable across changing technical environments. Rather than treating foundational architecture as an afterthought, it places structural soundness at the center of product design.',
-      'As PARENT’s first planned commercial launch, Scarous establishes the engineering discipline, operational standards, and quality bar that will guide subsequent initiatives across the organization. It remains in active pre-release development alongside PARENT’s pre-incorporation formation.',
+      'As PARENT’s first planned commercial launch, Scarous sets the engineering discipline, operational standards, and product-quality benchmark that will guide subsequent initiatives across the organization.',
     ],
     capabilities: [
       {
@@ -73,6 +82,22 @@ export const ventures: Venture[] = [
       'Foundational product architecture',
       'Dependable operational reliability',
     ],
+    maturity: {
+      established:
+        'Designated as PARENT’s flagship priority track and first planned commercial launch, anchored in digital infrastructure and resilient system design.',
+      inDevelopment:
+        'Core product architecture, reliability standards, and foundational system design under pre-incorporation stewardship.',
+      plannedDirection:
+        'Preparation for Scarous’s initial commercial release once core engineering, privacy, auditing, and documentation specifications are finalized.',
+      longTermHorizon:
+        'Serving as a durable infrastructure cornerstone that informs technical standards across future PARENT ventures.',
+    },
+    pendingDocumentation: [
+      'Intended user experience & interface documentation',
+      'Privacy-first design principles & data-handling model',
+      'Auditing capabilities & verification scope',
+      'Confirmed technical architecture & release portal URL',
+    ],
     assets: [],
     featuredSpan: 'wide',
     surfaceVariant: 'ivory',
@@ -94,7 +119,7 @@ export const ventures: Venture[] = [
       'An applied engineering project focused on practical developer workflows, technical leadership tooling, and engineering decision clarity.',
     overview: [
       'DevLead Labs examines the daily craft of software engineering and technical coordination from first principles. It studies how builders and technical leads reason through architecture, preserve code quality, and coordinate complex deliverables.',
-      'Instead of adding administrative overhead, DevLead Labs focuses on practical utilities and workflow patterns that sharpen decision clarity and support disciplined engineering execution.',
+      'Within the wider PARENT portfolio, DevLead Labs acts as an applied engineering workbench—shaping practical workflow tools and decision-clarity practices without adding administrative overhead.',
     ],
     capabilities: [
       {
@@ -118,6 +143,21 @@ export const ventures: Venture[] = [
       'Technical leadership tooling',
       'Engineering decision clarity',
     ],
+    maturity: {
+      established:
+        'Defined as PARENT’s applied engineering initiative studying practical developer workflows and leadership tooling.',
+      inDevelopment:
+        'Exploratory tooling concepts, architectural review patterns, and decision-clarity practices.',
+      plannedDirection:
+        'Refining practical developer utilities tested against real multi-project engineering needs.',
+      longTermHorizon:
+        'Supporting durable engineering culture across PARENT initiatives and potential external developer tooling releases.',
+    },
+    pendingDocumentation: [
+      'Specific tool scope and release format',
+      'Intended engineering team audience confirmation',
+      'Distribution model (internal vs. public release)',
+    ],
     assets: [],
     featuredSpan: 'standard',
     surfaceVariant: 'white',
@@ -139,7 +179,7 @@ export const ventures: Venture[] = [
       'A dedicated initiative examining foundational technology, structured knowledge systems, analytical depth, and calm interfaces for complex information.',
     overview: [
       'DEBPTH approaches information architecture from first principles, investigating how structured analysis and restrained interface design help practitioners work through complex domains without distraction.',
-      'Currently progressing as an active research initiative inside PARENT, DEBPTH pairs disciplined systems design with quiet, legible presentation.',
+      'Currently progressing as an active research initiative inside PARENT, DEBPTH pairs disciplined knowledge structuring with quiet, legible reading and synthesis environments.',
     ],
     capabilities: [
       {
@@ -163,6 +203,21 @@ export const ventures: Venture[] = [
       'Analytical depth and synthesis',
       'Calm interfaces for complex information',
     ],
+    maturity: {
+      established:
+        'Active research track within PARENT focused on structured knowledge systems and calm information interfaces.',
+      inDevelopment:
+        'Conceptual information models, structured synthesis workflows, and distraction-free interface studies.',
+      plannedDirection:
+        'Validating structured knowledge prototypes across dense technical and research material.',
+      longTermHorizon:
+        'Establishing foundational knowledge tools that endure beyond transient information feeds.',
+    },
+    pendingDocumentation: [
+      'Target knowledge domains and supported content formats',
+      'Interactive reading and synthesis prototype artifacts',
+      'Confirmed intended practitioner audience',
+    ],
     assets: [],
     featuredSpan: 'standard',
     surfaceVariant: 'white',
@@ -183,7 +238,7 @@ export const ventures: Venture[] = [
     summary:
       'A focused software project dedicated to structured pattern libraries, pattern validation, developer documentation, and reliable text-processing primitives.',
     overview: [
-      'RegexVault treats foundational developer utilities with institutional care. Rather than leaving pattern matching as fragile one-off snippets, it organizes reusable pattern libraries paired with clear documentation and validation.',
+      'RegexVault treats foundational developer utilities with institutional care. Rather than leaving pattern matching as fragile one-off snippets, it organizes reusable pattern libraries paired with clear documentation and explicit validation.',
       'By emphasizing transparency and predictable behavior in text-processing primitives, RegexVault aims to reduce ambiguity in everyday engineering work.',
     ],
     capabilities: [
@@ -208,14 +263,33 @@ export const ventures: Venture[] = [
       'Pattern validation & documentation',
       'Dependable text-processing primitives',
     ],
+    maturity: {
+      established:
+        'Focused utility initiative under PARENT dedicated to pattern libraries, validation, documentation, and text-processing primitives.',
+      inDevelopment:
+        'Structuring curated pattern definitions alongside readable behavior explanations and validation checks.',
+      plannedDirection:
+        'Delivering dependable, well-documented text-processing primitives for routine engineering tasks.',
+      longTermHorizon:
+        'Expanding into a trusted reference utility for predictable pattern engineering.',
+    },
+    pendingDocumentation: [
+      'Supported regular expression flavors and runtime targets',
+      'Public library catalog and distribution mechanism',
+      'Verified technical documentation links',
+    ],
     assets: [],
     featuredSpan: 'wide',
     surfaceVariant: 'ivory',
   },
 ];
 
-export function getVentureBySlug(slug: string): Venture | undefined {
-  return ventures.find((venture) => venture.slug === slug);
+export function getVentureBySlug(slug: Venture['slug']): Venture {
+  const found = ventures.find((venture) => venture.slug === slug);
+  if (!found) {
+    throw new Error(`Unknown venture slug: ${slug}`);
+  }
+  return found;
 }
 
 export function getProductHref(slug: Venture['slug']): string {

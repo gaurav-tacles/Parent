@@ -1,0 +1,169 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductBreadcrumb from '@/components/ProductBreadcrumb.astro';
+import ScarousMaturityDiagram from '@/components/diagrams/ScarousMaturityDiagram.astro';
+import MaturityHorizon from '@/components/MaturityHorizon.astro';
+import CaseStudySection from '@/components/CaseStudySection.astro';
+import RelatedInitiatives from '@/components/RelatedInitiatives.astro';
+import { getVentureBySlug } from '@/data/ventures';
+import { getCaseStudiesForProduct } from '@/data/caseStudies';
+import { siteConfig } from '@/config/site';
+
+const venture = getVentureBySlug('scarous');
+const relatedCaseStudies = getCaseStudiesForProduct('scarous');
+---
+
+<BaseLayout
+  title={`${venture.name} — Products`}
+  description={`${venture.name} (${venture.category}) — ${venture.summary}`}
+>
+  <ProductBreadcrumb productName={venture.name} />
+
+  <!-- 1. Flagship Product Identity & Status Ledger -->
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <div class="inline-flex items-center gap-3">
+          <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
+          <span class="text-label-sm uppercase text-accent-bronze">
+            {venture.index} · Priority Launch Track · {venture.category}
+          </span>
+        </div>
+
+        <h1 class="text-display-xl text-on-surface text-balance">{venture.name}</h1>
+
+        <p class="text-body-lg text-on-surface-muted text-pretty max-w-2xl">
+          {venture.summary}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="/join-us#contact"
+            class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md border border-primary hover:bg-ocean-deep hover:border-ocean-deep transition-colors duration-150"
+          >
+            Collaborate or Follow Updates
+          </a>
+          <a
+            href="/products"
+            class="inline-flex items-center justify-center px-6 py-3 bg-surface-elevated text-on-surface rounded-sm font-label text-label-md border border-outline-strong hover:bg-surface-tinted hover:border-primary transition-colors duration-150"
+          >
+            Back to All Products
+          </a>
+        </div>
+      </div>
+
+      <aside
+        aria-label="Scarous status record"
+        class="lg:col-span-5 bg-surface-elevated border border-outline border-l-2 border-l-accent rounded-sm p-6 sm:p-8 flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-4 pb-3 border-b border-outline">
+          <span class="text-label-sm uppercase text-accent-bronze">Flagship Initiative Record</span>
+          <span class="text-label-sm uppercase text-ocean-deep">{venture.index}</span>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Portfolio Priority</dt>
+            <dd class="text-body-md font-semibold text-on-surface">{venture.status}</dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Current Stage</dt>
+            <dd class="text-body-md text-on-surface">{venture.stage}</dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Stewardship</dt>
+            <dd class="text-body-sm text-on-surface-muted">
+              {siteConfig.name} ({siteConfig.stageLabel})
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Commercial Release Status</dt>
+            <dd class="text-body-sm text-on-surface-muted">
+              Pre-release — not yet commercially launched
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Why Scarous Exists & The Fragility Problem -->
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-accent-bronze">Why Scarous Exists</span>
+        <h2 class="text-headline-lg text-on-surface text-balance">
+          Addressing structural fragility in foundational systems.
+        </h2>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          {venture.problemStatement}
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 lg:border-l lg:border-outline lg:pl-10 flex flex-col gap-5">
+        <p class="text-body-lg text-on-surface text-pretty">{venture.purpose}</p>
+        {
+          venture.overview.map((paragraph) => (
+            <p class="text-body-md text-on-surface-muted text-pretty">{paragraph}</p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Verified Conceptual Progression Diagram -->
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-8">
+      <div class="max-w-2xl flex flex-col gap-2">
+        <span class="text-label-sm uppercase text-ocean-deep">Launch Trajectory</span>
+        <h2 class="text-headline-lg text-on-surface">
+          From foundational inquiry to first commercial launch.
+        </h2>
+      </div>
+      <ScarousMaturityDiagram />
+    </div>
+  </section>
+
+  <!-- 4. Core Architectural Focus Areas -->
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline pb-6 mb-10">
+        <div class="flex flex-col gap-2">
+          <span class="text-label-sm uppercase text-accent-bronze">Engineering Standards</span>
+          <h2 class="text-headline-lg text-on-surface">Verified areas of focus.</h2>
+        </div>
+        <p class="text-body-sm text-on-surface-muted max-w-sm md:text-right">
+          Core architectural priorities established for Scarous prior to formal release.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          venture.capabilities.map((cap, idx) => (
+            <article class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-3">
+              <span class="text-label-sm text-accent-bronze">0{idx + 1}</span>
+              <h3 class="text-title-lg text-on-surface">{cap.title}</h3>
+              <p class="text-body-md text-on-surface-muted text-pretty">{cap.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Explicit Maturity Separation + Pending Founder Documentation -->
+  <MaturityHorizon
+    productName={venture.name}
+    maturity={venture.maturity}
+    pendingDocumentation={venture.pendingDocumentation}
+  />
+
+  <!-- 6. Conditional Case Studies (Empty until verified) -->
+  <CaseStudySection productName={venture.name} entries={relatedCaseStudies} />
+
+  <!-- 7. Related Initiatives & Collaboration CTA -->
+  <RelatedInitiatives currentSlug="scarous" currentName={venture.name} />
+</BaseLayout>

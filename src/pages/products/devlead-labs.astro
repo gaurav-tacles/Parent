@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductBreadcrumb from '@/components/ProductBreadcrumb.astro';
+import DevLeadCycleDiagram from '@/components/diagrams/DevLeadCycleDiagram.astro';
+import MaturityHorizon from '@/components/MaturityHorizon.astro';
+import CaseStudySection from '@/components/CaseStudySection.astro';
+import RelatedInitiatives from '@/components/RelatedInitiatives.astro';
+import { getVentureBySlug } from '@/data/ventures';
+import { getCaseStudiesForProduct } from '@/data/caseStudies';
+import { siteConfig } from '@/config/site';
+
+const venture = getVentureBySlug('devlead-labs');
+const relatedCaseStudies = getCaseStudiesForProduct('devlead-labs');
+---
+
+<BaseLayout
+  title={`${venture.name} — Products`}
+  description={`${venture.name} (${venture.category}) — ${venture.summary}`}
+>
+  <ProductBreadcrumb productName={venture.name} />
+
+  <!-- 1. Engineering Identity Hero -->
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      <div class="lg:col-span-8 flex flex-col gap-4">
+        <div class="inline-flex items-center gap-3">
+          <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
+          <span class="text-label-sm uppercase text-ocean-deep">
+            {venture.index} · {venture.status} · {venture.category}
+          </span>
+        </div>
+
+        <h1 class="text-display-xl text-on-surface text-balance">{venture.name}</h1>
+
+        <p class="text-body-lg text-on-surface-muted text-pretty max-w-2xl">
+          {venture.summary}
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 bg-surface-elevated border border-outline rounded-sm p-6 flex flex-col gap-2">
+        <span class="text-label-sm uppercase text-accent-bronze">Portfolio Role</span>
+        <p class="text-body-md text-on-surface font-medium">
+          Applied Engineering &amp; Technical Coordination Workbench
+        </p>
+        <span class="text-body-sm text-on-surface-muted">
+          {venture.stage} · {siteConfig.name}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Portfolio Purpose & Practical Engineering Focus -->
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <span class="text-label-sm uppercase text-accent-bronze">Engineering Identity</span>
+          <h2 class="text-headline-lg text-on-surface text-balance">
+            Clarity in day-to-day technical judgment.
+          </h2>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            {venture.problemStatement}
+          </p>
+        </div>
+
+        <div class="md:col-span-7 grid grid-cols-1 gap-5 md:border-l md:border-outline md:pl-8">
+          <p class="text-body-lg text-on-surface text-pretty">{venture.purpose}</p>
+          {
+            venture.overview.map((paragraph) => (
+              <p class="text-body-md text-on-surface-muted text-pretty">{paragraph}</p>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Conceptual Decision Cycle Diagram -->
+      <DevLeadCycleDiagram />
+    </div>
+  </section>
+
+  <!-- 3. Numbered Editorial Breakdown (Distinct from Scarous card grid) -->
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <span class="text-label-sm uppercase text-ocean-deep">Workflow Scope</span>
+        <h2 class="text-headline-lg text-on-surface text-balance">
+          Three pillars of engineering clarity.
+        </h2>
+        <p class="text-body-md text-on-surface-muted text-pretty">
+          Areas of practical exploration supporting builders and technical leads across initiatives.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 border-t border-outline">
+        {
+          venture.capabilities.map((cap, idx) => (
+            <div class="py-6 sm:py-7 border-b border-outline grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 text-label-sm text-accent-bronze">0{idx + 1}</span>
+              <div class="col-span-10 flex flex-col gap-2">
+                <h3 class="text-title-lg text-on-surface">{cap.title}</h3>
+                <p class="text-body-md text-on-surface-muted text-pretty">{cap.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Maturity & Pending Documentation -->
+  <MaturityHorizon
+    productName={venture.name}
+    maturity={venture.maturity}
+    pendingDocumentation={venture.pendingDocumentation}
+  />
+
+  <CaseStudySection productName={venture.name} entries={relatedCaseStudies} />
+
+  <RelatedInitiatives currentSlug="devlead-labs" currentName={venture.name} />
+</BaseLayout>
