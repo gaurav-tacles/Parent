@@ -56,19 +56,19 @@ export const ventures: Venture[] = [
     index: '01',
     name: 'Scarous AI',
     priority: 'primary-launch',
-    status: 'Upcoming Launch — 4 January 2027',
+    status: 'Pre-Release — Target Launch Date: 4 January 2027',
     stage: 'Pre-Release, Active Development',
     category: 'Digital Infrastructure',
-    launchNote: 'Announced launch target: 4 January 2027 (pre-release readiness in progress)',
+    launchNote: 'Target launch date: 4 January 2027 (readiness checks in progress)',
     purpose:
       'To build resilient digital infrastructure and disciplined software architecture designed for multi-year operational reliability.',
     problemStatement:
       'Foundational software systems frequently accumulate structural fragility when optimized for rapid, short-lived iteration rather than architectural clarity and predictable behavior over time.',
     summary:
-      'ASCEDENCY’s upcoming first commercial launch, scheduled for 4 January 2027, focused on resilient digital systems, foundational infrastructure, and disciplined product architecture built for long-horizon reliability.',
+      'ASCEDENCY’s planned first commercial initiative targeting 4 January 2027 (pre-release readiness pending), focused on resilient digital systems, foundational infrastructure, and disciplined product architecture.',
     overview: [
       'Scarous AI investigates how core digital infrastructure can remain legible, durable, and dependable across changing technical environments. Rather than treating foundational architecture as an afterthought, it places structural soundness at the center of product design.',
-      'As ASCEDENCY’s first planned commercial launch targeting 4 January 2027, Scarous AI is intended to set the engineering discipline, operational standards, and product-quality benchmark for subsequent initiatives while technical, privacy, and legal readiness checks remain in progress.',
+      'As ASCEDENCY’s planned first commercial release targeting 4 January 2027, Scarous AI is intended to establish the engineering discipline, operational standards, and product-quality benchmark for subsequent initiatives while technical, privacy, auditing, and legal readiness checks remain in progress.',
     ],
     capabilities: [
       {
@@ -94,7 +94,7 @@ export const ventures: Venture[] = [
     ],
     maturity: {
       established:
-        'Designated as ASCEDENCY’s primary upcoming commercial release with a confirmed launch date of 4 January 2027, anchored in digital infrastructure and resilient system design.',
+        'Designated as ASCEDENCY’s primary planned commercial initiative with an announced target launch date of 4 January 2027, anchored in digital infrastructure and resilient system design.',
       inDevelopment:
         'Core product architecture, reliability standards, and foundational system design under pre-incorporation stewardship.',
       plannedDirection:

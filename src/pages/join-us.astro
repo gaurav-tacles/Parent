@@ -84,8 +84,8 @@ const contributionAreas = [
           <h2 class="text-headline-lg text-on-surface">How to get in touch today.</h2>
           <p class="text-body-md text-on-surface-muted text-pretty">
             {
-              siteConfig.isEmailConfigured && siteConfig.contactEmail
-                ? `Write directly to ${siteConfig.contactEmail} or use the composer alongside this notice to pre-format an email inside your local mail client.`
+              siteConfig.contactEmail
+                ? `Write to ${siteConfig.contactEmail} or use the composer alongside this notice to pre-format an email inside your local mail client.`
                 : 'Use the local composer alongside this notice to prepare an introduction note.'
             }
           </p>
@@ -93,10 +93,10 @@ const contributionAreas = [
 
         <div class="py-4 border-t border-b border-outline flex flex-col gap-2">
           <span class="text-label-sm uppercase text-on-surface-muted">
-            Pre-Incorporation Contact Email
+            {siteConfig.isEmailConfigured ? 'Configured Contact Email' : 'Pre-Incorporation Contact Email'}
           </span>
           {
-            siteConfig.isEmailConfigured && siteConfig.contactEmail && (
+            siteConfig.contactEmail && (
               <>
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}

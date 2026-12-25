@@ -46,8 +46,12 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
       <div className="flex flex-col gap-2">
         <h2 className="text-headline-md text-on-surface">Prepare an introduction</h2>
         <p className="text-body-md text-on-surface-muted text-pretty">
-          {isEmailConfigured && contactEmail
-            ? `Compose a structured draft below and open your local email application addressed to ${contactEmail}, or copy the formatted text. This page does not transmit form submissions directly to a server.`
+          {contactEmail
+            ? `Compose a structured draft below and open your local email application addressed to ${contactEmail}, or copy the formatted text. This page does not transmit form submissions directly to a server.${
+                isEmailConfigured
+                  ? ''
+                  : ' Active inbox monitoring remains pending founder confirmation.'
+              }`
             : 'No backend form submission is enabled. Use this helper to format and copy a clean introduction draft locally.'}
         </p>
       </div>
@@ -92,7 +96,7 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
       </label>
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
-        {isEmailConfigured && mailtoHref && (
+        {mailtoHref && (
           <a
             href={mailtoHref}
             className="btn-square-fill inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-md"
@@ -105,7 +109,7 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
           type="button"
           onClick={handleCopyDraft}
           className={`btn-square-fill min-h-11 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm font-label text-label-md ${
-            isEmailConfigured
+            mailtoHref
               ? 'btn-square-fill-light bg-surface-elevated text-on-surface border border-control-border'
               : 'bg-primary text-on-primary border border-primary'
           }`}

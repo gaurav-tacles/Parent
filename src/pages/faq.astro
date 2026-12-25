@@ -8,7 +8,7 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="FAQ"
-  description="Direct answers on ASCEDENCY’s pre-incorporation status, active initiatives, Scarous AI (4 January 2027 launch), collaboration, and future direction."
+  description="Direct answers on ASCEDENCY’s pre-incorporation status, active initiatives, Scarous AI (target launch date: 4 January 2027), collaboration, and future direction."
   schemaPageType="FAQPage"
   schemaMainEntity={faqItems.map((item) => ({
     '@type': 'Question',
@@ -21,7 +21,7 @@ import { siteConfig } from '@/config/site';
 >
   <PageIntro
     title="Frequently asked questions."
-    description="Direct answers covering ASCEDENCY’s current organizational stage, Scarous AI’s confirmed 2027 launch, initiative scope, and long-term direction."
+    description="Direct answers covering ASCEDENCY’s current organizational stage, Scarous AI’s announced 2027 target launch date, initiative scope, and long-term direction."
   />
 
   <section class="border-b border-outline bg-surface-elevated">
@@ -42,9 +42,9 @@ import { siteConfig } from '@/config/site';
         <h2 class="text-title-md text-on-surface">Need further context?</h2>
         <p class="text-body-md text-on-surface-muted">
           {
-            siteConfig.isEmailConfigured && siteConfig.contactEmail ? (
+            siteConfig.contactEmail ? (
               <>
-                Write directly to{' '}
+                Write to{' '}
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}
                   class="underline decoration-outline-strong underline-offset-4 hover:decoration-accent text-on-surface"

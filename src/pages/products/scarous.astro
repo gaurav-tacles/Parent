@@ -17,7 +17,7 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
 
 <BaseLayout
   title={`${venture.name} — Products`}
-  description={`${venture.name} (${venture.category}, launching ${SCAROUS_LAUNCH_DATE_LABEL}) — ${venture.summary}`}
+  description={`${venture.name} (${venture.category}, target launch date: ${SCAROUS_LAUNCH_DATE_LABEL}; pre-release) — ${venture.summary}`}
   schemaBreadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Products', path: '/products' },
@@ -30,7 +30,7 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
       applicationCategory: 'DeveloperApplication',
       softwareVersion: 'Pre-release',
       description: venture.summary,
-      releaseNotes: `Confirmed planned commercial launch date: ${SCAROUS_LAUNCH_DATE_LABEL} (Asia/Kolkata). Currently pre-release.`,
+      releaseNotes: `Announced target commercial launch date: ${SCAROUS_LAUNCH_DATE_LABEL} (Asia/Kolkata); release hour unannounced and pre-release engineering, privacy, auditing, and legal readiness checks remain in progress.`,
       creator: {
         '@type': 'Organization',
         name: siteConfig.name,
@@ -45,7 +45,7 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-7 flex flex-col gap-4">
         <span class="text-label-sm uppercase text-accent-bronze">
-          Upcoming Commercial Launch — {SCAROUS_LAUNCH_DATE_LABEL}
+          Target Commercial Launch — {SCAROUS_LAUNCH_DATE_LABEL} (Pre-Release)
         </span>
 
         <h1 class="text-display-xl text-on-surface text-balance">{venture.name}</h1>
@@ -97,16 +97,16 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
           </div>
 
           <div class="flex flex-col gap-1">
-            <dt class="text-label-sm uppercase text-on-surface-muted">Announced Launch Date</dt>
+            <dt class="text-label-sm uppercase text-on-surface-muted">Announced Target Launch Date</dt>
             <dd class="text-body-md font-semibold text-accent-bronze">
-              {SCAROUS_LAUNCH_DATE_LABEL} (Target — Upcoming)
+              {SCAROUS_LAUNCH_DATE_LABEL} (Pre-Release)
             </dd>
           </div>
 
           <div class="flex flex-col gap-1">
             <dt class="text-label-sm uppercase text-on-surface-muted">Commercial Release Status</dt>
             <dd class="text-body-sm text-on-surface-muted">
-              Pre-release only — engineering, privacy, auditing, and legal readiness checks remain in progress ahead of {SCAROUS_LAUNCH_DATE_LABEL}; no release hour has been announced.
+              Not yet commercially launched — engineering, privacy, auditing, and legal readiness sign-offs remain in progress ahead of {SCAROUS_LAUNCH_DATE_LABEL}; no release hour has been announced.
             </dd>
           </div>
         </dl>
@@ -116,7 +116,7 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pb-14">
       <div class="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-8 flex flex-col gap-4">
         <span class="text-label-sm uppercase text-accent-bronze">
-          Launch Countdown — India Standard Time (Asia/Kolkata)
+          Date-Based Target Countdown — India Standard Time (Asia/Kolkata)
         </span>
         <ScarousCountdown client:load theme="light" />
       </div>

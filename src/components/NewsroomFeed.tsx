@@ -91,13 +91,13 @@ export const NewsroomFeed: React.FC<NewsroomFeedProps> = ({
             <div className="lg:col-span-5 bg-footer-surface text-on-footer p-7 sm:p-10 flex flex-col justify-between gap-8 border-t lg:border-t-0 lg:border-l border-outline">
               <div className="flex flex-col gap-2">
                 <span className="text-label-sm uppercase text-accent">
-                  Announced Launch Schedule
+                  Announced Target Launch Date
                 </span>
                 <p className="font-display text-3xl sm:text-4xl font-bold text-on-footer">
                   4 January 2027
                 </p>
                 <p className="text-body-sm text-on-footer-muted text-pretty max-w-xs">
-                  Target commercial launch date for Scarous AI; pre-release readiness checks remain in progress.
+                  Target commercial launch date for Scarous AI; engineering, privacy, auditing, and legal readiness sign-offs remain in progress.
                 </p>
               </div>
 

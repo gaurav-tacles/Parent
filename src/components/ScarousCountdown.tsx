@@ -79,7 +79,7 @@ export const ScarousCountdown: React.FC<ScarousCountdownProps> = ({
           </div>
 
           <p className={`text-body-sm ${labelClasses} text-pretty`}>
-            Countdown targets the start of <span className={accentTextClasses}>{SCAROUS_LAUNCH_DATE_LABEL}</span> in India Standard Time (Asia/Kolkata). The specific launch hour has not yet been announced.
+            Date-based countdown targeting the start of <span className={accentTextClasses}>{SCAROUS_LAUNCH_DATE_LABEL}</span> in India Standard Time (Asia/Kolkata). No release hour has been announced, and pre-release engineering, privacy, auditing, and legal readiness checks remain in progress.
           </p>
         </>
       )}
@@ -97,7 +97,7 @@ export const ScarousCountdown: React.FC<ScarousCountdownProps> = ({
             Launch day: {SCAROUS_LAUNCH_DATE_LABEL}
           </p>
           <p className={`text-body-sm ${labelClasses} text-pretty`}>
-            The announced launch date has arrived in India Standard Time (Asia/Kolkata). Visit the official Scarous AI product page for release timing and availability updates.
+            The announced target launch date has arrived in India Standard Time (Asia/Kolkata). Visit the official Scarous AI product page for release timing, readiness verification, and availability updates.
           </p>
           {showProductLink && (
             <div className="pt-1">
@@ -119,13 +119,13 @@ export const ScarousCountdown: React.FC<ScarousCountdownProps> = ({
           className={`${boxClasses} rounded-sm p-5 sm:p-6 flex flex-col gap-2.5`}
         >
           <span className={`font-label text-label-sm uppercase ${accentTextClasses}`}>
-            Scheduled Date Update
+            Target Date Update
           </span>
           <p className={`text-title-lg ${headingClasses}`}>
             Announced launch date passed ({SCAROUS_LAUNCH_DATE_LABEL})
           </p>
           <p className={`text-body-sm ${labelClasses} text-pretty`}>
-            The scheduled {SCAROUS_LAUNCH_DATE_LABEL} target date (Asia/Kolkata) has passed. Visit the official Scarous AI page for the latest release status.
+            The announced {SCAROUS_LAUNCH_DATE_LABEL} target date (Asia/Kolkata) has passed. Visit the official Scarous AI page for the latest release status.
           </p>
           {showProductLink && (
             <div className="pt-1">

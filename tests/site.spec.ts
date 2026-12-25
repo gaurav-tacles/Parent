@@ -789,6 +789,8 @@ test('official contact email ascedency.in@gmail.com and structured footer links 
   }
 
   await page.goto('/join-us');
+  await expect(page.locator('main')).toContainText('Pre-Incorporation Contact Email');
+  await expect(page.locator('main')).toContainText('monitoring');
   await page.getByLabel('Your Name').fill('Ada');
   await page.getByLabel('Brief Note').fill('Hello ASCEDENCY');
   const emailClientBtn = page.getByRole('link', { name: 'Open in Email Client' });
@@ -875,6 +877,7 @@ test('Scarous AI upcoming launch countdown handles before, boundary, launch day,
   await expect(heroLaunch).toBeVisible();
   await expect(heroLaunch).toContainText('Scarous AI');
   await expect(heroLaunch).toContainText('4 January 2027');
+  await expect(heroLaunch).toContainText('readiness checks remain in progress');
   await expect(heroLaunch.getByRole('link', { name: 'Explore Scarous AI' })).toHaveAttribute('href', '/products/scarous');
 
   const timer = heroLaunch.locator('[data-scarous-countdown]');
@@ -967,7 +970,9 @@ test('Newsroom features Scarous AI dispatch, populates all editorial categories,
 
   await page.getByRole('link', { name: 'Read Full Dispatch' }).click();
   await expect(page).toHaveURL(/\/newsroom\/scarous-ai-launch-4-january-2027\/?$/);
-  await expect(page.getByRole('heading', { level: 1, name: /Scarous AI Confirmed for Commercial Launch/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Scarous AI Targeted for Commercial Launch/ })).toBeVisible();
+  await expect(page.locator('main')).toContainText('4 January 2027');
+  await expect(page.locator('main')).toContainText('not yet completed');
   const articleSchema = await page.evaluate(() =>
     JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph']
   );

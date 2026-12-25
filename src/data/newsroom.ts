@@ -53,11 +53,11 @@ export const newsroomEntries: NewsEntry[] = [
     featured: true,
     kind: 'Upcoming Launch Dispatch',
     category: 'Product Development',
-    dateOrStatus: 'Launch Date: 4 January 2027',
+    dateOrStatus: 'Target Launch Date: 4 January 2027',
     readingTime: '3 min read',
-    title: 'Scarous AI Confirmed for Commercial Launch on 4 January 2027',
+    title: 'Scarous AI Targeted for Commercial Launch on 4 January 2027',
     summary:
-      'Scarous AI is designated as ASCEDENCY’s first commercial release, establishing the organization’s reliability standards, system architecture discipline, and long-horizon operational trajectory ahead of launch.',
+      'Scarous AI is designated as ASCEDENCY’s planned first commercial release targeting 4 January 2027, while pre-release engineering, privacy, auditing, and legal readiness sign-offs remain in progress.',
     sections: [
       {
         heading: 'Why Scarous AI Leads the Portfolio',
@@ -76,7 +76,7 @@ export const newsroomEntries: NewsEntry[] = [
       {
         heading: 'Countdown Calibration & Release Timing',
         paragraphs: [
-          'The confirmed launch date is 4 January 2027. Public countdown displays calibrate to the beginning of 4 January 2027 in India Standard Time (Asia/Kolkata) because a specific release hour has not yet been announced.',
+          'The announced target launch date is 4 January 2027. Public date-based countdown displays calibrate to the beginning of 4 January 2027 in India Standard Time (Asia/Kolkata) because a specific release hour has not yet been announced.',
           'Updates on launch availability and direct access links will appear both on the Scarous AI product page and inside this Newsroom.',
         ],
       },
@@ -196,12 +196,12 @@ export const newsroomEntries: NewsEntry[] = [
     readingTime: '3 min read',
     title: 'Separating Active Pre-Release Systems From Early Product Concepts',
     summary:
-      'A transparent guide to how ASCEDENCY labels development stages across all eight initiatives—distinguishing confirmed 2027 commercial plans from scoping and conceptual work.',
+      'A transparent guide to how ASCEDENCY labels development stages across all eight initiatives—distinguishing planned 2027 target launch plans from scoping and conceptual work.',
     sections: [
       {
         heading: 'Stage Integrity Across Eight Initiatives',
         paragraphs: [
-          'Scarous AI carries a confirmed upcoming launch date of 4 January 2027 and receives primary engineering focus. DevLead Labs, DEBPTH, and RegexVault progress as active engineering, research, and utility initiatives.',
+          'Scarous AI carries an announced target launch date of 4 January 2027 (with pre-release engineering, privacy, auditing, and legal sign-offs still underway) and receives primary engineering focus. DevLead Labs, DEBPTH, and RegexVault progress as active engineering, research, and utility initiatives.',
           'Broader product explorations—Slycie (browser extension awaiting final public scope confirmation), Mycie (prompt enhancement extension concept), Roamly (trip-planning web application concept), and NearNest (local community borrowing concept)—are explicitly identified as early concepts or scoping tracks rather than launched products.',
         ],
       },

@@ -32,7 +32,7 @@ export const faqItems: FaqItem[] = [
     category: 'Portfolio',
     question: 'What are the current initiatives under ASCEDENCY?',
     answer:
-      'Current portfolio initiatives include Scarous AI (digital infrastructure — upcoming launch on 4 January 2027), DevLead Labs (applied engineering workflows), DEBPTH (structured knowledge systems), RegexVault (pattern libraries and developer utilities), Slycie (browser extension initiative awaiting final scope confirmation), Mycie (browser extension for prompt enhancement), Roamly (web application concept for trip planning, place discovery, accommodation, and travel routes), and NearNest (web application concept for local community borrowing and lending).',
+      'Current portfolio initiatives include Scarous AI (digital infrastructure — target launch date 4 January 2027; pre-release), DevLead Labs (applied engineering workflows), DEBPTH (structured knowledge systems), RegexVault (pattern libraries and developer utilities), Slycie (browser extension initiative awaiting final scope confirmation), Mycie (browser extension for prompt enhancement), Roamly (web application concept for trip planning, place discovery, accommodation, and travel routes), and NearNest (web application concept for local community borrowing and lending).',
   },
   {
     id: 'relationship-to-initiatives',
@@ -46,7 +46,7 @@ export const faqItems: FaqItem[] = [
     category: 'Portfolio',
     question: 'What is the current development status across initiatives?',
     answer:
-      'None of the eight initiatives have commercially launched yet. Scarous AI leads as ASCEDENCY’s first upcoming commercial launch with a confirmed launch date of 4 January 2027 alongside ongoing foundational engineering and research work (DevLead Labs, DEBPTH, RegexVault), while newer product initiatives (Slycie, Mycie, Roamly, NearNest) remain at early conceptual or scoping stages.',
+      'None of the eight initiatives have commercially launched yet. Scarous AI leads as ASCEDENCY’s planned first commercial release with an announced target launch date of 4 January 2027—while engineering, privacy, auditing, and legal sign-offs remain pending—alongside ongoing foundational engineering and research work (DevLead Labs, DEBPTH, RegexVault), while newer product initiatives (Slycie, Mycie, Roamly, NearNest) remain at early conceptual or scoping stages.',
   },
   {
     id: 'collaboration',
