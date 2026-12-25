@@ -10,54 +10,49 @@ interface Props {
 const { productName, maturity, pendingDocumentation } = Astro.props;
 
 const stages = [
-  { key: '01', label: 'Current Foundation', body: maturity.established, accent: 'text-accent-bronze' },
-  { key: '02', label: 'In Active Development', body: maturity.inDevelopment, accent: 'text-ocean-deep' },
-  { key: '03', label: 'Planned Direction', body: maturity.plannedDirection, accent: 'text-accent-bronze' },
-  { key: '04', label: 'Long-Term Horizon', body: maturity.longTermHorizon, accent: 'text-ocean-deep' },
+  { label: 'Current Foundation', body: maturity.established, accent: 'text-accent-bronze' },
+  { label: 'In Active Scoping / Development', body: maturity.inDevelopment, accent: 'text-ocean-deep' },
+  { label: 'Planned Direction', body: maturity.plannedDirection, accent: 'text-accent-bronze' },
+  { label: 'Long-Term Horizon', body: maturity.longTermHorizon, accent: 'text-ocean-deep' },
 ];
 ---
 
 <section class="border-b border-outline bg-surface">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-10">
     <div class="max-w-2xl flex flex-col gap-3">
-      <span class="text-label-sm uppercase text-accent-bronze">Development Stage Separation</span>
       <h2 class="text-headline-lg text-on-surface text-balance">
         What exists today vs. planned direction for {productName}.
       </h2>
       <p class="text-body-md text-on-surface-muted text-pretty">
-        PARENT separates current pre-incorporation work from planned future milestones so upcoming capabilities are never presented as already shipped.
+        ASCEDENCY separates current pre-incorporation work from planned future milestones so upcoming capabilities are never presented as already shipped.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-outline pt-8">
       {
         stages.map((item) => (
-          <article class="bg-surface-elevated border border-outline rounded-sm p-6 flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline">
-              <span class="text-label-sm text-on-surface-muted">{item.key}</span>
-              <span class={`text-label-sm uppercase ${item.accent}`}>{item.label}</span>
-            </div>
+          <div class="flex flex-col gap-2.5">
+            <span class={`text-label-sm uppercase ${item.accent}`}>{item.label}</span>
             <p class="text-body-sm text-on-surface-muted text-pretty">{item.body}</p>
-          </article>
+          </div>
         ))
       }
     </div>
 
     {
       pendingDocumentation.length > 0 && (
-        <div class="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div class="border-t border-outline pt-8 flex flex-col md:flex-row md:items-start justify-between gap-6">
           <div class="flex flex-col gap-1.5 md:max-w-sm">
-            <span class="text-label-sm uppercase text-on-surface-muted">Awaiting Confirmation</span>
             <h3 class="text-title-md text-on-surface">
-              Details pending founder documentation
+              Details pending founder confirmation
             </h3>
             <p class="text-body-sm text-on-surface-muted text-pretty">
-              These items are intentionally withheld until verified product specifications are published.
+              These items are intentionally withheld until verified product specifications are confirmed.
             </p>
           </div>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 flex-1">
             {pendingDocumentation.map((item) => (
-              <li class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm text-body-sm text-on-surface-muted">
+              <li class="py-1.5 border-b border-outline text-body-sm text-on-surface-muted">
                 {item}
               </li>
             ))}

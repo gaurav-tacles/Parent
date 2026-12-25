@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '@/config/site';
+import WordmarkRoll from '@/components/WordmarkRoll.astro';
 
 interface Props {
   currentPath: string;
@@ -18,12 +19,12 @@ const isActive = (href: string) => {
     <a
       href="/"
       aria-current={isActive('/') ? 'page' : undefined}
-      class="min-h-11 lg:min-h-0 py-2 inline-flex items-center gap-3 text-on-surface hover:text-ocean-deep transition-colors duration-150 ease-out"
+      class="min-h-11 lg:min-h-0 py-2 inline-flex items-center text-on-surface hover:text-ocean-deep transition-colors duration-150 ease-out"
     >
-      <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
-      <span class="font-label text-label-md tracking-[0.16em] uppercase text-on-surface">
-        {siteConfig.name}
-      </span>
+      <WordmarkRoll
+        text={siteConfig.name}
+        class="font-label text-label-lg font-semibold uppercase text-on-surface"
+      />
     </a>
 
     <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7">
@@ -51,9 +52,9 @@ const isActive = (href: string) => {
     <div class="flex items-center gap-3">
       <a
         href="/join-us#contact"
-        class="hidden sm:inline-flex items-center justify-center bg-surface-elevated text-on-surface border border-outline-strong px-5 py-2 rounded-sm font-label text-label-md transition-colors duration-150 ease-out hover:bg-surface-tinted hover:border-primary"
+        class="btn-square-fill btn-square-fill-light hidden sm:inline-flex items-center justify-center bg-surface-elevated text-on-surface border border-control-border px-5 py-2 rounded-sm font-label text-label-md"
       >
-        Collaborate
+        <span>Collaborate</span>
       </a>
 
       <button
@@ -62,7 +63,7 @@ const isActive = (href: string) => {
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
         aria-label="Open navigation menu"
-        class="lg:hidden inline-flex items-center justify-center w-10 h-10 bg-surface-elevated text-on-surface border border-outline rounded-sm transition-colors duration-150 ease-out hover:bg-surface-tinted"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 bg-surface-elevated text-on-surface border border-control-border rounded-sm transition-colors duration-150 ease-out hover:bg-surface-tinted"
       >
         <svg
           id="mobile-nav-icon-open"
@@ -130,9 +131,9 @@ const isActive = (href: string) => {
       }
       <a
         href="/join-us#contact"
-        class="mt-4 inline-flex items-center justify-center bg-primary text-on-primary px-5 py-3 rounded-sm font-label text-label-md"
+        class="btn-square-fill mt-4 inline-flex items-center justify-center bg-primary text-on-primary px-5 py-3 rounded-sm font-label text-label-md"
       >
-        Contact Organization
+        <span>Collaborate With ASCEDENCY</span>
       </a>
     </div>
   </nav>
@@ -151,6 +152,10 @@ const isActive = (href: string) => {
       toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
       openIcon?.classList.toggle('hidden', open);
       closeIcon?.classList.toggle('hidden', !open);
+      if (open) {
+        const firstLink = drawer.querySelector('a');
+        firstLink?.focus();
+      }
     };
 
     toggleBtn.addEventListener('click', () => {

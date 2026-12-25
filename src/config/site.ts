@@ -20,9 +20,9 @@ export interface SiteConfig {
   description: string;
   siteUrl: string | null;
   isSiteUrlConfigured: boolean;
-  contactEmail: string;
+  contactEmail: string | null;
   isEmailConfigured: boolean;
-  contactEmailNote: string;
+  contactStatusNotice: string;
   founders: FounderProfile[];
   navItems: NavItem[];
 }
@@ -39,25 +39,26 @@ function normalizeSiteUrl(rawUrl: string | undefined): string | null {
   }
 }
 
-const rawConfiguredEmail = (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || '';
+const DEFAULT_CONTACT_EMAIL = 'ascedency.in@gmail.com';
+const rawConfiguredEmail =
+  (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() ||
+  DEFAULT_CONTACT_EMAIL;
 const isEmailConfigured = rawConfiguredEmail.length > 0;
 const siteUrl = normalizeSiteUrl(import.meta.env.PUBLIC_SITE_URL as string | undefined);
 
 export const siteConfig: SiteConfig = {
-  name: 'PARENT',
-  stageLabel: 'Pre-Incorporation Working Organization',
+  name: 'ASCEDENCY',
+  stageLabel: 'Pre-Incorporation Organization',
   temporaryIdentityNotice:
-    'PARENT is a temporary working name for a planned parent technology organization at an early, pre-incorporation stage.',
+    'ASCEDENCY is a planned parent technology organization at an early, pre-incorporation stage.',
   tagline: 'Building What Comes Next.',
   description:
-    'PARENT is a pre-incorporation working identity for a planned parent organization founded by Patel Gaurav and co-founded by Rana Jayraj, starting in technology with long-term ambitions across additional industries.',
+    'ASCEDENCY is a pre-incorporation parent organization founded by Patel Gaurav and co-founded by Rana Jayraj, beginning in software and foundational technology while building toward long-term initiatives across additional industries.',
   siteUrl,
   isSiteUrlConfigured: Boolean(siteUrl),
-  contactEmail: isEmailConfigured ? rawConfiguredEmail : 'contact@parent-org.example',
+  contactEmail: rawConfiguredEmail,
   isEmailConfigured,
-  contactEmailNote: isEmailConfigured
-    ? 'Configured contact address.'
-    : 'Placeholder field only — no monitored operational email inbox is currently configured (override via PUBLIC_CONTACT_EMAIL).',
+  contactStatusNotice: 'Official pre-incorporation inquiry and correspondence address.',
   founders: [
     {
       initials: 'PG',
@@ -65,7 +66,7 @@ export const siteConfig: SiteConfig = {
       role: 'Founder',
       focus: 'Organizational direction, product architecture, and long-horizon initiative stewardship.',
       verifiedResponsibilities: [
-        'Setting long-term direction across the parent working charter',
+        'Setting long-term direction across the parent organization charter',
         'Guiding product architecture and commercial launch readiness for Scarous',
         'Stewarding cross-initiative standards and pre-incorporation formation',
       ],

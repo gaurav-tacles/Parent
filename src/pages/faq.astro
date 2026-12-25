@@ -8,12 +8,20 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="FAQ"
-  description="Direct answers on PARENT’s working identity, pre-incorporation status, active initiatives, Scarous, collaboration, and future direction."
+  description="Direct answers on ASCEDENCY’s pre-incorporation status, active initiatives, Scarous AI (4 January 2027 launch), collaboration, and future direction."
+  schemaPageType="FAQPage"
+  schemaMainEntity={faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  }))}
 >
   <PageIntro
-    eyebrow="Questions & Context"
     title="Frequently asked questions."
-    description="Direct, factual answers covering PARENT’s current pre-incorporation status, active initiatives, and long-term scope."
+    description="Direct answers covering ASCEDENCY’s current organizational stage, Scarous AI’s confirmed 2027 launch, initiative scope, and long-term direction."
   />
 
   <section class="border-b border-outline bg-surface-elevated">
@@ -26,21 +34,24 @@ import { siteConfig } from '@/config/site';
   </section>
 
   <section class="bg-surface">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+    >
       <div class="flex flex-col gap-1.5">
-        <span class="text-label-sm uppercase text-accent-bronze">Additional Context</span>
-        <p class="text-body-md text-on-surface">
+        <h2 class="text-title-md text-on-surface">Need further context?</h2>
+        <p class="text-body-md text-on-surface-muted">
           {
-            siteConfig.isEmailConfigured ? (
+            siteConfig.isEmailConfigured && siteConfig.contactEmail ? (
               <>
-                Need information not covered above? Write to{' '}
+                Write directly to{' '}
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}
-                  class="underline decoration-outline-strong underline-offset-4 hover:decoration-accent"
+                  class="underline decoration-outline-strong underline-offset-4 hover:decoration-accent text-on-surface"
                 >
                   {siteConfig.contactEmail}
                 </a>
-                .
+                , read our Newsroom dispatches, or review collaboration details on Join Us.
               </>
             ) : (
               'Explore upcoming milestones in the Newsroom or prepare an introduction note on Join Us.'
@@ -51,15 +62,15 @@ import { siteConfig } from '@/config/site';
       <div class="flex flex-wrap gap-3">
         <a
           href="/newsroom"
-          class="inline-flex items-center justify-center px-5 py-2.5 bg-surface-elevated border border-outline-strong rounded-sm font-label text-label-md text-on-surface hover:bg-surface-tinted transition-colors"
+          class="btn-square-fill btn-square-fill-light inline-flex items-center justify-center px-5 py-2.5 bg-surface-elevated border border-control-border rounded-sm font-label text-label-md text-on-surface"
         >
-          Newsroom
+          <span>Newsroom</span>
         </a>
         <a
           href="/join-us#contact"
-          class="inline-flex items-center justify-center px-5 py-2.5 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors"
+          class="btn-square-fill inline-flex items-center justify-center px-5 py-2.5 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md"
         >
-          Join Us
+          <span>Join Us</span>
         </a>
       </div>
     </div>

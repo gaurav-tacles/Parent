@@ -8,6 +8,8 @@ import RelatedInitiatives from '@/components/RelatedInitiatives.astro';
 import { getVentureBySlug } from '@/data/ventures';
 import { getCaseStudiesForProduct } from '@/data/caseStudies';
 import { siteConfig } from '@/config/site';
+import { ScarousCountdown } from '@/components/ScarousCountdown';
+import { SCAROUS_LAUNCH_DATE_LABEL } from '@/lib/scarousCountdown';
 
 const venture = getVentureBySlug('scarous');
 const relatedCaseStudies = getCaseStudiesForProduct('scarous');
@@ -15,20 +17,36 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
 
 <BaseLayout
   title={`${venture.name} — Products`}
-  description={`${venture.name} (${venture.category}) — ${venture.summary}`}
+  description={`${venture.name} (${venture.category}, launching ${SCAROUS_LAUNCH_DATE_LABEL}) — ${venture.summary}`}
+  schemaBreadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Products', path: '/products' },
+    { name: venture.name, path: '/products/scarous' },
+  ]}
+  schemaExtraNodes={[
+    {
+      '@type': 'SoftwareApplication',
+      name: venture.name,
+      applicationCategory: 'DeveloperApplication',
+      softwareVersion: 'Pre-release',
+      description: venture.summary,
+      releaseNotes: `Confirmed planned commercial launch date: ${SCAROUS_LAUNCH_DATE_LABEL} (Asia/Kolkata). Currently pre-release.`,
+      creator: {
+        '@type': 'Organization',
+        name: siteConfig.name,
+      },
+    },
+  ]}
 >
   <ProductBreadcrumb productName={venture.name} />
 
-  <!-- 1. Flagship Product Identity & Status Ledger -->
+  <!-- Flagship Product Identity & Status Ledger -->
   <section class="border-b border-outline bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-7 flex flex-col gap-4">
-        <div class="inline-flex items-center gap-3">
-          <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-          <span class="text-label-sm uppercase text-accent-bronze">
-            {venture.index} · Priority Launch Track · {venture.category}
-          </span>
-        </div>
+        <span class="text-label-sm uppercase text-accent-bronze">
+          Upcoming Commercial Launch — {SCAROUS_LAUNCH_DATE_LABEL}
+        </span>
 
         <h1 class="text-display-xl text-on-surface text-balance">{venture.name}</h1>
 
@@ -39,26 +57,25 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a
             href="/join-us#contact"
-            class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md border border-primary hover:bg-ocean-deep hover:border-ocean-deep transition-colors duration-150"
+            class="btn-square-fill inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md border border-primary"
           >
-            Collaborate or Follow Updates
+            <span>Collaborate or Follow Updates</span>
           </a>
           <a
             href="/products"
-            class="inline-flex items-center justify-center px-6 py-3 bg-surface-elevated text-on-surface rounded-sm font-label text-label-md border border-outline-strong hover:bg-surface-tinted hover:border-primary transition-colors duration-150"
+            class="btn-square-fill btn-square-fill-light inline-flex items-center justify-center px-6 py-3 bg-surface-elevated text-on-surface rounded-sm font-label text-label-md border border-control-border"
           >
-            Back to All Products
+            <span>Back to All Products</span>
           </a>
         </div>
       </div>
 
       <aside
         aria-label="Scarous status record"
-        class="lg:col-span-5 bg-surface-elevated border border-outline border-l-2 border-l-accent rounded-sm p-6 sm:p-8 flex flex-col gap-4"
+        class="lg:col-span-5 bg-surface-elevated border border-outline rounded-sm p-6 sm:p-8 flex flex-col gap-4"
       >
         <div class="flex items-center justify-between gap-4 pb-3 border-b border-outline">
           <span class="text-label-sm uppercase text-accent-bronze">Flagship Initiative Record</span>
-          <span class="text-label-sm uppercase text-ocean-deep">{venture.index}</span>
         </div>
 
         <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
@@ -80,21 +97,36 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
           </div>
 
           <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Confirmed Launch Date</dt>
+            <dd class="text-body-md font-semibold text-accent-bronze">
+              {SCAROUS_LAUNCH_DATE_LABEL} (Upcoming)
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
             <dt class="text-label-sm uppercase text-on-surface-muted">Commercial Release Status</dt>
             <dd class="text-body-sm text-on-surface-muted">
-              Pre-release — not yet commercially launched
+              Upcoming release — scheduled for {SCAROUS_LAUNCH_DATE_LABEL}
             </dd>
           </div>
         </dl>
       </aside>
     </div>
+
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pb-14">
+      <div class="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-8 flex flex-col gap-4">
+        <span class="text-label-sm uppercase text-accent-bronze">
+          Launch Countdown — India Standard Time (Asia/Kolkata)
+        </span>
+        <ScarousCountdown client:load theme="light" />
+      </div>
+    </div>
   </section>
 
-  <!-- 2. Why Scarous Exists & The Fragility Problem -->
+  <!-- Why Scarous Exists & The Fragility Problem -->
   <section class="border-b border-outline bg-surface-elevated">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-5 flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-accent-bronze">Why Scarous Exists</span>
         <h2 class="text-headline-lg text-on-surface text-balance">
           Addressing structural fragility in foundational systems.
         </h2>
@@ -114,11 +146,10 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
     </div>
   </section>
 
-  <!-- 3. Verified Conceptual Progression Diagram -->
+  <!-- Verified Conceptual Progression Diagram -->
   <section class="border-b border-outline bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-8">
       <div class="max-w-2xl flex flex-col gap-2">
-        <span class="text-label-sm uppercase text-ocean-deep">Launch Trajectory</span>
         <h2 class="text-headline-lg text-on-surface">
           From foundational inquiry to first commercial launch.
         </h2>
@@ -127,43 +158,36 @@ const relatedCaseStudies = getCaseStudiesForProduct('scarous');
     </div>
   </section>
 
-  <!-- 4. Core Architectural Focus Areas -->
+  <!-- Core Architectural Focus Areas -->
   <section class="border-b border-outline bg-surface-elevated">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline pb-6 mb-10">
-        <div class="flex flex-col gap-2">
-          <span class="text-label-sm uppercase text-accent-bronze">Engineering Standards</span>
-          <h2 class="text-headline-lg text-on-surface">Verified areas of focus.</h2>
-        </div>
+        <h2 class="text-headline-lg text-on-surface">Established areas of focus.</h2>
         <p class="text-body-sm text-on-surface-muted max-w-sm md:text-right">
           Core architectural priorities established for Scarous prior to formal release.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {
-          venture.capabilities.map((cap, idx) => (
-            <article class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-3">
-              <span class="text-label-sm text-accent-bronze">0{idx + 1}</span>
+          venture.capabilities.map((cap) => (
+            <div class="pt-4 border-t border-outline flex flex-col gap-2.5">
               <h3 class="text-title-lg text-on-surface">{cap.title}</h3>
               <p class="text-body-md text-on-surface-muted text-pretty">{cap.description}</p>
-            </article>
+            </div>
           ))
         }
       </div>
     </div>
   </section>
 
-  <!-- 5. Explicit Maturity Separation + Pending Founder Documentation -->
   <MaturityHorizon
     productName={venture.name}
     maturity={venture.maturity}
     pendingDocumentation={venture.pendingDocumentation}
   />
 
-  <!-- 6. Conditional Case Studies (Empty until verified) -->
   <CaseStudySection productName={venture.name} entries={relatedCaseStudies} />
 
-  <!-- 7. Related Initiatives & Collaboration CTA -->
   <RelatedInitiatives currentSlug="scarous" currentName={venture.name} />
 </BaseLayout>

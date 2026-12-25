@@ -2,17 +2,35 @@ import React, { useEffect, useRef, useState } from 'react';
 
 export interface EarthGlobeProps {
   corridorId?: string;
-  hintId?: string;
 }
 
 export const EarthGlobe: React.FC<EarthGlobeProps> = ({
   corridorId = 'earth-hero-corridor',
-  hintId = 'earth-interaction-hint',
 }) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [fallbackActive, setFallbackActive] = useState(false);
   const [inBackground, setInBackground] = useState(false);
+  const [assetsReady, setAssetsReady] = useState(false);
+  const [skeletonMounted, setSkeletonMounted] = useState(true);
+
+  useEffect(() => {
+    if (!assetsReady && !fallbackActive) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (fallbackActive || prefersReducedMotion) {
+      setSkeletonMounted(false);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setSkeletonMounted(false);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [assetsReady, fallbackActive]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -20,11 +38,14 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
     if (!stage || !mount) return;
 
     let disposed = false;
+    let fallbackAttached = false;
     let runtimeCleanup: (() => void) | null = null;
     let fallbackCleanup: (() => void) | null = null;
 
     const attachFallbackMode = () => {
-      let inBg = false;
+      if (disposed || fallbackAttached) return;
+      fallbackAttached = true;
+      let inBg: boolean | null = null;
       const updatePosition = () => {
         const corridor = document.getElementById(corridorId);
         const rect = corridor?.getBoundingClientRect();
@@ -73,9 +94,9 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
         if (nextBg !== inBg) {
           inBg = nextBg;
           setInBackground(nextBg);
-          stage.style.pointerEvents = nextBg ? 'none' : 'auto';
-          stage.style.touchAction = nextBg ? 'auto' : 'none';
         }
+        stage.style.pointerEvents = 'none';
+        stage.style.touchAction = 'auto';
       };
 
       updatePosition();
@@ -98,7 +119,13 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       };
     };
 
-    // Probe WebGL2/WebGL before dynamically importing Three.js so non-WebGL browsers skip 3D bundle downloads
+    const handleFatalFallback = () => {
+      if (disposed) return;
+      runtimeCleanup = null;
+      attachFallbackMode();
+    };
+
+    // Probe WebGL2/WebGL before dynamically importing Three.js and immediately release the probe context
     const probeCanvas = document.createElement('canvas');
     const probeGl =
       probeCanvas.getContext('webgl2', { alpha: true }) ||
@@ -112,21 +139,34 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       };
     }
 
+    probeCanvas.addEventListener('webglcontextlost', (event) => event.preventDefault(), {
+      once: true,
+    });
+    probeGl.getExtension('WEBGL_lose_context')?.loseContext();
+    probeCanvas.width = 0;
+    probeCanvas.height = 0;
+
     import('@/lib/earth/globeRuntime')
       .then(({ mountEarthWebGL }) => {
         if (disposed) return;
-        runtimeCleanup = mountEarthWebGL({
+        const cleanup = mountEarthWebGL({
           stage,
           mount,
           corridorId,
-          hintId,
           onFallbackChange: (active) => {
             if (!disposed) setFallbackActive(active);
           },
+          onFatalFallback: handleFatalFallback,
           onBackgroundChange: (bg) => {
             if (!disposed) setInBackground(bg);
           },
+          onPrimaryTextureReady: () => {
+            if (!disposed) setAssetsReady(true);
+          },
         });
+        if (!fallbackAttached) {
+          runtimeCleanup = cleanup;
+        }
       })
       .catch(() => {
         if (!disposed) attachFallbackMode();
@@ -137,7 +177,23 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       runtimeCleanup?.();
       fallbackCleanup?.();
     };
-  }, [corridorId, hintId]);
+  }, [corridorId]);
+
+  // Synchronize interactive accessibility and pointer/touch state across WebGL and fallback modes
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (stage) {
+      if (fallbackActive && document.activeElement === stage) {
+        stage.blur();
+      }
+      const nonInteractive = fallbackActive || inBackground;
+      stage.style.pointerEvents = nonInteractive ? 'none' : 'auto';
+      stage.style.touchAction = nonInteractive ? 'auto' : 'none';
+    }
+  }, [fallbackActive, inBackground]);
+
+  const isInteractive = !fallbackActive;
+  const isLoadingWebGL = isInteractive && !assetsReady;
 
   return (
     <div
@@ -152,17 +208,37 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
       <div
         ref={stageRef}
         id="earth-stage"
-        role="img"
-        tabIndex={inBackground ? -1 : 0}
-        aria-roledescription="interactive 3D globe"
-        aria-label="Interactive 3D photorealistic Earth globe. Drag or use arrow keys to rotate."
-        className="earth-sphere-stage pointer-events-auto absolute left-0 top-0 rounded-full cursor-grab active:cursor-grabbing select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        role={isInteractive ? 'img' : undefined}
+        tabIndex={isInteractive ? (inBackground ? -1 : 0) : undefined}
+        aria-roledescription={isInteractive ? 'interactive 3D globe' : undefined}
+        aria-label={
+          isInteractive
+            ? 'Interactive 3D photorealistic Earth globe'
+            : undefined
+        }
+        aria-busy={isLoadingWebGL ? true : undefined}
+        className={`earth-sphere-stage absolute left-0 top-0 rounded-full select-none ${
+          isInteractive
+            ? 'pointer-events-auto cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'
+            : 'pointer-events-none cursor-default'
+        }`}
         style={{ width: '410px', height: '410px', opacity: 1 }}
       >
+        {skeletonMounted && isInteractive && (
+          <div
+            id="earth-skeleton"
+            aria-hidden="true"
+            className={`absolute inset-0 rounded-full border border-outline skeleton-shimmer earth-stage-ready pointer-events-none ${
+              assetsReady ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+        )}
         <div
           ref={mountRef}
           id="earth-webgl-mount"
-          className={`w-full h-full relative rounded-full ${fallbackActive ? 'hidden' : 'block'}`}
+          className={`w-full h-full relative rounded-full earth-stage-ready ${
+            fallbackActive ? 'hidden' : 'block'
+          } ${assetsReady ? 'opacity-100' : 'opacity-0'}`}
         />
         {fallbackActive && (
           <div
@@ -177,7 +253,7 @@ export const EarthGlobe: React.FC<EarthGlobeProps> = ({
               className="w-full h-full object-cover rounded-full"
               draggable={false}
             />
-            <div className="earth-fallback-terminator absolute inset-0 rounded-full" />
+            <div className="earth-fallback-terminator absolute inset-0 rounded-full" aria-hidden="true" />
           </div>
         )}
       </div>

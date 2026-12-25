@@ -2,13 +2,23 @@
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import { CookieConsent } from '@/components/CookieConsent';
 import { siteConfig } from '@/config/site';
+import {
+  buildPageStructuredData,
+  type BreadcrumbEntry,
+  type SchemaWebPageType,
+} from '@/lib/seo';
 
 interface Props {
   title: string;
   description?: string;
   noIndex?: boolean;
   ogType?: 'website' | 'article';
+  schemaPageType?: SchemaWebPageType;
+  schemaMainEntity?: Record<string, unknown> | Record<string, unknown>[];
+  schemaBreadcrumbs?: BreadcrumbEntry[];
+  schemaExtraNodes?: Record<string, unknown>[];
 }
 
 const {
@@ -16,6 +26,10 @@ const {
   description = siteConfig.description,
   noIndex = false,
   ogType = 'website',
+  schemaPageType = 'WebPage',
+  schemaMainEntity,
+  schemaBreadcrumbs,
+  schemaExtraNodes,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -24,20 +38,22 @@ const fullTitle =
     ? `${siteConfig.name} — ${siteConfig.tagline}`
     : `${title} — ${siteConfig.name}`;
 
-// Only generate canonical/og:url when an explicit PUBLIC_SITE_URL is configured (never fabricate a domain)
+// Only emit canonical/og:url and allow search indexing when a verified PUBLIC_SITE_URL is configured
 const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
 const canonicalUrl = siteConfig.siteUrl ? `${siteConfig.siteUrl}${normalizedPath}` : null;
+const shouldIndex = !noIndex && siteConfig.isSiteUrlConfigured;
 
-const websiteSchema =
-  currentPath === '/' && siteConfig.siteUrl
-    ? JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: siteConfig.name,
-        description: siteConfig.description,
-        url: siteConfig.siteUrl,
-      })
-    : null;
+const structuredData = noIndex
+  ? null
+  : buildPageStructuredData({
+      fullTitle,
+      description,
+      path: normalizedPath,
+      pageType: schemaPageType,
+      mainEntity: schemaMainEntity,
+      breadcrumbs: schemaBreadcrumbs,
+      extraNodes: schemaExtraNodes,
+    });
 ---
 
 <!doctype html>
@@ -49,7 +65,7 @@ const websiteSchema =
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#F5F4F0" />
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="robots" content={shouldIndex ? 'index, follow' : 'noindex, nofollow'} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph & Social Metadata -->
@@ -66,7 +82,7 @@ const websiteSchema =
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {websiteSchema && <script type="application/ld+json" set:html={websiteSchema} />}
+    {structuredData && <script type="application/ld+json" set:html={structuredData} />}
   </head>
   <body class="bg-surface text-on-surface font-body antialiased flex flex-col min-h-screen">
     <a
@@ -87,5 +103,41 @@ const websiteSchema =
 
       <Footer />
     </div>
+
+    <CookieConsent client:load />
+
+    <script>
+      const initReveals = () => {
+        const nodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if (!nodes.length) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || typeof IntersectionObserver === 'undefined') {
+          nodes.forEach((n) => n.setAttribute('data-reveal', 'visible'));
+          return;
+        }
+        const vh = window.innerHeight || 900;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        );
+        nodes.forEach((node) => {
+          const rect = node.getBoundingClientRect();
+          if (rect.top < vh * 0.96) {
+            node.setAttribute('data-reveal', 'visible');
+          } else {
+            node.setAttribute('data-reveal', 'pending');
+            observer.observe(node);
+          }
+        });
+      };
+      initReveals();
+    </script>
   </body>
 </html>

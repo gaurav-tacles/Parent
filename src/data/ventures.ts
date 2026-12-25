@@ -16,8 +16,18 @@ export interface MaturityBreakdown {
   longTermHorizon: string;
 }
 
+export type VentureSlug =
+  | 'scarous'
+  | 'devlead-labs'
+  | 'debpth'
+  | 'regexvault'
+  | 'slycie'
+  | 'mycie'
+  | 'roamly'
+  | 'nearnest';
+
 export interface Venture {
-  slug: 'scarous' | 'devlead-labs' | 'debpth' | 'regexvault';
+  slug: VentureSlug;
   index: string;
   name: string;
   priority: 'primary-launch' | 'supporting';
@@ -44,21 +54,21 @@ export const ventures: Venture[] = [
   {
     slug: 'scarous',
     index: '01',
-    name: 'Scarous',
+    name: 'Scarous AI',
     priority: 'primary-launch',
-    status: 'First Planned Commercial Launch',
-    stage: 'Pre-Release · Active Development',
+    status: 'Upcoming Launch — 4 January 2027',
+    stage: 'Pre-Release, Active Development',
     category: 'Digital Infrastructure',
-    launchNote: 'Primary commercial release track',
+    launchNote: 'Confirmed launch date: 4 January 2027',
     purpose:
       'To build resilient digital infrastructure and disciplined software architecture designed for multi-year operational reliability.',
     problemStatement:
       'Foundational software systems frequently accumulate structural fragility when optimized for rapid, short-lived iteration rather than architectural clarity and predictable behavior over time.',
     summary:
-      'PARENT’s first planned commercial launch, focused on resilient digital systems, foundational infrastructure, and disciplined product architecture built for long-horizon reliability.',
+      'ASCEDENCY’s upcoming first commercial launch, scheduled for 4 January 2027, focused on resilient digital systems, foundational infrastructure, and disciplined product architecture built for long-horizon reliability.',
     overview: [
-      'Scarous investigates how core digital infrastructure can remain legible, durable, and dependable across changing technical environments. Rather than treating foundational architecture as an afterthought, it places structural soundness at the center of product design.',
-      'As PARENT’s first planned commercial launch, Scarous sets the engineering discipline, operational standards, and product-quality benchmark that will guide subsequent initiatives across the organization.',
+      'Scarous AI investigates how core digital infrastructure can remain legible, durable, and dependable across changing technical environments. Rather than treating foundational architecture as an afterthought, it places structural soundness at the center of product design.',
+      'As ASCEDENCY’s first upcoming commercial launch with a confirmed launch date of 4 January 2027, Scarous AI sets the engineering discipline, operational standards, and product-quality benchmark that will guide subsequent initiatives across the organization.',
     ],
     capabilities: [
       {
@@ -84,13 +94,13 @@ export const ventures: Venture[] = [
     ],
     maturity: {
       established:
-        'Designated as PARENT’s flagship priority track and first planned commercial launch, anchored in digital infrastructure and resilient system design.',
+        'Designated as ASCEDENCY’s primary upcoming commercial release with a confirmed launch date of 4 January 2027, anchored in digital infrastructure and resilient system design.',
       inDevelopment:
         'Core product architecture, reliability standards, and foundational system design under pre-incorporation stewardship.',
       plannedDirection:
-        'Preparation for Scarous’s initial commercial release once core engineering, privacy, auditing, and documentation specifications are finalized.',
+        'Completing release readiness ahead of the 4 January 2027 launch date alongside finalized documentation, privacy, and auditing specifications.',
       longTermHorizon:
-        'Serving as a durable infrastructure cornerstone that informs technical standards across future PARENT ventures.',
+        'Serving as a durable infrastructure cornerstone that informs technical standards across future ASCEDENCY ventures.',
     },
     pendingDocumentation: [
       'Intended user experience & interface documentation',
@@ -108,7 +118,7 @@ export const ventures: Venture[] = [
     name: 'DevLead Labs',
     priority: 'supporting',
     status: 'Engineering Initiative',
-    stage: 'Pre-Incorporation · Active Exploration',
+    stage: 'Pre-Incorporation, Active Exploration',
     category: 'Engineering Workflows',
     launchNote: 'Applied engineering & tooling',
     purpose:
@@ -119,13 +129,13 @@ export const ventures: Venture[] = [
       'An applied engineering project focused on practical developer workflows, technical leadership tooling, and engineering decision clarity.',
     overview: [
       'DevLead Labs examines the daily craft of software engineering and technical coordination from first principles. It studies how builders and technical leads reason through architecture, preserve code quality, and coordinate complex deliverables.',
-      'Within the wider PARENT portfolio, DevLead Labs acts as an applied engineering workbench—shaping practical workflow tools and decision-clarity practices without adding administrative overhead.',
+      'Within the wider ASCEDENCY portfolio, DevLead Labs acts as an applied engineering workbench, shaping practical workflow tools and decision-clarity practices without adding administrative overhead.',
     ],
     capabilities: [
       {
         title: 'Practical Developer Workflows',
         description:
-          'Streamlined engineering processes designed around real technical work rather than procedural noise.',
+          'Streamlined engineering processes designed around day-to-day technical work rather than procedural noise.',
       },
       {
         title: 'Technical Leadership Tooling',
@@ -145,13 +155,13 @@ export const ventures: Venture[] = [
     ],
     maturity: {
       established:
-        'Defined as PARENT’s applied engineering initiative studying practical developer workflows and leadership tooling.',
+        'Defined as ASCEDENCY’s applied engineering initiative studying practical developer workflows and leadership tooling.',
       inDevelopment:
         'Exploratory tooling concepts, architectural review patterns, and decision-clarity practices.',
       plannedDirection:
-        'Refining practical developer utilities tested against real multi-project engineering needs.',
+        'Refining practical developer utilities tested against everyday multi-project engineering needs.',
       longTermHorizon:
-        'Supporting durable engineering culture across PARENT initiatives and potential external developer tooling releases.',
+        'Supporting durable engineering culture across ASCEDENCY initiatives and potential external developer tooling releases.',
     },
     pendingDocumentation: [
       'Specific tool scope and release format',
@@ -168,7 +178,7 @@ export const ventures: Venture[] = [
     name: 'DEBPTH',
     priority: 'supporting',
     status: 'Research Initiative',
-    stage: 'Pre-Incorporation · Active Research',
+    stage: 'Pre-Incorporation, Active Research',
     category: 'Knowledge Systems',
     launchNote: 'Structured analysis & interfaces',
     purpose:
@@ -179,7 +189,7 @@ export const ventures: Venture[] = [
       'A dedicated initiative examining foundational technology, structured knowledge systems, analytical depth, and calm interfaces for complex information.',
     overview: [
       'DEBPTH approaches information architecture from first principles, investigating how structured analysis and restrained interface design help practitioners work through complex domains without distraction.',
-      'Currently progressing as an active research initiative inside PARENT, DEBPTH pairs disciplined knowledge structuring with quiet, legible reading and synthesis environments.',
+      'Currently progressing as an active research initiative inside ASCEDENCY, DEBPTH pairs disciplined knowledge structuring with calm, legible reading and synthesis environments.',
     ],
     capabilities: [
       {
@@ -205,7 +215,7 @@ export const ventures: Venture[] = [
     ],
     maturity: {
       established:
-        'Active research track within PARENT focused on structured knowledge systems and calm information interfaces.',
+        'Active research track within ASCEDENCY focused on structured knowledge systems and calm information interfaces.',
       inDevelopment:
         'Conceptual information models, structured synthesis workflows, and distraction-free interface studies.',
       plannedDirection:
@@ -228,7 +238,7 @@ export const ventures: Venture[] = [
     name: 'RegexVault',
     priority: 'supporting',
     status: 'Utility Initiative',
-    stage: 'Pre-Incorporation · Active Development',
+    stage: 'Pre-Incorporation, Active Development',
     category: 'Developer Utilities',
     launchNote: 'Pattern libraries & validation',
     purpose:
@@ -265,7 +275,7 @@ export const ventures: Venture[] = [
     ],
     maturity: {
       established:
-        'Focused utility initiative under PARENT dedicated to pattern libraries, validation, documentation, and text-processing primitives.',
+        'Focused utility initiative under ASCEDENCY dedicated to pattern libraries, validation, documentation, and text-processing primitives.',
       inDevelopment:
         'Structuring curated pattern definitions alongside readable behavior explanations and validation checks.',
       plannedDirection:
@@ -277,6 +287,172 @@ export const ventures: Venture[] = [
       'Supported regular expression flavors and runtime targets',
       'Public library catalog and distribution mechanism',
       'Verified technical documentation links',
+    ],
+    assets: [],
+    featuredSpan: 'wide',
+    surfaceVariant: 'ivory',
+  },
+  {
+    slug: 'slycie',
+    index: '05',
+    name: 'Slycie',
+    priority: 'supporting',
+    status: 'Scope Confirmation Pending',
+    stage: 'Pre-Incorporation, Scope Under Clarification',
+    category: 'Browser Extension',
+    launchNote: 'Positioning awaiting founder clarity',
+    purpose:
+      'Pre-release browser extension initiative awaiting founder confirmation between documented AI-editor slash-command insertion and image-enhancement workflows.',
+    problemStatement:
+      'Existing project repository documentation describes Slycie as a Chrome extension for slash-command discovery and insertion inside AI prompt editors, whereas portfolio planning briefs reference a browser extension for image enhancement.',
+    summary:
+      'Browser extension initiative under ASCEDENCY whose public product scope is currently awaiting founder confirmation between documented slash-command insertion and image-enhancement directions.',
+    overview: [
+      'Slycie is included within the ASCEDENCY portfolio as an early-stage browser extension project prior to public launch.',
+      'Because internal project documentation describes slash-command discovery and literal insertion for AI prompt editors while portfolio records reference image enhancement, ASCEDENCY is withholding a single final product claim on this page until founder clarification is confirmed.',
+    ],
+    capabilities: [],
+    focusAreas: [
+      'Browser extension architecture',
+      'Positioning pending founder confirmation',
+    ],
+    maturity: {
+      established:
+        'Recognized as an early pre-incorporation browser extension initiative within ASCEDENCY.',
+      inDevelopment:
+        'Consolidating repository documentation and portfolio planning scope under founder review.',
+      plannedDirection:
+        'Publishing a unified product specification and supported browser compatibility matrix once clarified.',
+      longTermHorizon:
+        'Releasing a focused, privacy-respecting browser utility within ASCEDENCY’s portfolio.',
+    },
+    pendingDocumentation: [
+      'Founder resolution of image-enhancement vs. AI slash-command scope',
+      'Confirmed v1 feature list and supported browser targets',
+      'Store packaging and verified release documentation',
+    ],
+    assets: [],
+    featuredSpan: 'wide',
+    surfaceVariant: 'ivory',
+  },
+  {
+    slug: 'mycie',
+    index: '06',
+    name: 'Mycie',
+    priority: 'supporting',
+    status: 'Early Concept',
+    stage: 'Pre-Incorporation, Early Concept',
+    category: 'Browser Extension',
+    launchNote: 'Prompt enhancement concept',
+    purpose: 'Browser extension for prompt enhancement.',
+    problemStatement:
+      'Detailed product problem framing and technical workflow specifications remain under preparation pending founder documentation.',
+    summary: 'Browser extension for prompt enhancement.',
+    overview: [
+      'Mycie is an early-concept browser extension initiative under ASCEDENCY dedicated to prompt enhancement.',
+      'Detailed capabilities, supported browsers, and release documentation have not been published.',
+    ],
+    capabilities: [],
+    focusAreas: ['Browser extension', 'Prompt enhancement'],
+    maturity: {
+      established:
+        'Included in the ASCEDENCY pre-incorporation portfolio as an early concept for a prompt-enhancement browser extension.',
+      inDevelopment:
+        'Early conceptual framing and initial technical scoping prior to active release engineering.',
+      plannedDirection:
+        'Confirming core prompt-enhancement workflows, browser support targets, and local privacy architecture.',
+      longTermHorizon:
+        'Providing a dependable, independent prompt-refinement utility.',
+    },
+    pendingDocumentation: [
+      'Confirmed prompt-enhancement workflow and capabilities',
+      'Supported browser list and extension packaging details',
+      'Interface previews and public documentation links',
+    ],
+    assets: [],
+    featuredSpan: 'standard',
+    surfaceVariant: 'white',
+  },
+  {
+    slug: 'roamly',
+    index: '07',
+    name: 'Roamly',
+    priority: 'supporting',
+    status: 'Early Concept',
+    stage: 'Pre-Incorporation, Early Concept',
+    category: 'Web Application',
+    launchNote: 'Trip planning & routes concept',
+    purpose:
+      'Web application for planning trips, discovering places, finding accommodation, and organizing travel routes.',
+    problemStatement:
+      'Detailed architectural and user-experience specifications remain under preparation pending founder documentation.',
+    summary:
+      'Web application for planning trips, discovering places, finding accommodation, and organizing travel routes.',
+    overview: [
+      'Roamly is an early-concept web application initiative under ASCEDENCY centered on planning trips, discovering places, finding accommodation, and organizing travel routes.',
+      'It has not launched; architecture, supported regions, and release milestones remain pending.',
+    ],
+    capabilities: [],
+    focusAreas: [
+      'Planning trips',
+      'Discovering places',
+      'Finding accommodation',
+      'Organizing travel routes',
+    ],
+    maturity: {
+      established:
+        'Defined within ASCEDENCY’s portfolio as an early concept for planning trips, discovering places, finding accommodation, and organizing travel routes.',
+      inDevelopment:
+        'Conceptual scoping and initial problem framing prior to active engineering.',
+      plannedDirection:
+        'Establishing validated route-organization and place-discovery workflows before any public beta.',
+      longTermHorizon:
+        'Developing a calm, dependable travel-planning web application.',
+    },
+    pendingDocumentation: [
+      'Verified technical architecture and mapping data sources',
+      'Product scope across accommodation discovery and route organization',
+      'Public web application URL and launch schedule',
+    ],
+    assets: [],
+    featuredSpan: 'standard',
+    surfaceVariant: 'white',
+  },
+  {
+    slug: 'nearnest',
+    index: '08',
+    name: 'NearNest',
+    priority: 'supporting',
+    status: 'Early Concept',
+    stage: 'Pre-Incorporation, Early Concept',
+    category: 'Web Application',
+    launchNote: 'Local borrowing concept',
+    purpose:
+      'Web application for local borrowing and lending of items within nearby communities or zones.',
+    problemStatement:
+      'Detailed operational rules, community guidelines, and technical specifications remain under preparation pending founder documentation.',
+    summary:
+      'Web application for local borrowing and lending of items within nearby communities or zones.',
+    overview: [
+      'NearNest is an early-concept web application initiative under ASCEDENCY focused on local borrowing and lending of items within nearby communities or zones.',
+      'It has not launched; community zone mechanics, safety guidelines, and operational rules are not yet published.',
+    ],
+    capabilities: [],
+    focusAreas: ['Local borrowing and lending', 'Nearby communities or zones'],
+    maturity: {
+      established:
+        'Defined within ASCEDENCY’s portfolio as an early concept for local borrowing and lending of items within nearby communities or zones.',
+      inDevelopment:
+        'Conceptual scoping and zone-based community model exploration.',
+      plannedDirection:
+        'Finalizing product specifications, trust boundaries, and local-zone workflows prior to engineering.',
+      longTermHorizon:
+        'Supporting practical neighborhood resource sharing through dependable web tooling.',
+    },
+    pendingDocumentation: [
+      'Community zone definition and item-listing guidelines',
+      'Confirmed safety, privacy, and operational rules',
+      'Public web application URL and availability timeline',
     ],
     assets: [],
     featuredSpan: 'wide',

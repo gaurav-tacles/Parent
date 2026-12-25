@@ -9,7 +9,7 @@
 @import "@fontsource/source-code-pro/latin-500.css";
 
 @theme {
-  /* Color Palette — Unified PARENT Institutional System */
+  /* Color Palette — Unified ASCEDENCY Institutional System */
   --color-warm-ivory: #F5F4F0;
   --color-pure-white: #FFFFFF;
   --color-surface: #F5F4F0;
@@ -18,10 +18,14 @@
   --color-deep-charcoal: #17191C;
   --color-ink: #18212B;
   --color-on-surface: #18212B;
-  --color-on-surface-muted: #626B75;
-  --color-muted: #8D949B;
+  --color-on-surface-muted: #58616B;
+  --color-muted: #666E77;
+  --color-placeholder: #666E77;
   --color-outline: #E5E3DD;
   --color-outline-strong: #C7C7C3;
+  --color-control-border: #878984;
+  --color-control-border-hover: #5B636D;
+  --color-control-error: #9B2C2C;
   --color-primary: #17191C;
   --color-on-primary: #FFFFFF;
   --color-secondary: #39637F;
@@ -106,10 +110,340 @@
   }
 }
 
+/* Shared accessible form control states (default >= 3:1 boundary, placeholder >= 4.5:1) */
+.field-control {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.field-control::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+.field-control:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--color-control-border-hover);
+}
+
+.field-control:focus:not([aria-invalid="true"]) {
+  border-color: var(--color-primary);
+}
+
+.field-control:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.field-control[aria-invalid="true"]:not(:disabled),
+.field-control[aria-invalid="true"]:hover:not(:disabled),
+.field-control[aria-invalid="true"]:focus:not(:disabled) {
+  border-color: var(--color-control-error);
+}
+
+.field-control[aria-invalid="true"]:focus-visible:not(:disabled) {
+  outline: 2px solid var(--color-control-error);
+  outline-offset: 2px;
+}
+
+.field-control:disabled {
+  background-color: var(--color-surface-tinted);
+  color: var(--color-on-surface-muted);
+  border-color: var(--color-control-border);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Intentional Brand & UI Motion Details */
+
+/* 1. Letter Roll — restrained vertical glyph entrance for selected wordmark/display words */
+.letter-roll {
+  display: inline-flex;
+  align-items: baseline;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.letter-roll-char {
+  display: inline-block;
+  transform: translateY(0);
+  animation: letter-roll-in 520ms var(--ease-globe-transition) both;
+  animation-delay: calc(var(--char-index, 0) * 26ms);
+}
+
+@keyframes letter-roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(65%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1b. Automatic Brand Wordmark Roll — periodic, non-interactive vertical glyph cycle with zero layout shift */
+.wordmark-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  vertical-align: middle;
+}
+
+.wordmark-slot {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+
+.wordmark-spacer {
+  display: inline-block;
+  visibility: hidden;
+}
+
+.wordmark-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  animation: wordmark-auto-roll 10s var(--ease-globe-transition) infinite;
+  animation-delay: calc(1.6s + var(--wm-index, 0) * 55ms);
+}
+
+.wordmark-glyph {
+  position: relative;
+  display: block;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+
+.wordmark-glyph::after {
+  content: attr(data-char);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+
+@keyframes wordmark-auto-roll {
+  0% {
+    transform: translateY(-100%);
+  }
+  11% {
+    transform: translateY(0%);
+  }
+  99.99% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+/* 2. Square Fill — architectural background wipe inside primary/secondary action controls */
+.btn-square-fill {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 220ms ease-out, border-color 220ms ease-out;
+}
+
+.btn-square-fill > span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-square-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--square-fill-bg, var(--color-ocean-deep));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-surface-enter);
+  z-index: 0;
+}
+
+.btn-square-fill:hover::before,
+.btn-square-fill:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-square-fill-light {
+  --square-fill-bg: var(--color-primary);
+}
+
+.btn-square-fill-light:hover,
+.btn-square-fill-light:focus-visible {
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+/* 3. Pen Underline — clean ink stroke along link baseline without crossing glyph descenders */
+.pen-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+  text-decoration: none;
+}
+
+.pen-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--color-accent-bronze);
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease-surface-enter), background-color 200ms ease-out;
+}
+
+.pen-underline:hover::after,
+.pen-underline:focus-visible::after {
+  transform: scaleX(1);
+  background-color: var(--color-ocean-deep);
+}
+
+/* 3b. Editorial Footer & Navigation Link Hover + Restrained Viewport Reveal */
+.footer-link {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  transition: color 180ms ease-out, transform 180ms ease-out, opacity 180ms ease-out;
+}
+
+.footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-surface-enter);
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--color-on-footer);
+  transform: translateX(2px);
+}
+
+.footer-link:hover::after,
+.footer-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.card-hover-lift {
+  transition: border-color 180ms ease-out, background-color 180ms ease-out, transform 220ms var(--ease-surface-enter);
+}
+
+.card-hover-lift:hover {
+  border-color: var(--color-control-border);
+  transform: translateY(-2px);
+}
+
+[data-reveal] {
+  transition: opacity 420ms var(--ease-surface-enter), transform 420ms var(--ease-surface-enter);
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. Skeleton Loading & Smooth Handoff */
+.skeleton-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--color-surface-tinted) 20%,
+    #e9e7e0 48%,
+    var(--color-surface-tinted) 78%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.earth-stage-ready {
+  transition: opacity 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-roll-char {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .wordmark-track {
+    animation: none;
+    transform: none;
+  }
+
+  .btn-square-fill::before {
+    transition: none;
+    transform: none;
+    opacity: 0;
+  }
+
+  .btn-square-fill:hover::before,
+  .btn-square-fill:focus-visible::before {
+    opacity: 1;
+  }
+
+  .pen-underline::after,
+  .footer-link,
+  .footer-link::after,
+  .card-hover-lift,
+  [data-reveal] {
+    transition: none;
+    transform: none;
+  }
+
+  [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skeleton-shimmer {
+    animation: none;
+    background: var(--color-surface-tinted);
+  }
+
+  .earth-stage-ready {
+    transition: none;
+  }
+}
+
 /* Editorial Typographic Scale */
 .text-display-xl {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
   font-weight: 700;
   line-height: 1.07;
   letter-spacing: -0.02em;
@@ -117,7 +451,7 @@
 
 .text-display-lg {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-size: clamp(1.875rem, 3.2vw, 3rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -125,7 +459,7 @@
 
 .text-headline-lg {
   font-family: var(--font-headline);
-  font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+  font-size: clamp(1.625rem, 2.5vw, 2.375rem);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.015em;

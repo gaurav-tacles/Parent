@@ -7,73 +7,73 @@ export interface FaqItem {
 
 export const faqItems: FaqItem[] = [
   {
-    id: 'what-is-parent',
+    id: 'what-is-ascedency',
     category: 'Organization',
-    question: 'What is PARENT?',
+    question: 'What is ASCEDENCY?',
     answer:
-      'PARENT is a temporary working name for a planned parent organization founded by Patel Gaurav with co-founder Rana Jayraj. Its goal is to originate, develop, and steward independent initiatives with long-term practical value.',
+      'ASCEDENCY is a planned parent technology organization founded by Patel Gaurav with co-founder Rana Jayraj. Its goal is to originate, develop, and steward independent initiatives with long-term practical value.',
   },
   {
     id: 'organizational-status',
     category: 'Organization',
-    question: 'What is PARENT’s current organizational status?',
+    question: 'What is ASCEDENCY’s current organizational status?',
     answer:
-      'PARENT is at an early, pre-incorporation stage. Neither the permanent organization name nor a formal incorporated holding entity has been finalized yet.',
+      'ASCEDENCY is at an early, pre-incorporation stage. It does not yet operate as a formally incorporated holding company or registered legal entity.',
   },
   {
     id: 'today-focus',
     category: 'Organization',
     question: 'What does the organization focus on today?',
     answer:
-      'Today, PARENT focuses on software, digital infrastructure, engineering workflows, knowledge systems, and developer utilities—building foundational technical capabilities first.',
+      'Today, ASCEDENCY focuses on software, digital infrastructure, engineering workflows, knowledge systems, developer utilities, browser extensions, and web applications.',
   },
   {
     id: 'current-initiatives',
     category: 'Portfolio',
-    question: 'What are the current initiatives under PARENT?',
+    question: 'What are the current initiatives under ASCEDENCY?',
     answer:
-      'Current initiatives are Scarous (digital infrastructure), DevLead Labs (applied engineering workflows), DEBPTH (structured knowledge systems), and RegexVault (pattern libraries and developer utilities).',
+      'Current portfolio initiatives include Scarous AI (digital infrastructure — upcoming launch on 4 January 2027), DevLead Labs (applied engineering workflows), DEBPTH (structured knowledge systems), RegexVault (pattern libraries and developer utilities), Slycie (browser extension initiative awaiting final scope confirmation), Mycie (browser extension for prompt enhancement), Roamly (web application concept for trip planning, place discovery, accommodation, and travel routes), and NearNest (web application concept for local community borrowing and lending).',
   },
   {
     id: 'relationship-to-initiatives',
     category: 'Portfolio',
-    question: 'What is the relationship between PARENT and these initiatives?',
+    question: 'What is the relationship between ASCEDENCY and these initiatives?',
     answer:
-      'Scarous, DevLead Labs, DEBPTH, and RegexVault are active pre-incorporation initiatives and projects developed under the PARENT working identity. They are not separately incorporated legal subsidiaries.',
+      'Scarous, DevLead Labs, DEBPTH, RegexVault, Slycie, Mycie, Roamly, and NearNest are pre-incorporation initiatives and concepts organized under ASCEDENCY. None are separately incorporated legal subsidiaries.',
   },
   {
     id: 'scarous-status',
     category: 'Portfolio',
-    question: 'What is Scarous’s current status and commercial availability?',
+    question: 'What is the current development status across initiatives?',
     answer:
-      'Scarous is designated as PARENT’s first planned commercial launch. None of the four initiatives have commercially launched yet; all remain in active pre-release development.',
+      'None of the eight initiatives have commercially launched yet. Scarous AI leads as ASCEDENCY’s first upcoming commercial launch with a confirmed launch date of 4 January 2027 alongside ongoing foundational engineering and research work (DevLead Labs, DEBPTH, RegexVault), while newer product initiatives (Slycie, Mycie, Roamly, NearNest) remain at early conceptual or scoping stages.',
   },
   {
     id: 'collaboration',
     category: 'Collaboration',
     question: 'How can someone express interest in collaborating?',
     answer:
-      'Visitors can review areas of potential contribution on the Join Us page and prepare a structured introduction note. No live public vacancies are advertised during pre-incorporation, and formal contact channels are still being finalized.',
+      'Visitors can review areas of potential contribution on the Join Us page, prepare an introduction draft locally, or write directly to ascedency.in@gmail.com. No salaried job vacancies are currently advertised during pre-incorporation.',
   },
   {
     id: 'updates',
     category: 'Collaboration',
-    question: 'Where can someone find updates about PARENT?',
+    question: 'Where can someone find updates about ASCEDENCY?',
     answer:
-      'Verified organizational milestones and future public announcements will be published in the Newsroom and on individual initiative pages under Products as they are confirmed.',
+      'Verified organizational milestones and future public announcements will be published in the Newsroom and on individual initiative pages under Products once confirmed.',
   },
   {
     id: 'future-expansion',
     category: 'Expansion',
-    question: 'How does PARENT approach expansion beyond technology?',
+    question: 'How does ASCEDENCY approach expansion beyond technology?',
     answer:
-      'Technology serves as our initial foundation rather than a permanent boundary. As core software initiatives mature and demonstrate real utility, PARENT may explore additional industries where the same engineering and operational discipline applies.',
+      'Technology serves as our initial foundation rather than a permanent boundary. As core software initiatives mature and demonstrate practical utility, ASCEDENCY may explore additional industries where the same engineering and operational discipline applies.',
   },
   {
     id: 'earth-visualization',
     category: 'Organization',
     question: 'Why does the homepage feature an interactive 3D Earth?',
     answer:
-      'The Earth reflects a long-term, globally grounded perspective. It is rendered in real time with Three.js and WebGL using public-domain NASA Visible Earth Blue Marble and Black Marble imagery.',
+      'The Earth reflects a globally grounded, long-term perspective. It is rendered dynamically in the browser with Three.js and WebGL using public-domain NASA Visible Earth Blue Marble and Black Marble imagery.',
   },
 ];

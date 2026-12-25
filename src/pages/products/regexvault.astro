@@ -15,19 +15,26 @@ const relatedCaseStudies = getCaseStudiesForProduct('regexvault');
 <BaseLayout
   title={`${venture.name} — Products`}
   description={`${venture.name} (${venture.category}) — ${venture.summary}`}
+  schemaBreadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Products', path: '/products' },
+    { name: venture.name, path: '/products/regexvault' },
+  ]}
+  schemaMainEntity={{
+    '@type': 'Thing',
+    name: venture.name,
+    description: venture.summary,
+  }}
 >
   <ProductBreadcrumb productName={venture.name} />
 
-  <!-- 1. Developer Utility Header -->
+  <!-- Developer Utility Header -->
   <section class="border-b border-outline bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-7 flex flex-col gap-4">
-        <div class="inline-flex items-center gap-3">
-          <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-          <span class="text-label-sm uppercase text-ocean-deep">
-            {venture.index} · {venture.status} · {venture.category}
-          </span>
-        </div>
+        <span class="text-label-sm uppercase text-ocean-deep">
+          {venture.status} — {venture.category}
+        </span>
 
         <h1 class="text-display-xl text-on-surface text-balance">{venture.name}</h1>
 
@@ -38,15 +45,15 @@ const relatedCaseStudies = getCaseStudiesForProduct('regexvault');
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a
             href="/join-us#contact"
-            class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md border border-primary hover:bg-ocean-deep hover:border-ocean-deep transition-colors"
+            class="btn-square-fill inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md border border-primary"
           >
-            Collaborate or Follow Updates
+            <span>Collaborate or Follow Updates</span>
           </a>
           <a
             href="/products"
-            class="inline-flex items-center justify-center px-6 py-3 bg-surface-elevated text-on-surface rounded-sm font-label text-label-md border border-outline-strong hover:bg-surface-tinted transition-colors"
+            class="btn-square-fill btn-square-fill-light inline-flex items-center justify-center px-6 py-3 bg-surface-elevated text-on-surface rounded-sm font-label text-label-md border border-control-border"
           >
-            All Initiatives
+            <span>All Initiatives</span>
           </a>
         </div>
       </div>
@@ -65,12 +72,11 @@ const relatedCaseStudies = getCaseStudiesForProduct('regexvault');
     </div>
   </section>
 
-  <!-- 2. Practical Problem & Pattern Pipeline -->
+  <!-- Practical Problem & Pattern Pipeline -->
   <section class="border-b border-outline bg-surface-elevated">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 flex flex-col gap-3">
-          <span class="text-label-sm uppercase text-accent-bronze">Why It Exists</span>
           <h2 class="text-headline-lg text-on-surface text-balance">
             Replacing fragile ad-hoc expressions with clarity.
           </h2>
@@ -92,26 +98,22 @@ const relatedCaseStudies = getCaseStudiesForProduct('regexvault');
     </div>
   </section>
 
-  <!-- 3. Two-Track Architecture: Libraries vs. Primitives -->
+  <!-- Libraries vs. Primitives -->
   <section class="border-b border-outline bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
       <div class="max-w-2xl mb-10 flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-ocean-deep">Core Components</span>
         <h2 class="text-headline-lg text-on-surface">
           Libraries, validation, and primitives.
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-outline pt-8">
         {
-          venture.capabilities.map((cap, idx) => (
-            <article class="bg-surface-elevated border border-outline rounded-sm p-7 flex flex-col justify-between gap-4">
-              <div class="flex flex-col gap-2.5">
-                <span class="font-mono text-label-sm text-accent-bronze">MODULE 0{idx + 1}</span>
-                <h3 class="text-title-lg text-on-surface">{cap.title}</h3>
-                <p class="text-body-md text-on-surface-muted text-pretty">{cap.description}</p>
-              </div>
-            </article>
+          venture.capabilities.map((cap) => (
+            <div class="flex flex-col gap-2">
+              <h3 class="text-title-lg text-on-surface">{cap.title}</h3>
+              <p class="text-body-md text-on-surface-muted text-pretty">{cap.description}</p>
+            </div>
           ))
         }
       </div>

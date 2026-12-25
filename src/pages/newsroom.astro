@@ -2,25 +2,30 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/PageIntro.astro';
 import { NewsroomFeed } from '@/components/NewsroomFeed';
-import { publishedAnnouncements, newsroomRecords } from '@/data/newsroom';
+import {
+  newsroomEntries,
+  publishedPressReleasesCount,
+} from '@/data/newsroom';
+import { siteConfig } from '@/config/site';
 ---
 
 <BaseLayout
   title="Newsroom"
-  description="Pre-incorporation editorial baseline, official announcement record, and planned communications from PARENT."
+  description="Editorial dispatches, product development briefings including Scarous AI’s 4 January 2027 launch date, and organizational perspectives from ASCEDENCY."
+  schemaPageType="CollectionPage"
 >
   <PageIntro
-    eyebrow="Dispatches & Record"
-    title="Newsroom."
-    description="A transparent distinction between verified published announcements, current pre-incorporation editorial context, and planned future communications."
+    title="Newsroom & Editorial Notes."
+    description="Verified launch updates, technical briefings across active initiatives, and long-horizon perspectives explaining what ASCEDENCY is building and why."
   />
 
   <section class="bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
       <NewsroomFeed
         client:load
-        published={publishedAnnouncements}
-        records={newsroomRecords}
+        entries={newsroomEntries}
+        publishedCount={publishedPressReleasesCount}
+        contactEmail={siteConfig.contactEmail}
       />
     </div>
   </section>

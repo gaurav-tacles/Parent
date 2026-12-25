@@ -5,32 +5,48 @@ import { ventures, getProductHref } from '@/data/ventures';
 import { siteConfig } from '@/config/site';
 
 const primaryLaunch = ventures.find((v) => v.priority === 'primary-launch');
-const supportingVentures = ventures.filter((v) => v.priority !== 'primary-launch');
+const foundationalVentures = ventures.filter((v) =>
+  ['devlead-labs', 'debpth', 'regexvault'].includes(v.slug)
+);
+const productInitiatives = ventures.filter((v) =>
+  ['slycie', 'mycie', 'roamly', 'nearnest'].includes(v.slug)
+);
 ---
 
 <BaseLayout
   title="Products"
-  description="Current technology initiatives under PARENT: Scarous (first planned commercial launch), DevLead Labs, DEBPTH, and RegexVault."
+  description="Technology initiatives and early concepts under ASCEDENCY: Scarous AI (launching 4 January 2027), DevLead Labs, DEBPTH, RegexVault, Slycie, Mycie, Roamly, and NearNest."
+  schemaPageType="CollectionPage"
+  schemaMainEntity={{
+    '@type': 'ItemList',
+    name: 'ASCEDENCY Portfolio Initiatives',
+    numberOfItems: ventures.length,
+    itemListElement: ventures.map((v, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: v.name,
+      description: v.summary,
+      ...(siteConfig.siteUrl ? { url: `${siteConfig.siteUrl}${getProductHref(v.slug)}` } : {}),
+    })),
+  }}
 >
   <PageIntro
-    eyebrow="Current Initiatives"
     title="Current ventures and projects."
-    description="Active pre-incorporation initiatives developed within PARENT’s initial technology focus, led by Scarous as our first planned commercial launch."
+    description="Pre-incorporation initiatives developed within ASCEDENCY’s initial software focus, led by Scarous AI (confirmed launch date: 4 January 2027)."
   />
 
-  <!-- Portfolio Overview Strip -->
+  <!-- Portfolio Overview Navigation Strip -->
   <section class="border-b border-outline bg-surface-elevated">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-      <div class="md:col-span-6 flex flex-col gap-1">
-        <span class="text-label-sm uppercase text-accent-bronze">What PARENT Is Building</span>
-        <p class="text-body-md text-on-surface-muted text-pretty">
-          Four pre-incorporation software and research initiatives progressing from first principles before considering broader industries.
+      <div class="md:col-span-5 flex flex-col gap-1">
+        <p class="text-body-md text-on-surface text-pretty font-medium">
+          Eight initiatives organized by actual development maturity—from commercial launch preparation to early conceptual framing.
         </p>
       </div>
 
       <nav
         aria-label="Jump to product summary"
-        class="md:col-span-6 flex flex-wrap md:justify-end gap-2"
+        class="md:col-span-7 flex flex-wrap md:justify-end gap-2"
       >
         {
           ventures.map((v) => (
@@ -38,7 +54,6 @@ const supportingVentures = ventures.filter((v) => v.priority !== 'primary-launch
               href={getProductHref(v.slug)}
               class="min-h-11 sm:min-h-0 inline-flex items-center gap-2 px-3.5 py-2 bg-surface border border-outline rounded-sm text-label-md text-on-surface hover:border-primary hover:bg-surface-tinted transition-colors"
             >
-              <span class="text-label-sm text-accent-bronze">{v.index}</span>
               <span>{v.name}</span>
             </a>
           ))
@@ -47,41 +62,36 @@ const supportingVentures = ventures.filter((v) => v.priority !== 'primary-launch
     </div>
   </section>
 
-  <!-- Primary Commercial Launch Track: Scarous -->
+  <!-- Primary Commercial Launch Track: Scarous AI -->
   {
     primaryLaunch && (
       <section class="border-b border-outline bg-surface">
-        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
-          <div class="flex items-center gap-3 mb-6">
-            <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
+        <div
+          data-reveal
+          class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20"
+        >
+          <div class="mb-6">
             <span class="text-label-sm uppercase text-accent-bronze">
-              Priority Track · {primaryLaunch.status}
+              Upcoming Commercial Launch — 4 January 2027
             </span>
           </div>
 
           <article
             id={primaryLaunch.slug}
-            class="scroll-mt-24 border border-outline border-l-2 border-l-accent rounded-sm bg-surface-elevated p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+            class="scroll-mt-24 border border-outline rounded-sm bg-surface-elevated p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start card-hover-lift"
           >
             <div class="lg:col-span-5 flex flex-col gap-4 lg:border-r lg:border-outline lg:pr-10">
-              <div class="flex items-center justify-between gap-4">
-                <span class="text-label-sm text-accent-bronze">{primaryLaunch.index}</span>
-                <span class="text-label-sm uppercase text-ocean-deep">{primaryLaunch.category}</span>
-              </div>
+              <span class="text-label-sm uppercase text-ocean-deep">{primaryLaunch.category}</span>
               <h2 class="text-display-lg text-on-surface">{primaryLaunch.name}</h2>
               <p class="text-body-sm text-on-surface-muted">
-                {primaryLaunch.stage} · {primaryLaunch.launchNote}
+                <strong class="text-on-surface font-semibold">Confirmed Launch Date: 4 January 2027</strong> — {primaryLaunch.stage}
               </p>
               <div class="pt-2">
                 <a
                   href={getProductHref(primaryLaunch.slug)}
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors"
+                  class="btn-square-fill inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md"
                 >
                   <span>Explore {primaryLaunch.name}</span>
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
                 </a>
               </div>
             </div>
@@ -92,11 +102,11 @@ const supportingVentures = ventures.filter((v) => v.priority !== 'primary-launch
 
               <div class="pt-4 border-t border-outline">
                 <span class="text-label-sm uppercase text-on-surface-muted block mb-3">
-                  Primary Focus Areas
+                  Established Architectural Priorities
                 </span>
-                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {primaryLaunch.focusAreas.map((area) => (
-                    <li class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm text-body-sm text-on-surface">
+                    <li class="pt-2 border-t border-outline text-body-sm text-on-surface">
                       {area}
                     </li>
                   ))}
@@ -109,57 +119,48 @@ const supportingVentures = ventures.filter((v) => v.priority !== 'primary-launch
     )
   }
 
-  <!-- Supporting Initiatives -->
+  <!-- Supporting Foundational Initiatives -->
   <section class="border-b border-outline bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20"
+    >
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline pb-6 mb-10">
-        <div class="flex flex-col gap-2">
-          <span class="text-label-sm uppercase text-ocean-deep">Engineering, Research &amp; Utilities</span>
-          <h2 class="text-headline-lg text-on-surface">Ongoing initiatives and projects.</h2>
-        </div>
+        <h2 class="text-headline-lg text-on-surface">Ongoing engineering &amp; research initiatives.</h2>
         <p class="text-body-sm text-on-surface-muted max-w-sm md:text-right">
-          Pre-incorporation projects under {siteConfig.name}, distinct from legal subsidiaries.
+          Active pre-release workstreams shaping software tooling, structured knowledge systems, and reliable developer utilities.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {
-          supportingVentures.map((venture) => (
+          foundationalVentures.map((venture) => (
             <article
               id={venture.slug}
-              class="scroll-mt-24 h-full border border-outline rounded-sm bg-surface p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-150 hover:border-outline-strong"
+              class="scroll-mt-24 h-full border border-outline rounded-sm bg-surface p-7 sm:p-8 flex flex-col justify-between gap-6 card-hover-lift"
             >
               <div class="flex flex-col gap-4">
-                <header class="flex items-center justify-between gap-3">
-                  <span class="text-label-sm text-accent-bronze">{venture.index}</span>
+                <header class="flex items-center justify-between gap-3 pb-3 border-b border-outline">
                   <span class="text-label-sm uppercase text-ocean-deep">{venture.category}</span>
+                  <span class="text-label-sm text-accent-bronze">{venture.status}</span>
                 </header>
 
                 <div>
                   <h3 class="text-headline-md text-on-surface mb-2">{venture.name}</h3>
-                  <span class="text-label-sm text-on-surface-muted block mb-3">{venture.status}</span>
                   <p class="text-body-md text-on-surface-muted text-pretty">{venture.summary}</p>
                 </div>
 
-                <ul class="flex flex-wrap gap-2 pt-2">
-                  {venture.focusAreas.map((area) => (
-                    <li class="px-2.5 py-1 bg-surface-elevated border border-outline rounded-xs text-[12px] font-label text-on-surface-muted">
-                      {area}
-                    </li>
-                  ))}
-                </ul>
+                <p class="text-body-sm text-on-surface-muted pt-2 border-t border-outline">
+                  {venture.focusAreas.join(' / ')}
+                </p>
               </div>
 
-              <footer class="pt-4 border-t border-outline flex items-center justify-between">
+              <footer class="pt-4 border-t border-outline flex items-center justify-between gap-3">
                 <a
                   href={getProductHref(venture.slug)}
-                  class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-0.5 hover:border-accent hover:text-ocean-deep transition-colors"
+                  class="pen-underline font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors"
                 >
-                  <span>View {venture.name}</span>
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
+                  View {venture.name}
                 </a>
                 <span class="text-label-sm text-on-surface-muted">{venture.launchNote}</span>
               </footer>
@@ -170,21 +171,75 @@ const supportingVentures = ventures.filter((v) => v.priority !== 'primary-launch
     </div>
   </section>
 
+  <!-- Browser Extensions & Web Applications -->
+  <section class="border-b border-outline bg-surface">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20"
+    >
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline pb-6 mb-10">
+        <h2 class="text-headline-lg text-on-surface">Early product concepts &amp; scoped tools.</h2>
+        <p class="text-body-sm text-on-surface-muted max-w-sm md:text-right">
+          Unlaunched extension and web-application concepts clearly separated from commercial release commitments.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        {
+          productInitiatives.map((venture) => (
+            <article
+              id={venture.slug}
+              class="scroll-mt-24 h-full border border-outline rounded-sm bg-surface-elevated p-7 sm:p-8 flex flex-col justify-between gap-6 card-hover-lift"
+            >
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center justify-between gap-3 pb-3 border-b border-outline">
+                  <span class="text-label-sm uppercase text-on-surface-muted">{venture.stage}</span>
+                  <span class="text-label-sm uppercase text-ocean-deep">{venture.category}</span>
+                </header>
+
+                <div>
+                  <h3 class="text-headline-md text-on-surface mb-2">{venture.name}</h3>
+                  <p class="text-body-md text-on-surface-muted text-pretty">{venture.summary}</p>
+                </div>
+
+                <p class="text-body-sm text-on-surface-muted pt-1">
+                  {venture.focusAreas.join(' / ')}
+                </p>
+              </div>
+
+              <footer class="pt-4 border-t border-outline flex items-center justify-between gap-3">
+                <a
+                  href={getProductHref(venture.slug)}
+                  class="pen-underline font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors"
+                >
+                  View {venture.name}
+                </a>
+                <span class="text-label-sm text-accent-bronze">{venture.status}</span>
+              </footer>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Collaboration CTA -->
-  <section class="bg-surface">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+  <section class="bg-surface-elevated">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+    >
       <div class="flex flex-col gap-2 max-w-xl">
-        <span class="text-label-sm uppercase text-accent-bronze">Initiative Stewardship</span>
         <h2 class="text-headline-md text-on-surface">Interested in collaborating on an initiative?</h2>
         <p class="text-body-md text-on-surface-muted">
-          Learn how we work and prepare an introduction on our Join Us page.
+          Learn how we evaluate early engineering, research, and product alignment or prepare an introduction note.
         </p>
       </div>
       <a
         href="/join-us#contact"
-        class="inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors"
+        class="btn-square-fill inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md"
       >
-        Visit Join Us
+        <span>Visit Join Us</span>
       </a>
     </div>
   </section>

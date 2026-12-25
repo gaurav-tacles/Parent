@@ -1,0 +1,29 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className = '' } = Astro.props;
+const characters = Array.from(text);
+---
+
+<span class={`wordmark-roll ${className}`}>
+  <span class="sr-only">{text}</span>
+  {
+    characters.map((char, index) => {
+      const displayChar = char === ' ' ? '\u00A0' : char;
+      const reverseIndex = characters.length - 1 - index;
+      return (
+        <span class="wordmark-slot" aria-hidden="true">
+          <span class="wordmark-spacer">{displayChar}</span>
+          <span class="wordmark-track" style={`--wm-index: ${reverseIndex};`}>
+            <span class="wordmark-glyph" data-char={displayChar}>
+              {displayChar}
+            </span>
+          </span>
+        </span>
+      );
+    })
+  }
+</span>

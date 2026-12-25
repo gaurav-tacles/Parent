@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,13 +41,19 @@ function conditionalSitemap(siteUrl) {
         }
 
         const outDir = fileURLToPath(dir);
-        const urls = pages
-          .map((p) => p.pathname)
-          .filter((pathname) => pathname !== '404/' && pathname !== '404')
-          .map((pathname) => {
-            const cleanPath = pathname === '' ? '/' : `/${pathname.replace(/\/+$/, '')}`;
-            return `  <url>\n    <loc>${siteUrl}${cleanPath}</loc>\n  </url>`;
-          });
+        const excludedRoutes = new Set(['404/', '404', 'accessibility/', 'accessibility']);
+        const uniquePaths = Array.from(
+          new Set(
+            pages
+              .map((p) => p.pathname)
+              .filter((pathname) => !excludedRoutes.has(pathname))
+              .map((pathname) => (pathname === '' ? '/' : `/${pathname.replace(/\/+$/, '')}`))
+          )
+        ).sort();
+
+        const urls = uniquePaths.map(
+          (cleanPath) => `  <url>\n    <loc>${siteUrl}${cleanPath}</loc>\n  </url>`
+        );
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
         fs.writeFileSync(path.join(outDir, 'sitemap.xml'), xml, 'utf-8');
@@ -60,7 +65,7 @@ function conditionalSitemap(siteUrl) {
 
 export default defineConfig({
   ...(configuredSiteUrl ? { site: configuredSiteUrl } : {}),
-  integrations: [react(), mdx(), conditionalSitemap(configuredSiteUrl)],
+  integrations: [react(), conditionalSitemap(configuredSiteUrl)],
   vite: {
     plugins: [tailwindcss()],
     build: {

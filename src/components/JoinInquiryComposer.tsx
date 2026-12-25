@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 interface JoinInquiryComposerProps {
-  contactEmail: string;
+  contactEmail: string | null;
   isEmailConfigured: boolean;
 }
 
@@ -14,15 +14,18 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
   const [message, setMessage] = useState('');
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
 
-  const formattedSubject = `[PARENT Inquiry] ${area}${name.trim() ? ` — ${name.trim()}` : ''}`;
+  const formattedSubject = `[ASCEDENCY Inquiry] ${area}${name.trim() ? ` — ${name.trim()}` : ''}`;
   const formattedBody = `Name: ${name.trim() || '(Not provided)'}\nArea of Interest: ${area}\n\nNote:\n${
     message.trim() || '(Please include your background or area of interest.)'
   }`;
   const fullDraft = `Subject: ${formattedSubject}\n\n${formattedBody}`;
 
-  const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(
-    formattedSubject
-  )}&body=${encodeURIComponent(formattedBody)}`;
+  const mailtoHref =
+    contactEmail
+      ? `mailto:${contactEmail}?subject=${encodeURIComponent(
+          formattedSubject
+        )}&body=${encodeURIComponent(formattedBody)}`
+      : undefined;
 
   const handleCopyDraft = async () => {
     try {
@@ -41,12 +44,11 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
       className="bg-surface-elevated border border-outline rounded-sm p-6 sm:p-10 flex flex-col gap-6"
     >
       <div className="flex flex-col gap-2">
-        <span className="text-label-sm uppercase text-accent-bronze">Local Draft Composer</span>
         <h2 className="text-headline-md text-on-surface">Prepare an introduction</h2>
         <p className="text-body-md text-on-surface-muted text-pretty">
-          {isEmailConfigured
-            ? 'Compose a note below to open your email client addressed to the configured contact address, or copy the draft directly.'
-            : 'No backend submission or active public inbox is enabled during pre-incorporation. Use this helper to format and copy a clean introduction draft locally.'}
+          {isEmailConfigured && contactEmail
+            ? `Compose a structured draft below and open your local email application addressed to ${contactEmail}, or copy the formatted text. This page does not transmit form submissions directly to a server.`
+            : 'No backend form submission is enabled. Use this helper to format and copy a clean introduction draft locally.'}
         </p>
       </div>
 
@@ -58,7 +60,7 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Optional"
-            className="w-full px-3.5 py-2.5 bg-surface border border-outline-strong rounded-sm text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:outline-none"
+            className="field-control text-body-md"
           />
         </label>
 
@@ -67,7 +69,7 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
           <select
             value={area}
             onChange={(e) => setArea(e.target.value)}
-            className="w-full px-3.5 py-2.5 bg-surface border border-outline-strong rounded-sm text-body-md text-on-surface focus:border-primary focus:outline-none"
+            className="field-control text-body-md"
           >
             <option>Engineering &amp; Systems</option>
             <option>Product &amp; Research</option>
@@ -85,15 +87,15 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share what you are building, researching, or exploring..."
-          className="w-full px-3.5 py-2.5 bg-surface border border-outline-strong rounded-sm text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:outline-none"
+          className="field-control text-body-md"
         />
       </label>
 
       <div className="flex flex-wrap items-center gap-3 pt-2">
-        {isEmailConfigured && (
+        {isEmailConfigured && mailtoHref && (
           <a
             href={mailtoHref}
-            className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-md hover:bg-ocean-deep transition-colors duration-150"
+            className="btn-square-fill inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-md"
           >
             <span>Open in Email Client</span>
           </a>
@@ -102,10 +104,10 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
         <button
           type="button"
           onClick={handleCopyDraft}
-          className={`min-h-11 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm font-label text-label-md transition-colors duration-150 ${
+          className={`btn-square-fill min-h-11 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm font-label text-label-md ${
             isEmailConfigured
-              ? 'bg-surface-elevated text-on-surface border border-outline-strong hover:bg-surface-tinted'
-              : 'bg-primary text-on-primary border border-primary hover:bg-ocean-deep hover:border-ocean-deep'
+              ? 'btn-square-fill-light bg-surface-elevated text-on-surface border border-control-border'
+              : 'bg-primary text-on-primary border border-primary'
           }`}
         >
           <span>
@@ -115,11 +117,9 @@ export const JoinInquiryComposer: React.FC<JoinInquiryComposerProps> = ({
           </span>
         </button>
 
-        {!isEmailConfigured && (
-          <span className="font-mono text-[11px] text-on-surface-muted">
-            Local-only draft — not transmitted over the network
-          </span>
-        )}
+        <span className="font-mono text-[11px] text-on-surface-muted">
+          Local draft only — “Open in Email Client” launches your mail app; no data is sent to a backend server.
+        </span>
       </div>
 
       <div role="status" aria-live="polite" className="text-body-sm text-on-surface-muted">

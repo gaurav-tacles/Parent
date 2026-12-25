@@ -16,19 +16,26 @@ const relatedCaseStudies = getCaseStudiesForProduct('devlead-labs');
 <BaseLayout
   title={`${venture.name} — Products`}
   description={`${venture.name} (${venture.category}) — ${venture.summary}`}
+  schemaBreadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Products', path: '/products' },
+    { name: venture.name, path: '/products/devlead-labs' },
+  ]}
+  schemaMainEntity={{
+    '@type': 'Thing',
+    name: venture.name,
+    description: venture.summary,
+  }}
 >
   <ProductBreadcrumb productName={venture.name} />
 
-  <!-- 1. Engineering Identity Hero -->
+  <!-- Engineering Identity Hero -->
   <section class="border-b border-outline bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
       <div class="lg:col-span-8 flex flex-col gap-4">
-        <div class="inline-flex items-center gap-3">
-          <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-          <span class="text-label-sm uppercase text-ocean-deep">
-            {venture.index} · {venture.status} · {venture.category}
-          </span>
-        </div>
+        <span class="text-label-sm uppercase text-ocean-deep">
+          {venture.status} — {venture.category}
+        </span>
 
         <h1 class="text-display-xl text-on-surface text-balance">{venture.name}</h1>
 
@@ -38,23 +45,21 @@ const relatedCaseStudies = getCaseStudiesForProduct('devlead-labs');
       </div>
 
       <div class="lg:col-span-4 bg-surface-elevated border border-outline rounded-sm p-6 flex flex-col gap-2">
-        <span class="text-label-sm uppercase text-accent-bronze">Portfolio Role</span>
         <p class="text-body-md text-on-surface font-medium">
           Applied Engineering &amp; Technical Coordination Workbench
         </p>
         <span class="text-body-sm text-on-surface-muted">
-          {venture.stage} · {siteConfig.name}
+          {venture.stage} — {siteConfig.name}
         </span>
       </div>
     </div>
   </section>
 
-  <!-- 2. Portfolio Purpose & Practical Engineering Focus -->
+  <!-- Portfolio Purpose & Practical Engineering Focus -->
   <section class="border-b border-outline bg-surface-elevated">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-12">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-5 flex flex-col gap-3">
-          <span class="text-label-sm uppercase text-accent-bronze">Engineering Identity</span>
           <h2 class="text-headline-lg text-on-surface text-balance">
             Clarity in day-to-day technical judgment.
           </h2>
@@ -73,16 +78,14 @@ const relatedCaseStudies = getCaseStudiesForProduct('devlead-labs');
         </div>
       </div>
 
-      <!-- Conceptual Decision Cycle Diagram -->
       <DevLeadCycleDiagram />
     </div>
   </section>
 
-  <!-- 3. Numbered Editorial Breakdown (Distinct from Scarous card grid) -->
+  <!-- Editorial Breakdown -->
   <section class="border-b border-outline bg-surface">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-4 flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-ocean-deep">Workflow Scope</span>
         <h2 class="text-headline-lg text-on-surface text-balance">
           Three pillars of engineering clarity.
         </h2>
@@ -93,13 +96,10 @@ const relatedCaseStudies = getCaseStudiesForProduct('devlead-labs');
 
       <div class="lg:col-span-8 border-t border-outline">
         {
-          venture.capabilities.map((cap, idx) => (
-            <div class="py-6 sm:py-7 border-b border-outline grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 text-label-sm text-accent-bronze">0{idx + 1}</span>
-              <div class="col-span-10 flex flex-col gap-2">
-                <h3 class="text-title-lg text-on-surface">{cap.title}</h3>
-                <p class="text-body-md text-on-surface-muted text-pretty">{cap.description}</p>
-              </div>
+          venture.capabilities.map((cap) => (
+            <div class="py-6 sm:py-7 border-b border-outline flex flex-col gap-2">
+              <h3 class="text-title-lg text-on-surface">{cap.title}</h3>
+              <p class="text-body-md text-on-surface-muted text-pretty">{cap.description}</p>
             </div>
           ))
         }
@@ -107,7 +107,6 @@ const relatedCaseStudies = getCaseStudiesForProduct('devlead-labs');
     </div>
   </section>
 
-  <!-- 4. Maturity & Pending Documentation -->
   <MaturityHorizon
     productName={venture.name}
     maturity={venture.maturity}

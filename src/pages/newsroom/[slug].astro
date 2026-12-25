@@ -1,0 +1,197 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  newsroomEntries,
+  getNewsArticleBySlug,
+  getNewsArticleHref,
+} from '@/data/newsroom';
+import { siteConfig } from '@/config/site';
+
+export function getStaticPaths() {
+  return newsroomEntries.map((entry) => ({
+    params: { slug: entry.slug },
+  }));
+}
+
+const { slug } = Astro.params as { slug: string };
+const article = getNewsArticleBySlug(slug);
+const relatedEntries = newsroomEntries
+  .filter((entry) => entry.slug !== article.slug)
+  .slice(0, 2);
+---
+
+<BaseLayout
+  title={`${article.title} — Newsroom`}
+  description={article.summary}
+  ogType="article"
+  schemaBreadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Newsroom', path: '/newsroom' },
+    { name: article.title, path: `/newsroom/${article.slug}` },
+  ]}
+  schemaExtraNodes={[
+    {
+      '@type': 'Article',
+      headline: article.title,
+      description: article.summary,
+      articleSection: article.category,
+      ...(article.publishedDate ? { datePublished: article.publishedDate } : {}),
+      author: {
+        '@type': 'Organization',
+        name: siteConfig.name,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: siteConfig.name,
+      },
+    },
+  ]}
+>
+  <nav
+    aria-label="Breadcrumb"
+    class="border-b border-outline bg-surface-elevated"
+  >
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between gap-4">
+      <ol class="flex items-center gap-2 text-label-sm uppercase text-on-surface-muted overflow-hidden">
+        <li>
+          <a href="/newsroom" class="hover:text-on-surface transition-colors">
+            Newsroom
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-on-surface truncate">{article.category}</li>
+      </ol>
+      <a
+        href="/newsroom"
+        class="pen-underline font-label text-label-sm text-on-surface hover:text-ocean-deep shrink-0"
+      >
+        Back to Newsroom
+      </a>
+    </div>
+  </nav>
+
+  <article class="bg-surface">
+    <header class="border-b border-outline bg-surface">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20">
+        <div class="max-w-3xl flex flex-col gap-5">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-label-sm">
+            <span class="uppercase text-ocean-deep">
+              {article.category}
+            </span>
+            <span class="uppercase text-accent-bronze">{article.dateOrStatus}</span>
+            <span class="text-on-surface-muted">{article.readingTime}</span>
+          </div>
+
+          <h1 class="text-display-lg text-on-surface text-balance">{article.title}</h1>
+
+          <p class="text-body-lg text-on-surface-muted text-pretty leading-relaxed">
+            {article.summary}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="border-b border-outline bg-surface-elevated">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-8 flex flex-col gap-10 max-w-prose">
+          {
+            article.sections.map((section) => (
+              <section class="flex flex-col gap-3.5">
+                <h2 class="text-headline-md text-on-surface text-balance">
+                  {section.heading}
+                </h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p class="text-body-lg text-on-surface-muted text-pretty leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
+              </section>
+            ))
+          }
+        </div>
+
+        <aside
+          aria-label="Dispatch context"
+          class="lg:col-span-4 border border-outline bg-surface rounded-sm p-6 sm:p-8 flex flex-col gap-5"
+        >
+          <dl class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <dt class="text-label-sm uppercase text-on-surface-muted">Category</dt>
+              <dd class="text-body-md font-medium text-on-surface">{article.category}</dd>
+            </div>
+            <div class="flex flex-col gap-1">
+              <dt class="text-label-sm uppercase text-on-surface-muted">Type</dt>
+              <dd class="text-body-sm text-on-surface">{article.kind}</dd>
+            </div>
+            <div class="flex flex-col gap-1">
+              <dt class="text-label-sm uppercase text-on-surface-muted">Schedule / Reference</dt>
+              <dd class="text-body-sm text-accent-bronze font-medium">{article.dateOrStatus}</dd>
+            </div>
+          </dl>
+
+          {
+            article.relatedPath && (
+              <div class="pt-4 border-t border-outline flex flex-col gap-3">
+                <a
+                  href={article.relatedPath.href}
+                  class="btn-square-fill inline-flex items-center justify-center px-5 py-2.5 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md"
+                >
+                  <span>{article.relatedPath.label}</span>
+                </a>
+                <a
+                  href="/newsroom"
+                  class="btn-square-fill btn-square-fill-light inline-flex items-center justify-center px-5 py-2.5 bg-surface-elevated text-on-surface border border-control-border rounded-sm font-label text-label-md"
+                >
+                  <span>All Newsroom Dispatches</span>
+                </a>
+              </div>
+            )
+          }
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <section class="bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-16 flex flex-col gap-8">
+      <div class="flex items-center justify-between gap-4 border-b border-outline pb-4">
+        <h2 class="text-headline-sm text-on-surface">Continue Reading</h2>
+        <a
+          href="/newsroom"
+          class="pen-underline font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors"
+        >
+          View All Dispatches
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {
+          relatedEntries.map((entry) => (
+            <article class="border border-outline bg-surface-elevated rounded-sm p-6 sm:p-7 flex flex-col justify-between gap-4 card-hover-lift">
+              <div class="flex flex-col gap-2">
+                <span class="text-label-sm uppercase text-ocean-deep">{entry.category}</span>
+                <h3 class="text-title-lg text-on-surface">
+                  <a
+                    href={getNewsArticleHref(entry.slug)}
+                    class="hover:text-ocean-deep transition-colors"
+                  >
+                    {entry.title}
+                  </a>
+                </h3>
+                <p class="text-body-sm text-on-surface-muted text-pretty">
+                  {entry.summary}
+                </p>
+              </div>
+              <a
+                href={getNewsArticleHref(entry.slug)}
+                class="pen-underline font-label text-label-md text-on-surface hover:text-ocean-deep w-fit"
+              >
+                Read Dispatch
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

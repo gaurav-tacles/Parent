@@ -1,108 +1,139 @@
 ---
 import { siteConfig } from '@/config/site';
+import { ventures, getProductHref } from '@/data/ventures';
 ---
 
 <footer class="relative z-30 bg-footer-surface text-on-footer border-t border-outline">
-  <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-16 flex flex-col gap-10">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-on-footer-muted/20">
-      <div class="md:col-span-5 flex flex-col gap-4">
-        <a href="/" class="inline-flex items-center gap-3 w-fit">
-          <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
-          <span class="font-label text-label-md tracking-[0.16em] uppercase text-on-footer">
-            {siteConfig.name}
-          </span>
-        </a>
-        <p class="font-body text-body-sm text-on-footer-muted max-w-sm">
-          {siteConfig.temporaryIdentityNotice}
-        </p>
-        <div class="flex flex-col gap-1 pt-1">
+  <div
+    data-reveal
+    class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 flex flex-col gap-12"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10 pb-12 border-b border-on-footer-muted/20">
+      <!-- Brand Area -->
+      <div class="md:col-span-2 lg:col-span-5 flex flex-col justify-between gap-6 lg:pr-8">
+        <div class="flex flex-col gap-4">
+          <a
+            href="/"
+            class="inline-flex items-center w-fit py-0.5 text-on-footer hover:text-accent transition-colors duration-150"
+          >
+            <span class="font-label text-label-lg font-semibold tracking-[0.22em] uppercase">
+              {siteConfig.name}
+            </span>
+          </a>
+
+          <p class="font-headline text-title-lg text-on-footer text-pretty max-w-md">
+            Building useful technology today. Creating enduring ventures for tomorrow.
+          </p>
+
+          <p class="font-body text-body-sm text-on-footer-muted text-pretty max-w-md leading-relaxed">
+            ASCEDENCY brings together ambitious ideas, disciplined execution and long-term thinking to develop ventures with practical purpose and lasting potential.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-1.5 pt-2">
+          <span class="font-label text-label-sm uppercase text-on-footer-muted">Direct Inquiries</span>
           {
-            siteConfig.isEmailConfigured ? (
+            siteConfig.contactEmail && (
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
-                class="font-label text-label-md text-on-footer hover:text-accent transition-colors duration-150 w-fit"
+                class="footer-link font-label text-label-md text-on-footer py-0.5"
               >
                 {siteConfig.contactEmail}
               </a>
-            ) : (
-              <span class="font-mono text-body-sm text-on-footer/90">
-                {siteConfig.contactEmail}
-              </span>
             )
           }
-          <span class="font-mono text-[11px] text-on-footer-muted/85">
-            {siteConfig.contactEmailNote}
-          </span>
         </div>
       </div>
 
-      <div class="md:col-span-4 flex flex-col gap-3">
-        <span class="font-label text-label-sm uppercase text-on-footer-muted">Organization</span>
-        <nav aria-label="Footer organization links" class="grid grid-cols-2 gap-y-2.5 gap-x-6">
-          <a href="/" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+      <!-- Organization Navigation -->
+      <div class="lg:col-span-2 flex flex-col gap-4">
+        <span class="font-label text-label-sm uppercase text-on-footer-muted">Company</span>
+        <nav aria-label="Footer organization links" class="flex flex-col gap-2.5">
+          <a href="/" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
             Home
           </a>
-          <a href="/about" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+          <a href="/about" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
             About
           </a>
-          <a href="/products" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
-            Products
-          </a>
-          <a href="/join-us" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
-            Join Us
-          </a>
-          <a href="/leadership" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+          <a href="/leadership" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
             Leadership
           </a>
-          <a href="/newsroom" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+          <a href="/newsroom" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
             Newsroom
           </a>
-          <a href="/faq" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors">
+          <a href="/faq" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
             FAQ
+          </a>
+          <a href="/join-us" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
+            Join Us
           </a>
         </nav>
       </div>
 
-      <div class="md:col-span-3 flex flex-col gap-3">
-        <span class="font-label text-label-sm uppercase text-on-footer-muted">Current Portfolio</span>
-        <div class="flex flex-col gap-2.5">
-          <a href="/products/scarous" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors w-fit">
-            Scarous
-          </a>
-          <a href="/products/devlead-labs" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors w-fit">
-            DevLead Labs
-          </a>
-          <a href="/products/debpth" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors w-fit">
-            DEBPTH
-          </a>
-          <a href="/products/regexvault" class="font-body text-body-sm text-on-footer hover:text-accent transition-colors w-fit">
-            RegexVault
+      <!-- Products & Initiatives -->
+      <div class="lg:col-span-3 flex flex-col gap-4">
+        <div class="flex items-baseline justify-between gap-3">
+          <span class="font-label text-label-sm uppercase text-on-footer-muted">
+            Portfolio
+          </span>
+          <a
+            href="/products"
+            class="footer-link font-label text-label-sm text-accent py-0.5"
+          >
+            All Initiatives
           </a>
         </div>
+        <nav aria-label="Footer portfolio links" class="grid grid-cols-2 gap-y-2.5 gap-x-6">
+          {
+            ventures.map((venture) => (
+              <a
+                href={getProductHref(venture.slug)}
+                class="footer-link font-body text-body-sm text-on-footer-muted py-0.5"
+              >
+                {venture.name}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <!-- Legal & Policies -->
+      <div class="lg:col-span-2 flex flex-col gap-4">
+        <span class="font-label text-label-sm uppercase text-on-footer-muted">
+          Legal
+        </span>
+        <nav aria-label="Legal and policy links" class="flex flex-col gap-2.5">
+          <a href="/privacy" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
+            Privacy Policy
+          </a>
+          <a href="/terms" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
+            Terms &amp; Conditions
+          </a>
+          <a href="/cookie-policy" class="footer-link font-body text-body-sm text-on-footer-muted py-0.5">
+            Cookie Policy
+          </a>
+          <button
+            type="button"
+            data-open-cookie-settings
+            class="footer-link font-body text-body-sm text-on-footer-muted text-left py-0.5 cursor-pointer"
+          >
+            Cookie Preferences
+          </button>
+        </nav>
       </div>
     </div>
 
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 text-on-footer-muted">
-      <div class="flex flex-col gap-1">
-        <p class="font-body text-body-sm">
-          © 2026 {siteConfig.name} (Temporary Working Identity). All rights reserved.
-        </p>
-        <p class="font-mono text-[11px] text-on-footer-muted/85">
-          Earth imagery: NASA Visible Earth (Blue Marble &amp; Black Marble)
-        </p>
-      </div>
-
-      <nav aria-label="Legal and policy links" class="flex flex-wrap items-center gap-5">
-        <a href="/privacy" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors">
-          Privacy Policy
-        </a>
-        <a href="/terms" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors">
-          Terms of Use
-        </a>
-        <a href="/accessibility" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors">
-          Accessibility
-        </a>
-      </nav>
+    <!-- Bottom Copyright Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-on-footer-muted">
+      <p class="font-body text-body-sm">
+        © 2026 {siteConfig.name}. All rights reserved.
+      </p>
+      <a
+        href="/terms#imagery-credits"
+        class="footer-link font-body text-body-sm text-on-footer-muted py-0.5"
+      >
+        Imagery &amp; Attribution Credits
+      </a>
     </div>
   </div>
 </footer>

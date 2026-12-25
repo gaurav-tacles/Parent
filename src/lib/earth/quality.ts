@@ -9,6 +9,7 @@ export interface EarthQualityProfile {
   anisotropy: number;
   enableCloudShadow: boolean;
   enableNormalMap: boolean;
+  enableCloudRelief: boolean;
   textures: {
     color: string;
     normal: string;
@@ -88,11 +89,12 @@ export function buildProfileForTier(tier: QualityTier, maxAnisotropy = 8): Earth
   if (tier === 'low') {
     return {
       tier: 'low',
-      segments: 42,
-      maxPixelRatio: 1.25,
+      segments: 48,
+      maxPixelRatio: 1.5,
       anisotropy: Math.min(2, maxAnisotropy),
       enableCloudShadow: false,
       enableNormalMap: true,
+      enableCloudRelief: false,
       textures: TEXTURE_SETS.low,
     };
   }
@@ -100,22 +102,24 @@ export function buildProfileForTier(tier: QualityTier, maxAnisotropy = 8): Earth
   if (tier === 'medium') {
     return {
       tier: 'medium',
-      segments: 56,
-      maxPixelRatio: 1.5,
+      segments: 64,
+      maxPixelRatio: 1.75,
       anisotropy: Math.min(4, maxAnisotropy),
       enableCloudShadow: true,
       enableNormalMap: true,
+      enableCloudRelief: true,
       textures: TEXTURE_SETS.medium,
     };
   }
 
   return {
     tier: 'high',
-    segments: 72,
+    segments: 96,
     maxPixelRatio: 2,
     anisotropy: Math.min(8, maxAnisotropy),
     enableCloudShadow: true,
     enableNormalMap: true,
+    enableCloudRelief: true,
     textures: TEXTURE_SETS.high,
   };
 }

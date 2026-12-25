@@ -3,6 +3,8 @@ import {
   BackSide,
   DataTexture,
   Group,
+  LinearFilter,
+  LinearMipmapLinearFilter,
   MathUtils,
   Mesh,
   PerspectiveCamera,
@@ -37,9 +39,10 @@ export interface EarthRuntimeOptions {
   stage: HTMLDivElement;
   mount: HTMLDivElement;
   corridorId: string;
-  hintId: string;
   onFallbackChange: (active: boolean) => void;
+  onFatalFallback: () => void;
   onBackgroundChange: (inBackground: boolean) => void;
+  onPrimaryTextureReady?: () => void;
 }
 
 interface CorridorMetrics {
@@ -53,10 +56,20 @@ interface CorridorMetrics {
  * Separated into a dynamic runtime module so Three.js is excluded when WebGL is unavailable and loaded off the critical shell.
  */
 export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
-  const { stage, mount, corridorId, hintId, onFallbackChange, onBackgroundChange } = options;
+  const {
+    stage,
+    mount,
+    corridorId,
+    onFallbackChange,
+    onFatalFallback,
+    onBackgroundChange,
+    onPrimaryTextureReady,
+  } = options;
 
   let disposed = false;
   let rafId = 0;
+  let runtimeCleanup: (() => void) | null = null;
+  let fatalTextureFailure = false;
   let renderer: WebGLRenderer | null = null;
   let camera: PerspectiveCamera | null = null;
   let isDragging = false;
@@ -108,13 +121,6 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
     }
   };
 
-  const updateHint = (text: string, visible: boolean) => {
-    const hintEl = document.getElementById(hintId);
-    if (!hintEl) return;
-    hintEl.textContent = text;
-    hintEl.style.opacity = visible ? '1' : '0';
-  };
-
   const updateScrollTransform = () => {
     const scrollY = window.scrollY || window.pageYOffset || 0;
     const vw = window.innerWidth;
@@ -147,9 +153,6 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
         if (document.activeElement === stage) {
           stage.blur();
         }
-        updateHint('Drag or use arrow keys to rotate', false);
-      } else {
-        updateHint('Drag or use arrow keys to rotate', true);
       }
     }
   };
@@ -159,6 +162,17 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
     onFallbackChange(true);
   };
 
+  const activateFatalTextureFallback = () => {
+    if (disposed || fatalTextureFailure) return;
+    fatalTextureFailure = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    runtimeCleanup?.();
+    onFatalFallback();
+  };
+
   try {
     renderer = new WebGLRenderer({
       antialias: true,
@@ -166,15 +180,16 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
       powerPreference: 'high-performance',
     });
   } catch {
-    activateFallback();
+    disposed = true;
+    onFatalFallback();
     return () => {
       disposed = true;
     };
   }
 
   const scene = new Scene();
-  camera = new PerspectiveCamera(34, 1, 0.1, 50);
-  camera.position.set(0, 0, 4.05);
+  camera = new PerspectiveCamera(30, 1, 0.1, 50);
+  camera.position.set(0, 0, 4.18);
 
   measureCorridor();
 
@@ -192,7 +207,7 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
 
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 1.05;
   renderer.setClearColor(0x000000, 0);
   applyRendererQuality(qualityProfile);
 
@@ -203,11 +218,11 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
   canvas.style.borderRadius = '9999px';
   mount.appendChild(canvas);
 
-  const sunDir = new Vector3(-0.78, 0.34, 0.52).normalize();
+  const sunDir = new Vector3(-0.84, 0.24, 0.48).normalize();
 
   const earthGroup = new Group();
   earthGroup.rotation.z = MathUtils.degToRad(23.44);
-  earthGroup.rotation.x = MathUtils.degToRad(10);
+  earthGroup.rotation.x = MathUtils.degToRad(8);
   scene.add(earthGroup);
 
   const geometriesToDispose: BufferGeometry[] = [];
@@ -252,11 +267,11 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
   materialsToDispose.push(earthMat);
 
   const earthMesh = new Mesh(earthGeo, earthMat);
-  earthMesh.rotation.y = -0.35;
+  earthMesh.rotation.y = -0.44;
   earthGroup.add(earthMesh);
 
   const cloudGeo = new SphereGeometry(
-    1.014,
+    1.012,
     qualityProfile.segments,
     qualityProfile.segments
   );
@@ -265,6 +280,7 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
   const cloudUniforms = {
     uCloudMap: { value: placeholderTex as Texture },
     uSunDir: { value: sunDir },
+    uEnableRelief: { value: qualityProfile.enableCloudRelief ? 1 : 0 },
   };
 
   const cloudMat = new ShaderMaterial({
@@ -277,19 +293,21 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
   materialsToDispose.push(cloudMat);
 
   const cloudMesh = new Mesh(cloudGeo, cloudMat);
-  cloudMesh.rotation.y = -0.24;
+  cloudMesh.rotation.y = -0.30;
   earthGroup.add(cloudMesh);
 
+  const atmosRadius = 1.048;
   const atmosGeo = new SphereGeometry(
-    1.076,
-    Math.min(64, qualityProfile.segments),
-    Math.min(64, qualityProfile.segments)
+    atmosRadius,
+    Math.min(72, qualityProfile.segments),
+    Math.min(72, qualityProfile.segments)
   );
   geometriesToDispose.push(atmosGeo);
 
   const atmosMat = new ShaderMaterial({
     uniforms: {
       uSunDir: { value: sunDir },
+      uAtmosRadius: { value: atmosRadius },
     },
     vertexShader: earthAtmosphereVertexShader,
     fragmentShader: earthAtmosphereFragmentShader,
@@ -336,9 +354,10 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
         if (texOptions.srgb) {
           tex.colorSpace = SRGBColorSpace;
         }
-        if (texOptions.repeatS) {
-          tex.wrapS = RepeatWrapping;
-        }
+        tex.wrapS = RepeatWrapping;
+        tex.generateMipmaps = true;
+        tex.minFilter = LinearMipmapLinearFilter;
+        tex.magFilter = LinearFilter;
         tex.anisotropy = qualityProfile.anisotropy;
         tex.needsUpdate = true;
         texturesToDispose.push(tex);
@@ -357,9 +376,10 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
     { srgb: true },
     (tex) => {
       earthUniforms.uDayMap.value = tex;
+      onPrimaryTextureReady?.();
     },
     () => {
-      activateFallback();
+      activateFatalTextureFallback();
     }
   );
 
@@ -404,7 +424,6 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
     }
     lastX = e.clientX;
     lastY = e.clientY;
-    updateHint('Exploring the Earth · Release to resume', true);
     scheduleNextFrame();
     try {
       stage.setPointerCapture(e.pointerId);
@@ -443,13 +462,8 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
       if (resumeTimeout !== null) window.clearTimeout(resumeTimeout);
       resumeTimeout = window.setTimeout(() => {
         autoResumeAllowed = true;
-        if (!inBackgroundState) {
-          updateHint('Drag or use arrow keys to rotate', true);
-        }
         scheduleNextFrame();
       }, 1200);
-    } else {
-      updateHint('Drag or use arrow keys to rotate', true);
     }
   };
 
@@ -519,6 +533,7 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
     );
     applyRendererQuality(qualityProfile);
     earthUniforms.uEnableCloudShadow.value = qualityProfile.enableCloudShadow ? 1 : 0;
+    cloudUniforms.uEnableRelief.value = qualityProfile.enableCloudRelief ? 1 : 0;
   };
 
   const handleResize = () => {
@@ -627,7 +642,7 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
     scheduleNextFrame();
   }
 
-  return () => {
+  const cleanup = () => {
     disposed = true;
     if (rafId) cancelAnimationFrame(rafId);
     if (resumeTimeout !== null) window.clearTimeout(resumeTimeout);
@@ -659,4 +674,8 @@ export function mountEarthWebGL(options: EarthRuntimeOptions): () => void {
       }
     }
   };
+
+  runtimeCleanup = cleanup;
+  if (fatalTextureFailure) cleanup();
+  return cleanup;
 }

@@ -1,77 +1,58 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { EarthGlobe } from '@/components/EarthGlobe';
-import { ventures, getProductHref } from '@/data/ventures';
+import LetterRoll from '@/components/LetterRoll.astro';
+import { ScarousCountdown } from '@/components/ScarousCountdown';
+import { ventures, getProductHref, getVentureBySlug } from '@/data/ventures';
 import { heroHighlights, perspectiveItems, philosophyPillars } from '@/data/perspective';
 import { siteConfig } from '@/config/site';
+import { SCAROUS_LAUNCH_DATE_LABEL } from '@/lib/scarousCountdown';
+
+const scarous = getVentureBySlug('scarous');
 ---
 
 <BaseLayout title={siteConfig.name} description={siteConfig.description}>
   <EarthGlobe client:load slot="backdrop" />
 
-  <!-- Section 01 — Hero (Left copy & CTAs, Center interactive 3D Earth, Right restrained editorial specs) -->
-  <section
-    id="hero"
-    aria-label="Hero"
-    class="relative pointer-events-none"
-  >
+  <!-- Hero: Left copy & CTAs, Center interactive 3D Earth, Right key facts -->
+  <section id="hero" aria-label="Hero" class="relative pointer-events-none">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-10 md:py-12 lg:py-16 min-h-[calc(100vh-4rem)] lg:min-h-[680px] flex items-center">
       <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center">
         <!-- Left Column: Headline, Supporting Copy, CTAs -->
         <div class="md:col-span-6 lg:col-span-5 flex flex-col gap-4 sm:gap-5 relative z-30 pointer-events-auto">
-          <div class="inline-flex items-center gap-3">
-            <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-            <span class="text-label-sm uppercase text-accent-bronze">
-              {siteConfig.stageLabel}
-            </span>
-          </div>
-
           <h1 class="text-display-xl text-on-surface text-balance">
-            Building What Comes Next.
+            Building What Comes <LetterRoll text="Next." />
           </h1>
 
           <p class="text-body-lg text-on-surface-muted text-pretty max-w-prose">
-            PARENT is an early-stage parent organization—beginning in software and foundational technology while building toward long-horizon initiatives across additional industries.
+            ASCEDENCY is an emerging parent organization founded to build durable software infrastructure first, while laying disciplined foundations for ventures across additional industries over time.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1 sm:pt-2">
             <a
               href="/products"
-              class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-lg border border-primary hover:bg-ocean-deep hover:border-ocean-deep transition-colors duration-150"
+              class="btn-square-fill inline-flex items-center justify-center bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-lg border border-primary"
             >
               <span>Explore Current Initiatives</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
             </a>
 
             <a
               href="/about"
-              class="inline-flex items-center justify-center gap-2 bg-surface-elevated text-on-surface border border-outline-strong px-6 py-3 rounded-sm font-label text-label-lg hover:bg-surface-tinted hover:border-primary transition-colors duration-150"
+              class="btn-square-fill btn-square-fill-light inline-flex items-center justify-center bg-surface-elevated text-on-surface border border-control-border px-6 py-3 rounded-sm font-label text-label-lg"
             >
-              <span>About the Organization</span>
+              <span>About ASCEDENCY</span>
             </a>
           </div>
         </div>
 
-        <!-- Center Column: Dedicated unobstructed corridor for the interactive 3D Earth -->
+        <!-- Center Column: Dedicated unobstructed corridor for interactive 3D Earth -->
         <div
           id="earth-hero-corridor"
-          class="md:col-span-6 lg:col-span-5 h-[290px] sm:h-[330px] md:h-[360px] lg:h-[465px] flex items-end justify-center pointer-events-none select-none"
-        >
-          <div class="relative z-30 inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-surface-elevated/95 border border-outline rounded-sm pointer-events-none select-none">
-            <span class="w-1.5 h-1.5 rounded-full bg-ocean" aria-hidden="true"></span>
-            <span
-              id="earth-interaction-hint"
-              class="text-label-sm text-on-surface-muted transition-opacity duration-200 select-none"
-            >
-              Drag or use arrow keys to rotate
-            </span>
-          </div>
-        </div>
+          aria-hidden="true"
+          class="md:col-span-6 lg:col-span-5 h-[290px] sm:h-[330px] md:h-[360px] lg:h-[465px] pointer-events-none select-none"
+        ></div>
 
-        <!-- Right Column: Restrained supporting editorial balance -->
+        <!-- Right Column: Restrained factual summary -->
         <div class="hidden md:flex md:col-span-12 lg:col-span-2 flex-row lg:flex-col justify-between lg:justify-start gap-6 lg:gap-8 border-t lg:border-t-0 lg:border-l border-outline pt-6 lg:pt-0 lg:pl-6 relative z-30 pointer-events-auto">
           {
             heroHighlights.map((item) => (
@@ -86,47 +67,90 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <!-- Section 02 — Organization Introduction -->
-  <section id="about" class="relative z-20 border-t border-b border-outline bg-surface-elevated/84">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
+  <!-- Upcoming Product Launch Spotlight: Scarous AI (4 January 2027) -->
+  <section
+    id="scarous-launch"
+    aria-labelledby="scarous-launch-heading"
+    class="relative z-20 border-t border-b border-outline bg-footer-surface text-on-footer"
+  >
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+    >
+      <div class="lg:col-span-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <span class="text-label-sm uppercase text-accent">
+            Upcoming Product Launch
+          </span>
+          <span class="font-mono text-[12px] uppercase tracking-wider text-on-footer-muted">
+            Confirmed Date: {SCAROUS_LAUNCH_DATE_LABEL}
+          </span>
+        </div>
+
+        <h2 id="scarous-launch-heading" class="text-display-lg text-on-footer text-balance">
+          {scarous.name}
+        </h2>
+
+        <p class="text-body-lg text-on-footer-muted text-pretty max-w-xl">
+          {scarous.summary}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href={getProductHref('scarous')}
+            class="btn-square-fill inline-flex items-center justify-center px-6 py-3 bg-on-footer text-footer-surface border border-on-footer rounded-sm font-label text-label-md hover:text-on-footer"
+          >
+            <span>Explore Scarous AI</span>
+          </a>
+          <a
+            href="/products"
+            class="inline-flex items-center justify-center px-5 py-3 bg-transparent text-on-footer border border-on-footer-muted/40 rounded-sm font-label text-label-md hover:border-on-footer transition-colors"
+          >
+            <span>View Full Portfolio</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 lg:border-l lg:border-on-footer-muted/20 lg:pl-10">
+        <ScarousCountdown client:load theme="dark" showProductLink={false} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Organization Introduction -->
+  <section id="about" class="relative z-20 border-b border-outline bg-surface-elevated/90">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24"
+    >
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div class="lg:col-span-5 flex flex-col gap-4">
-          <div class="inline-flex items-center gap-3">
-            <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-            <span class="text-label-sm uppercase text-on-surface-muted">02 · The Organization</span>
-          </div>
           <h2 class="text-headline-lg text-on-surface text-balance">
             Designed for permanence in a short-term world.
           </h2>
           <p class="text-body-md text-on-surface-muted text-pretty max-w-md">
-            PARENT is a temporary working name for a pre-incorporation organization founded by Patel Gaurav and co-founded by Rana Jayraj to originate and steward durable initiatives.
+            Founded by Patel Gaurav with co-founder Rana Jayraj, ASCEDENCY is organizing long-horizon initiatives from first principles prior to formal incorporation.
           </p>
           <a
             href="/about"
-            class="mt-2 inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-1 hover:border-accent transition-colors w-fit"
+            class="pen-underline mt-2 font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors w-fit"
           >
-            <span>Read our founding charter</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+            Read our founding charter
           </a>
         </div>
 
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div class="bg-surface/95 border border-outline rounded-sm p-7 sm:p-8 flex flex-col gap-3">
-            <span class="text-label-sm uppercase text-accent-bronze">Origin &amp; Scope</span>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 border-t lg:border-t-0 lg:border-l border-outline pt-8 lg:pt-0 lg:pl-10">
+          <div class="flex flex-col gap-3">
             <h3 class="text-title-lg text-on-surface">Technology First, Multi-Industry Horizon</h3>
             <p class="text-body-md text-on-surface-muted text-pretty">
-              Software and digital infrastructure serve as our initial focus because they let a lean team build real capability from first principles—laying groundwork for broader industries ahead.
+              Software and digital infrastructure serve as our initial discipline because they allow a lean team to validate architecture, reliability, and practical utility directly—creating a durable springboard for additional sectors ahead.
             </p>
           </div>
 
-          <div class="bg-surface/95 border border-outline rounded-sm p-7 sm:p-8 flex flex-col gap-3">
-            <span class="text-label-sm uppercase text-ocean-deep">Execution Model</span>
-            <h3 class="text-title-lg text-on-surface">Patient Venture Stewardship</h3>
+          <div class="flex flex-col gap-3">
+            <h3 class="text-title-lg text-on-surface">Patient Initiative Stewardship</h3>
             <p class="text-body-md text-on-surface-muted text-pretty">
-              Each project starts as a concrete technical inquiry with clear ownership. Rather than forcing premature scale, we let practical utility and engineering rigor compound deliberately.
+              Every project begins with a defined problem and direct technical ownership. Rather than chasing rapid hype cycles, initiatives are clearly classified by actual maturity—from upcoming launch readiness to early-concept inquiry.
             </p>
           </div>
         </div>
@@ -134,32 +158,34 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <!-- Section 03 — Our Perspective -->
-  <section id="perspective" class="relative z-20 border-b border-outline bg-surface/82">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
+  <!-- Perspective -->
+  <section id="perspective" class="relative z-20 border-b border-outline bg-surface/86">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24"
+    >
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div class="lg:col-span-5 flex flex-col gap-4">
-          <div class="inline-flex items-center gap-3">
-            <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-            <span class="text-label-sm uppercase text-on-surface-muted">03 · Our Perspective</span>
-          </div>
           <h2 class="text-headline-lg text-on-surface text-balance">
             Long-term thinking, executed with discipline.
           </h2>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Technology is our initial foundation, not our permanent boundary. Every initiative is weighed on its ability to deliver real utility over a ten-year horizon.
+            Technology is our initial foundation, not our permanent boundary. Every initiative is weighed on its ability to deliver dependable utility over a ten-year horizon.
           </p>
+          <a
+            href="/newsroom"
+            class="pen-underline mt-1 font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors w-fit"
+          >
+            Read dispatches in the Newsroom
+          </a>
         </div>
 
         <div class="lg:col-span-7 border-t border-outline">
           {
             perspectiveItems.map((item) => (
-              <div class="py-6 sm:py-7 border-b border-outline grid grid-cols-12 gap-4 sm:gap-6 items-baseline">
-                <span class="col-span-2 text-label-sm text-accent-bronze">{item.index}</span>
-                <div class="col-span-10 flex flex-col gap-2">
-                  <h3 class="text-title-lg text-on-surface">{item.title}</h3>
-                  <p class="text-body-md text-on-surface-muted text-pretty">{item.description}</p>
-                </div>
+              <div class="py-6 sm:py-7 border-b border-outline flex flex-col gap-2">
+                <h3 class="text-title-lg text-on-surface">{item.title}</h3>
+                <p class="text-body-md text-on-surface-muted text-pretty">{item.description}</p>
               </div>
             ))
           }
@@ -168,22 +194,19 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <!-- Section 04 — Portfolio / Current Initiatives -->
-  <section id="ventures" class="relative z-20 border-b border-outline bg-surface-elevated/84">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
+  <!-- Portfolio / Current Initiatives -->
+  <section id="ventures" class="relative z-20 border-b border-outline bg-surface-elevated/90">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24"
+    >
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline pb-8 mb-10 md:mb-12">
-        <div class="flex flex-col gap-3">
-          <div class="inline-flex items-center gap-3">
-            <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-            <span class="text-label-sm uppercase text-on-surface-muted">04 · Current Initiatives</span>
-          </div>
-          <h2 class="text-headline-lg text-on-surface">
-            Active projects and ventures.
-          </h2>
-        </div>
+        <h2 class="text-headline-lg text-on-surface">
+          Active projects and early concepts.
+        </h2>
 
         <p class="text-body-sm text-on-surface-muted max-w-sm md:text-right">
-          Four pre-incorporation initiatives progressing under PARENT—led by Scarous as our first planned commercial launch.
+          Eight initiatives progressing under ASCEDENCY, led by Scarous AI (launching {SCAROUS_LAUNCH_DATE_LABEL}).
         </p>
       </div>
 
@@ -193,18 +216,15 @@ import { siteConfig } from '@/config/site';
             <article
               id={venture.slug}
               class:list={[
-                'h-full flex flex-col justify-between p-7 sm:p-10 border border-outline rounded-sm transition-colors duration-150 hover:border-outline-strong',
+                'h-full flex flex-col justify-between p-7 sm:p-9 border border-outline rounded-sm card-hover-lift',
                 venture.featuredSpan === 'wide' ? 'md:col-span-7' : 'md:col-span-5',
                 venture.surfaceVariant === 'ivory' ? 'bg-surface/95' : 'bg-surface-elevated/98',
               ]}
             >
               <div>
-                <header class="mb-6 flex items-center justify-between gap-4">
-                  <div class="flex items-center gap-3">
-                    <span class="w-4 h-px bg-accent" aria-hidden="true"></span>
-                    <span class="text-label-sm text-on-surface-muted">{venture.index}</span>
-                  </div>
+                <header class="mb-5 flex items-center justify-between gap-4">
                   <span class="text-label-sm uppercase text-ocean-deep">{venture.category}</span>
+                  <span class="text-label-sm text-accent-bronze">{venture.status}</span>
                 </header>
 
                 <h3 class="text-headline-md text-on-surface mb-3">{venture.name}</h3>
@@ -212,27 +232,19 @@ import { siteConfig } from '@/config/site';
                   {venture.summary}
                 </p>
 
-                <ul class="flex flex-wrap gap-2 mb-8" aria-label={`${venture.name} focus areas`}>
-                  {venture.focusAreas.map((area) => (
-                    <li class="px-2.5 py-1 bg-surface-tinted/80 border border-outline rounded-xs text-[12px] font-label text-on-surface-muted">
-                      {area}
-                    </li>
-                  ))}
-                </ul>
+                <p class="text-body-sm text-on-surface-muted mb-7">
+                  {venture.focusAreas.join(' / ')}
+                </p>
               </div>
 
               <footer class="pt-4 border-t border-outline flex flex-wrap items-center justify-between gap-3">
                 <a
                   href={getProductHref(venture.slug)}
-                  class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-0.5 hover:border-accent hover:text-ocean-deep transition-colors"
+                  class="pen-underline font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors"
                 >
-                  <span>Explore {venture.name}</span>
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
+                  Explore {venture.name}
                 </a>
-                <span class="text-label-sm text-accent-bronze">{venture.status}</span>
+                <span class="text-label-sm text-on-surface-muted">{venture.launchNote}</span>
               </footer>
             </article>
           ))
@@ -241,28 +253,26 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <!-- Section 05 — Philosophy & Operating Principles -->
-  <section id="philosophy" class="relative z-20 border-b border-outline bg-surface/82">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
+  <!-- Philosophy & Operating Principles -->
+  <section id="philosophy" class="relative z-20 border-b border-outline bg-surface/86">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24"
+    >
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="max-w-2xl flex flex-col gap-3">
-          <div class="inline-flex items-center gap-3">
-            <span class="w-6 h-px bg-accent" aria-hidden="true"></span>
-            <span class="text-label-sm uppercase text-on-surface-muted">05 · Philosophy &amp; Operating Principles</span>
-          </div>
           <h2 class="text-headline-lg text-on-surface text-balance">
-            Built with intention. Governed for endurance.
+            Built with intention and governed for endurance.
           </h2>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            Three operating standards shared across every active engineering initiative and early-stage inquiry.
+          </p>
         </div>
         <a
           href="/leadership"
-          class="inline-flex items-center gap-2 font-label text-label-md text-on-surface border-b border-outline pb-1 hover:border-accent transition-colors w-fit"
+          class="pen-underline font-label text-label-md text-on-surface hover:text-ocean-deep transition-colors w-fit"
         >
-          <span>Founders &amp; Stewardship</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
+          Founders &amp; Stewardship
         </a>
       </div>
 
@@ -270,7 +280,6 @@ import { siteConfig } from '@/config/site';
         {
           philosophyPillars.map((pillar) => (
             <div class="flex flex-col gap-2.5">
-              <span class="text-label-sm uppercase text-accent-bronze">{pillar.label}</span>
               <h3 class="text-title-lg text-on-surface">{pillar.title}</h3>
               <p class="text-body-md text-on-surface-muted text-pretty">{pillar.description}</p>
             </div>
@@ -280,56 +289,56 @@ import { siteConfig } from '@/config/site';
     </div>
   </section>
 
-  <!-- Section 06 — Global Perspective (Translucent surface allowing persistent Earth subtly behind) -->
-  <section id="global-perspective" class="relative z-20 border-b border-outline bg-surface-elevated/72">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24">
+  <!-- Global Perspective (Translucent surface allowing persistent Earth subtly behind) -->
+  <section id="global-perspective" class="relative z-20 border-b border-outline bg-surface-elevated/74">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24"
+    >
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-5">
           <div class="border border-outline bg-surface-elevated/96 rounded-sm p-8 flex flex-col gap-4">
-            <div class="flex items-center justify-between gap-4">
-              <span class="text-label-sm uppercase text-ocean-deep">06 · Global Perspective</span>
-              <span class="text-label-sm text-on-surface-muted">00°00′ N</span>
-            </div>
-            <div class="w-full h-px bg-outline"></div>
             <h2 class="text-headline-md text-on-surface text-balance">
-              One world. Many possibilities.
+              One world shaped by durable technology across diverse industries.
             </h2>
           </div>
         </div>
 
         <div class="lg:col-span-7 flex flex-col gap-5">
           <p class="text-body-lg text-on-surface text-pretty max-w-prose">
-            The problems worth solving rarely belong to a single market or discipline. Our perspective starts with software and technical systems built cleanly enough to serve people across borders without unnecessary complexity.
+            Meaningful engineering challenges rarely belong to a single market or discipline. Our perspective starts with software and technical systems built cleanly enough to serve people across borders without unnecessary complexity.
           </p>
           <p class="text-body-md text-on-surface-muted text-pretty max-w-prose">
-            As our initial ventures mature toward formal organization formation, we aim to carry the same engineering rigor into new industries when real-world opportunity calls for it.
+            As our initial ventures mature toward formal organization formation, we aim to carry the same engineering rigor into new industries when concrete opportunity calls for it.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 07 — Closing Statement -->
+  <!-- Closing Statement -->
   <section id="closing" class="relative z-20 bg-surface/94">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-20 md:py-28 text-center">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-20 md:py-28 text-center"
+    >
       <div class="max-w-2xl mx-auto flex flex-col items-center">
-        <span class="w-8 h-px bg-accent mb-6" aria-hidden="true"></span>
         <h2 class="text-display-lg text-on-surface text-balance mb-5">
           An independent institution built to endure.
         </h2>
         <p class="text-body-lg text-on-surface-muted text-pretty mb-9">
-          We are assembling the foundation for what comes next—quietly, deliberately, and with an open door for builders who share that standard.
+          We are assembling the foundation for what comes next—deliberately, transparently, and with an open door for builders who share that standard.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <a
             href="/about"
-            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-primary text-on-primary rounded-sm border border-primary font-label text-label-md hover:bg-ocean-deep hover:border-ocean-deep transition-colors duration-150"
+            class="btn-square-fill inline-flex items-center justify-center px-7 py-3.5 bg-primary text-on-primary rounded-sm border border-primary font-label text-label-md"
           >
             <span>Discover Our Organization</span>
           </a>
           <a
             href="/join-us"
-            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-surface-elevated text-on-surface rounded-sm border border-outline-strong font-label text-label-md hover:bg-surface-tinted hover:border-primary transition-colors duration-150"
+            class="btn-square-fill btn-square-fill-light inline-flex items-center justify-center px-7 py-3.5 bg-surface-elevated text-on-surface rounded-sm border border-control-border font-label text-label-md"
           >
             <span>Collaborate With Us</span>
           </a>

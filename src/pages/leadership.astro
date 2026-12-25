@@ -7,19 +7,20 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="Leadership"
-  description="Founder and Co-founder profiles, stewardship responsibilities, and pre-incorporation governance disclosure for PARENT."
+  description="Founder and Co-founder profiles, stewardship responsibilities, and pre-incorporation governance disclosure for ASCEDENCY."
 >
   <PageIntro
-    eyebrow="Founders & Stewardship"
     title="Leadership grounded in accountability."
-    description="PARENT is led at its pre-incorporation stage by Founder Patel Gaurav and Co-founder Rana Jayraj, with direct responsibility across product architecture and engineering execution."
+    description="ASCEDENCY is led at its pre-incorporation stage by Founder Patel Gaurav and Co-founder Rana Jayraj, with direct responsibility across product architecture and engineering execution."
   />
 
   <!-- Editorial Leadership Profiles -->
   <section class="border-b border-outline bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 flex flex-col gap-12">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 flex flex-col gap-12"
+    >
       <div class="max-w-2xl flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-accent-bronze">Founding Leadership</span>
         <h2 class="text-headline-lg text-on-surface text-balance">
           Direct stewardship without premature hierarchy.
         </h2>
@@ -28,38 +29,33 @@ import { siteConfig } from '@/config/site';
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 border-t border-outline pt-10">
         {
           siteConfig.founders.map((founder) => (
-            <article class="bg-surface border border-outline rounded-sm p-7 sm:p-10 flex flex-col justify-between gap-7">
+            <article class="flex flex-col justify-between gap-7 pb-6 lg:pb-0 border-b lg:border-b-0 border-outline">
               <div class="flex flex-col gap-5">
-                <div class="flex items-start justify-between gap-4 pb-5 border-b border-outline">
-                  <div class="flex items-center gap-4">
-                    <div
-                      aria-hidden="true"
-                      class="w-12 h-12 rounded-sm bg-surface-elevated border border-outline-strong flex items-center justify-center font-mono text-label-md text-on-surface"
-                    >
-                      {founder.initials}
-                    </div>
-                    <div class="flex flex-col gap-0.5">
-                      <span class="text-label-sm uppercase text-ocean-deep">{founder.role}</span>
-                      <h3 class="text-headline-md text-on-surface">{founder.name}</h3>
-                    </div>
+                <div class="flex items-center gap-4 pb-5 border-b border-outline">
+                  <div
+                    aria-hidden="true"
+                    class="w-12 h-12 rounded-sm bg-surface border border-outline-strong flex items-center justify-center font-mono text-label-md text-on-surface"
+                  >
+                    {founder.initials}
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="text-label-sm uppercase text-ocean-deep">{founder.role}</span>
+                    <h3 class="text-headline-md text-on-surface">{founder.name}</h3>
                   </div>
                 </div>
 
                 <p class="text-body-lg text-on-surface text-pretty">{founder.focus}</p>
 
                 <div class="flex flex-col gap-2.5">
-                  <span class="text-label-sm uppercase text-accent-bronze">
+                  <h4 class="text-label-sm uppercase text-accent-bronze">
                     Confirmed Responsibilities
-                  </span>
-                  <ul class="flex flex-col gap-2 text-body-md text-on-surface-muted">
+                  </h4>
+                  <ul class="flex flex-col gap-2 text-body-md text-on-surface-muted list-disc pl-5">
                     {founder.verifiedResponsibilities.map((item) => (
-                      <li class="flex items-start gap-2.5">
-                        <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
+                      <li>{item}</li>
                     ))}
                   </ul>
                 </div>
@@ -77,26 +73,28 @@ import { siteConfig } from '@/config/site';
 
   <!-- Governance Posture & Pre-Incorporation Notice -->
   <section class="bg-surface">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12"
+    >
       <div class="lg:col-span-4 flex flex-col gap-3">
-        <span class="text-label-sm uppercase text-ocean-deep">Governance Posture</span>
-        <h2 class="text-headline-md text-on-surface">Pre-incorporation transparency.</h2>
+        <h2 class="text-headline-md text-on-surface">Pre-incorporation governance transparency.</h2>
       </div>
 
-      <div class="lg:col-span-8 bg-surface-elevated border border-outline rounded-sm p-7 sm:p-10 flex flex-col gap-5">
+      <div class="lg:col-span-8 lg:border-l lg:border-outline lg:pl-10 flex flex-col gap-5">
         <p class="text-body-lg text-on-surface text-pretty">
           {siteConfig.temporaryIdentityNotice}
         </p>
-        <p class="text-body-md text-on-surface-muted text-pretty">
-          PARENT does not currently operate a formal board of directors, incorporated holding entity, or legally established subsidiaries, and private founder ownership arrangements are not published. Formal governance documentation and executive disclosures will be updated here once legal formation and permanent naming are completed.
+        <p class="text-body-md text-on-surface-muted text-pretty leading-relaxed">
+          ASCEDENCY does not currently operate a formal board of directors, incorporated holding entity, or legally established subsidiaries, and private founder equity arrangements are not published. Formal governance charters and executive disclosures will be updated here once corporate registration is completed.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-5 border-t border-outline">
           {
             philosophyPillars.map((pillar) => (
               <div class="flex flex-col gap-1">
-                <span class="text-label-sm uppercase text-accent-bronze">{pillar.label}</span>
                 <span class="text-title-md text-on-surface">{pillar.title}</span>
+                <p class="text-body-sm text-on-surface-muted text-pretty">{pillar.description}</p>
               </div>
             ))
           }

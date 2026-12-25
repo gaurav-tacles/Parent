@@ -6,47 +6,63 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="Privacy Policy"
-  description="Pre-incorporation privacy notice describing the static operation, local-only interactions, and hosting log considerations of the PARENT website."
+  description="Pre-incorporation privacy notice describing static operation, consent storage, local interactions, and hosting log considerations for ASCEDENCY."
 >
   <PageIntro
-    eyebrow="Informational Notice"
     title="Privacy Policy."
-    description="An accurate description of how this pre-incorporation static website operates in your browser and what remains subject to hosting configuration."
+    description="An accurate description of how this pre-incorporation static website operates in your browser, what minimal local storage is used, and what remains dependent on hosting configuration."
   />
 
   <section class="bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-4 flex flex-col gap-2">
-        <span class="text-label-sm uppercase text-accent-bronze">Current Scope</span>
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10"
+    >
+      <div class="lg:col-span-4 flex flex-col gap-3">
         <h2 class="text-headline-md text-on-surface">Static site operation.</h2>
+        <p class="text-body-sm text-on-surface-muted text-pretty">
+          For cookie and local preference storage details, see our{' '}
+          <a href="/cookie-policy" class="pen-underline text-on-surface">
+            Cookie Policy
+          </a>.
+        </p>
       </div>
 
-      <div class="lg:col-span-8 flex flex-col gap-6 max-w-3xl">
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">No Application Tracking, Cookies, or Backend Collection</h3>
+      <div class="lg:col-span-8 border-t border-outline max-w-3xl">
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">No Behavioral Tracking, User Accounts, or Form Collection</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            This website is built as static pages with self-hosted fonts and local planetary textures—no external font CDNs or third-party behavioral analytics scripts are loaded at runtime. The application code does not set cookies, persist browser storage (<code class="font-mono text-[0.9em] text-on-surface">localStorage</code> or <code class="font-mono text-[0.9em] text-on-surface">sessionStorage</code>), operate user accounts, or submit form data to a backend database.
+            This website is built as static pages with self-hosted fonts and bundled planetary textures; no external font CDNs, advertising pixels, or third-party behavioral analytics scripts are loaded. The site does not operate user accounts or transmit form submissions to a backend database.
           </p>
         </div>
 
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">Local Browser Interactions</h3>
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Local Browser Interactions &amp; Preference Storage</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Interactive controls—including the 3D WebGL Earth capability probe, FAQ filters, Newsroom filters, and the Join Us draft composer—execute locally inside your browser. Using the Copy Introduction Draft button writes only to your device clipboard when you explicitly activate it. If a verified contact email is configured later via <code class="font-mono text-[0.9em] text-on-surface">PUBLIC_CONTACT_EMAIL</code>, opening a mailto link launches your local email application outside this website.
+            Interactive controls—including the 3D WebGL Earth capability probe, FAQ filters, Newsroom category filters, and the Join Us draft composer—execute locally inside your browser. Using the Copy Introduction Draft button writes only to your device clipboard when you explicitly activate it. The only persistent browser storage key (<code class="font-mono text-[0.9em] text-on-surface">ascedency_cookie_consent_v1</code>) records your consent choice locally in <code class="font-mono text-[0.9em] text-on-surface">localStorage</code> after you respond to the consent notice.
           </p>
         </div>
 
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
           <h3 class="text-title-lg text-on-surface">Infrastructure &amp; Hosting Request Logs</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            When this static website is deployed to a public hosting platform or content delivery network (CDN), that hosting provider may automatically record standard HTTP access logs (such as IP address, browser user-agent, requested path, and timestamp) to deliver pages securely and mitigate abuse. Exact log retention practices depend on the finalized hosting provider and deployment configuration, which remain pending public launch confirmation.
+            When this static website is deployed to a public hosting platform or content delivery network (CDN), that hosting provider may automatically record standard HTTP access logs (such as IP address, browser user-agent, requested path, and timestamp) to deliver pages securely and mitigate abuse. Exact log retention practices depend on the finalized hosting provider and deployment configuration.
           </p>
         </div>
 
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">Future Legal Review</h3>
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Contact &amp; Future Legal Review</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            {siteConfig.temporaryIdentityNotice} This notice describes current technical operation and is not a substitute for formal legal review. Once a permanent legal entity, jurisdiction, hosting provider, and monitored contact channel are finalized—or if future initiatives introduce accounts or operational forms—this policy will be updated accordingly.
+            {siteConfig.temporaryIdentityNotice} Privacy questions regarding this website may be sent to{' '}
+            {siteConfig.contactEmail && (
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                class="text-on-surface underline decoration-outline-strong underline-offset-4 hover:decoration-accent"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            )}.
+            This notice describes current technical operation and is not a substitute for formal legal counsel. Once legal entity formation, jurisdiction, and hosting configuration are finalized, this policy will be updated accordingly.
           </p>
         </div>
       </div>

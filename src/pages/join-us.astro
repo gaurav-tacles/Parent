@@ -6,58 +6,56 @@ import { siteConfig } from '@/config/site';
 
 const contributionAreas = [
   {
-    index: '01',
     discipline: 'Engineering & Systems',
     detail:
-      'Builders focused on resilient architecture, predictable runtime behavior, developer tooling, and durable codebases.',
+      'Builders focused on resilient architecture, predictable failure handling, developer utilities, and durable codebases rather than short-term prototypes.',
   },
   {
-    index: '02',
     discipline: 'Product & Research',
     detail:
-      'Practitioners interested in structured knowledge systems, analytical workflows, and problem-first product design.',
+      'Practitioners interested in structured knowledge synthesis, technical problem framing, and disciplined product scoping.',
   },
   {
-    index: '03',
     discipline: 'Interface & Typography',
     detail:
-      'Designers who favor calm, restrained, accessible interfaces over visual clutter and short-lived trends.',
+      'Designers who value calm, legible, high-contrast interfaces grounded in clarity over decorative trends.',
   },
   {
-    index: '04',
     discipline: 'Operational Craft',
     detail:
-      'People thoughtful about documentation, governance clarity, and building dependable institutional habits early.',
+      'People thoughtful about technical writing, documentation rigor, and establishing reliable organizational habits early.',
   },
 ];
 ---
 
 <BaseLayout
   title="Join Us"
-  description="Collaborate with PARENT — areas of shared interest, pre-incorporation recruitment status, and introduction preparation."
+  description="Collaborate with ASCEDENCY — disciplines aligned with our pre-incorporation initiatives, direct contact at ascedency.in@gmail.com, and local introduction draft composer."
+  schemaPageType="ContactPage"
 >
   <PageIntro
-    eyebrow="Collaboration & Builders"
     title="An open door for deliberate builders."
-    description="PARENT is shaping its early technology initiatives with people who value clarity, quiet craft, and multi-decade thinking."
+    description="ASCEDENCY is developing its early software initiatives with people who value clarity, deliberate engineering craft, and multi-decade thinking."
   />
 
-  <!-- Who May Be Interested & Contribution Areas -->
+  <!-- Contribution Areas & Pre-Incorporation Hiring Disclosure -->
   <section class="border-b border-outline bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+    >
       <div class="lg:col-span-5 flex flex-col gap-4">
-        <span class="text-label-sm uppercase text-accent-bronze">Areas of Contribution</span>
         <h2 class="text-headline-lg text-on-surface text-balance">
           Disciplines aligned with our early work.
         </h2>
         <p class="text-body-md text-on-surface-muted text-pretty">
-          Because PARENT’s initiatives start small and focus on concrete technical and analytical problems, meaningful contributions span engineering, research, design, and steady execution.
+          Because ASCEDENCY’s initiatives begin small around concrete engineering and analytical questions, meaningful alignment starts with shared technical standards rather than premature organizational titles.
         </p>
 
-        <div class="mt-2 p-5 bg-surface border border-outline border-l-2 border-l-accent rounded-sm flex flex-col gap-1.5">
-          <span class="text-label-sm uppercase text-accent-bronze">Recruitment Disclosure</span>
+        <div class="mt-2 pt-4 border-t border-outline flex flex-col gap-1.5">
+          <h3 class="text-label-sm uppercase text-accent-bronze">Hiring &amp; Role Availability</h3>
           <p class="text-body-sm text-on-surface-muted text-pretty">
-            PARENT is pre-incorporation and is not currently advertising open salaried vacancies, formal internships, or active hiring pipelines. This page serves strictly for exploratory dialogue and future alignment.
+            ASCEDENCY is pre-incorporation and is not currently advertising salaried job openings, paid internships, or formal hiring pipelines. Conversations today focus on exploratory alignment and technical exchange.
           </p>
         </div>
       </div>
@@ -65,12 +63,9 @@ const contributionAreas = [
       <div class="lg:col-span-7 border-t border-outline">
         {
           contributionAreas.map((area) => (
-            <div class="py-6 border-b border-outline grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 text-label-sm text-ocean-deep">{area.index}</span>
-              <div class="col-span-10 flex flex-col gap-1.5">
-                <h3 class="text-title-lg text-on-surface">{area.discipline}</h3>
-                <p class="text-body-md text-on-surface-muted text-pretty">{area.detail}</p>
-              </div>
+            <div class="py-6 border-b border-outline flex flex-col gap-1.5">
+              <h3 class="text-title-lg text-on-surface">{area.discipline}</h3>
+              <p class="text-body-md text-on-surface-muted text-pretty">{area.detail}</p>
             </div>
           ))
         }
@@ -78,53 +73,53 @@ const contributionAreas = [
     </div>
   </section>
 
-  <!-- Correspondence Process & Honest Channel Status -->
+  <!-- Correspondence Process & Draft Helper -->
   <section id="contact" class="scroll-mt-24 bg-surface">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+    >
       <div class="lg:col-span-5 flex flex-col gap-5">
         <div class="flex flex-col gap-3">
-          <span class="text-label-sm uppercase text-accent-bronze">Correspondence Status</span>
-          <h2 class="text-headline-lg text-on-surface">How expressions of interest work today.</h2>
+          <h2 class="text-headline-lg text-on-surface">How to get in touch today.</h2>
           <p class="text-body-md text-on-surface-muted text-pretty">
             {
-              siteConfig.isEmailConfigured
-                ? 'You can prepare an introduction below and open it in your email client addressed to our configured inbox.'
-                : 'No monitored public contact email or social channels have been finalized during this pre-incorporation stage. The form opposite prepares a local introduction note for your own records until an official inbox is published.'
+              siteConfig.isEmailConfigured && siteConfig.contactEmail
+                ? `Write directly to ${siteConfig.contactEmail} or use the composer alongside this notice to pre-format an email inside your local mail client.`
+                : 'Use the local composer alongside this notice to prepare an introduction note.'
             }
           </p>
         </div>
 
-        <div class="p-5 bg-surface-elevated border border-outline rounded-sm flex flex-col gap-2">
+        <div class="py-4 border-t border-b border-outline flex flex-col gap-2">
           <span class="text-label-sm uppercase text-on-surface-muted">
-            {siteConfig.isEmailConfigured ? 'Configured Contact Address' : 'Contact Channel Status'}
+            Official Contact Email
           </span>
           {
-            siteConfig.isEmailConfigured ? (
+            siteConfig.isEmailConfigured && siteConfig.contactEmail && (
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
                 class="font-label text-label-lg text-on-surface hover:text-ocean-deep transition-colors w-fit"
               >
                 {siteConfig.contactEmail}
               </a>
-            ) : (
-              <span class="font-mono text-body-sm text-on-surface">
-                {siteConfig.contactEmail}
-              </span>
             )
           }
-          <span class="font-mono text-[11px] text-on-surface-muted">
-            {siteConfig.contactEmailNote}
-          </span>
         </div>
 
-        <div class="border-t border-outline pt-4 flex flex-col gap-1.5">
-          <span class="text-label-sm uppercase text-ocean-deep">What Happens Next</span>
+        <div class="flex flex-col gap-1.5">
+          <h3 class="text-label-sm uppercase text-ocean-deep">Submission &amp; Privacy Disclosure</h3>
           <p class="text-body-sm text-on-surface-muted text-pretty">
-            {
-              siteConfig.isEmailConfigured
-                ? 'Messages sent through your email client are reviewed manually by founding leadership; there is no automated screening.'
-                : 'Because this static site does not collect form submissions or monitor a public inbox yet, preparing a draft here does not transmit data. Once a verified channel is confirmed, it will be announced in the Newsroom.'
-            }
+            This static website has no backend form processor and does not store or transmit form entries automatically. Sending an email to{' '}
+            {siteConfig.contactEmail && (
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                class="text-on-surface underline decoration-outline-strong underline-offset-4 hover:decoration-accent"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            )}{' '}
+            takes place directly through your own email client.
           </p>
         </div>
       </div>

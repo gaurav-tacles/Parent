@@ -1,0 +1,23 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className = '' } = Astro.props;
+const characters = Array.from(text);
+---
+
+<span class={`letter-roll ${className}`} aria-label={text}>
+  {
+    characters.map((char, index) => (
+      <span
+        aria-hidden="true"
+        class="letter-roll-char"
+        style={`--char-index: ${index};`}
+      >
+        {char === ' ' ? '\u00A0' : char}
+      </span>
+    ))
+  }
+</span>

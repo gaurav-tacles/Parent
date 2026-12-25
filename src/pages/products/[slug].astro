@@ -1,0 +1,154 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductBreadcrumb from '@/components/ProductBreadcrumb.astro';
+import MaturityHorizon from '@/components/MaturityHorizon.astro';
+import CaseStudySection from '@/components/CaseStudySection.astro';
+import RelatedInitiatives from '@/components/RelatedInitiatives.astro';
+import { getVentureBySlug, type VentureSlug } from '@/data/ventures';
+import { getCaseStudiesForProduct } from '@/data/caseStudies';
+import { siteConfig } from '@/config/site';
+
+export function getStaticPaths() {
+  const dynamicSlugs: VentureSlug[] = ['slycie', 'mycie', 'roamly', 'nearnest'];
+  return dynamicSlugs.map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params as { slug: VentureSlug };
+const venture = getVentureBySlug(slug);
+const relatedCaseStudies = getCaseStudiesForProduct(slug);
+---
+
+<BaseLayout
+  title={`${venture.name} — Products`}
+  description={`${venture.name} (${venture.category}) — ${venture.summary}`}
+  schemaBreadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Products', path: '/products' },
+    { name: venture.name, path: `/products/${slug}` },
+  ]}
+  schemaMainEntity={{
+    '@type': 'Thing',
+    name: venture.name,
+    description: venture.summary,
+  }}
+>
+  <ProductBreadcrumb productName={venture.name} />
+
+  <!-- Product Identity & Pre-Release Status Record -->
+  <section class="border-b border-outline bg-surface">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <span class="text-label-sm uppercase text-ocean-deep">
+          {venture.status} — {venture.category}
+        </span>
+
+        <h1 class="text-display-xl text-on-surface text-balance">{venture.name}</h1>
+
+        <p class="text-body-lg text-on-surface-muted text-pretty max-w-2xl">
+          {venture.summary}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="/join-us#contact"
+            class="btn-square-fill inline-flex items-center justify-center px-6 py-3 bg-primary text-on-primary rounded-sm font-label text-label-md border border-primary"
+          >
+            <span>Collaborate or Follow Updates</span>
+          </a>
+          <a
+            href="/products"
+            class="btn-square-fill btn-square-fill-light inline-flex items-center justify-center px-6 py-3 bg-surface-elevated text-on-surface rounded-sm font-label text-label-md border border-control-border"
+          >
+            <span>Back to All Products</span>
+          </a>
+        </div>
+      </div>
+
+      <aside
+        aria-label={`${venture.name} status record`}
+        class="lg:col-span-5 bg-surface-elevated border border-outline rounded-sm p-6 sm:p-8 flex flex-col gap-4"
+      >
+        <div class="flex items-center justify-between gap-4 pb-3 border-b border-outline">
+          <span class="text-label-sm uppercase text-accent-bronze">Initiative Record</span>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Category</dt>
+            <dd class="text-body-md font-semibold text-on-surface">{venture.category}</dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Current Stage</dt>
+            <dd class="text-body-md text-on-surface">{venture.stage}</dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Stewardship</dt>
+            <dd class="text-body-sm text-on-surface-muted">
+              {siteConfig.name} ({siteConfig.stageLabel})
+            </dd>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-label-sm uppercase text-on-surface-muted">Release Availability</dt>
+            <dd class="text-body-sm text-on-surface-muted">
+              Pre-release — not yet launched
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Established Scope & Focus Areas -->
+  <section class="border-b border-outline bg-surface-elevated">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <h2 class="text-headline-lg text-on-surface text-balance">
+          Overview &amp; current focus.
+        </h2>
+        <p class="text-body-sm text-on-surface-muted text-pretty">
+          {venture.problemStatement}
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <div class="flex flex-col gap-4">
+          {
+            venture.overview.map((paragraph) => (
+              <p class="text-body-md text-on-surface text-pretty max-w-prose">{paragraph}</p>
+            ))
+          }
+        </div>
+
+        <div class="border-t border-outline pt-6">
+          <span class="text-label-sm uppercase text-on-surface-muted block mb-3">
+            Established Focus Areas
+          </span>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {
+              venture.focusAreas.map((area) => (
+                <li class="pt-2 border-t border-outline text-body-sm text-on-surface">
+                  {area}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MaturityHorizon
+    productName={venture.name}
+    maturity={venture.maturity}
+    pendingDocumentation={venture.pendingDocumentation}
+  />
+
+  <CaseStudySection productName={venture.name} entries={relatedCaseStudies} />
+
+  <RelatedInitiatives currentSlug={slug} currentName={venture.name} />
+</BaseLayout>

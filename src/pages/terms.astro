@@ -5,48 +5,58 @@ import { siteConfig } from '@/config/site';
 ---
 
 <BaseLayout
-  title="Terms of Use"
-  description="Pre-incorporation terms and informational scope governing the PARENT website."
+  title="Terms & Conditions"
+  description="Pre-incorporation terms, conditions, and informational disclosures governing the ASCEDENCY website and its portfolio."
 >
   <PageIntro
-    eyebrow="Informational Notice"
-    title="Terms of Use."
-    description="Scope and limitations of the informational material presented under the temporary working identity PARENT."
+    title="Terms & Conditions."
+    description="Scope and limitations of the informational material published by ASCEDENCY prior to formal incorporation."
   />
 
   <section class="bg-surface-elevated">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10"
+    >
       <div class="lg:col-span-4 flex flex-col gap-2">
-        <span class="text-label-sm uppercase text-accent-bronze">Informational Scope</span>
         <h2 class="text-headline-md text-on-surface">Pre-incorporation disclosures.</h2>
       </div>
 
-      <div class="lg:col-span-8 flex flex-col gap-6 max-w-3xl">
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">Working Identity &amp; No Commercial Offer</h3>
+      <div class="lg:col-span-8 border-t border-outline max-w-3xl">
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Pre-Incorporation Status &amp; No Commercial Offer</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            {siteConfig.temporaryIdentityNotice} Content on this website is provided solely for general informational context regarding current pre-release initiatives and does not constitute a commercial offer, binding commitment, or legal representation of an incorporated entity.
+            {siteConfig.temporaryIdentityNotice} Content on this website is provided solely for general informational context regarding current initiatives and concepts, and does not constitute a commercial offer, binding commitment, or legal representation of an incorporated entity.
           </p>
         </div>
 
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">Pre-Release Initiatives</h3>
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Pre-Release Initiatives &amp; Concepts</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Scarous, DevLead Labs, DEBPTH, and RegexVault are active pre-incorporation initiatives. Descriptions of planned direction or future commercial launches remain subject to change during ongoing development.
+            Scarous AI, DevLead Labs, DEBPTH, RegexVault, Slycie, Mycie, Roamly, and NearNest remain pre-release initiatives or early concepts prior to commercial launch. Product descriptions, planned direction, and release timelines (including Scarous AI’s confirmed 4 January 2027 launch date) are subject to ongoing verification and refinement.
           </p>
         </div>
 
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
+        <div id="imagery-credits" class="scroll-mt-24 py-6 border-b border-outline flex flex-col gap-2.5">
           <h3 class="text-title-lg text-on-surface">Third-Party Imagery Attribution</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Planetary textures used for the homepage 3D Earth visualization are derived from public-domain NASA Visible Earth (Blue Marble Next Generation, Black Marble, MODIS Cloud Map) datasets as documented in the repository attribution notice.
+            Planetary textures used for the homepage 3D Earth visualization are derived from public-domain NASA Visible Earth (Blue Marble Next Generation, Black Marble, MODIS Cloud Map) datasets and SRTM relief maps as documented in the repository attribution notice (<code class="font-mono text-[0.9em] text-on-surface">ATTRIBUTION.md</code>).
           </p>
         </div>
 
-        <div class="bg-surface border border-outline rounded-sm p-7 flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">Jurisdiction &amp; Formal Terms Review</h3>
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Contact, Jurisdiction &amp; Formal Terms Review</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Governing law, permanent corporate entity references, and domain-specific service terms will be established and reviewed with legal counsel once incorporation and deployment details are confirmed.
+            Inquiries concerning these terms or published disclosures may be directed to{' '}
+            {siteConfig.contactEmail && (
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                class="text-on-surface underline decoration-outline-strong underline-offset-4 hover:decoration-accent"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            )}.
+            Governing law, corporate entity registration references, and domain-specific service terms will be established and reviewed with legal counsel once incorporation and deployment details are confirmed.
           </p>
         </div>
       </div>

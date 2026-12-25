@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/PageIntro.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout
+  title="Cookie Policy"
+  description="Accurate disclosure of cookie and local browser storage usage, optional technology status, and preference controls for the ASCEDENCY website."
+>
+  <PageIntro
+    title="Cookie Policy."
+    description="A direct account of what browser storage the ASCEDENCY website currently uses, what optional technologies remain inactive, and how to manage your preferences."
+  />
+
+  <section class="bg-surface-elevated">
+    <div
+      data-reveal
+      class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10"
+    >
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <h2 class="text-headline-md text-on-surface">Current storage footprint.</h2>
+        <p class="text-body-sm text-on-surface-muted text-pretty">
+          You can inspect or update your saved consent choice at any time using the button below or the Cookie Preferences link in the footer.
+        </p>
+        <button
+          type="button"
+          data-open-cookie-settings
+          class="btn-square-fill min-h-11 sm:min-h-0 px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-label-md w-fit cursor-pointer"
+        >
+          <span>Manage Cookie Preferences</span>
+        </button>
+      </div>
+
+      <div class="lg:col-span-8 border-t border-outline max-w-3xl">
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Essential Storage Only by Default</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            This pre-incorporation static website does not set advertising cookies, cross-site tracking identifiers, or third-party analytics cookies. When you respond to the consent notice, the site stores a single essential preference object under <code class="font-mono text-[0.9em] text-on-surface">localStorage</code> (<code class="font-mono text-[0.9em] text-on-surface">ascedency_cookie_consent_v1</code>) strictly to remember your decision across visits.
+          </p>
+        </div>
+
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Optional Analytics &amp; Measurement</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            Optional analytics, heatmaps, and marketing tags are <strong>not active</strong> on this website. Even if you choose &ldquo;Accept All,&rdquo; no hidden measurement scripts are loaded in this release. Consent state gating exists so that if optional measurement is ever evaluated after formal launch, nothing loads unless explicit prior consent has been recorded.
+          </p>
+        </div>
+
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Transient In-Browser Interactions</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            Controls such as FAQ topic filtering, Newsroom category filtering, and the Join Us draft composer operate strictly in transient browser memory and do not transmit data over the network.
+          </p>
+        </div>
+
+        <div class="py-6 border-b border-outline flex flex-col gap-2.5">
+          <h3 class="text-title-lg text-on-surface">Contact, Updates &amp; Legal Review</h3>
+          <p class="text-body-md text-on-surface-muted text-pretty">
+            {siteConfig.temporaryIdentityNotice} Questions regarding browser storage on this site can be sent to{' '}
+            {siteConfig.contactEmail && (
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                class="text-on-surface underline decoration-outline-strong underline-offset-4 hover:decoration-accent"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            )}.
+            If future services introduce additional browser storage categories or operational cookies, this policy and your consent prompt will be updated prior to activation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
