@@ -464,8 +464,12 @@ test('renderer initialization failure activates static fallback with working scr
   await expect(layer).toHaveAttribute('data-globe-engine', 'static-fallback');
   await expect(layer).toHaveAttribute('data-globe-state', 'hero');
   await expect(fallback).toBeVisible();
-  await expect.poll(() => fallback.locator('img').evaluate((el) => (el as HTMLImageElement).naturalWidth))
-    .toBeGreaterThan(0);
+  await expect.poll(() =>
+    fallback.locator('img').evaluate((el) => ({
+      w: (el as HTMLImageElement).naturalWidth,
+      h: (el as HTMLImageElement).naturalHeight,
+    }))
+  ).toEqual({ w: 520, h: 520 });
   await expect(page.locator('#earth-webgl-mount canvas')).toHaveCount(0);
   await expect(stage).not.toHaveAttribute('tabindex', /.*/);
   await expect(stage).not.toHaveAttribute('role', /.*/);
@@ -616,26 +620,25 @@ test('Earth skeleton hands off smoothly to textured WebGL stage', async ({ page 
   await expect(page.locator('#earth-skeleton')).toHaveCount(0);
 });
 
-test('cookie consent banner saves preferences, persists across reloads, and reopens from footer and policy page', async ({ page }) => {
+test('cookie storage notice saves essential acknowledgment, persists across reloads, and traps dialog focus without analytics toggles', async ({ page }) => {
   await page.goto('/');
   const banner = page.locator('#cookie-consent-banner');
   await expect(banner).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('ascedency_cookie_consent_v1'))).toBeNull();
 
-  await banner.getByRole('button', { name: 'Manage' }).click();
-  await expect(page.getByRole('dialog', { name: 'Cookie & Storage Preferences' })).toBeVisible();
+  await banner.getByRole('button', { name: 'Storage Details' }).click();
+  await expect(page.getByRole('dialog', { name: 'Browser Storage & Cookie Notice' })).toBeVisible();
+  await expect(banner.getByRole('checkbox')).toHaveCount(0);
+  await expect(banner).toContainText('Not Used');
 
-  const toggle = banner.getByRole('checkbox', { name: /Optional Analytics/i });
-  await toggle.check();
-  await banner.getByRole('button', { name: 'Save Preferences' }).click();
+  await banner.getByRole('button', { name: 'Acknowledge & Save' }).click();
   await expect(banner).toHaveCount(0);
 
   const savedRaw = await page.evaluate(() => localStorage.getItem('ascedency_cookie_consent_v1'));
   expect(savedRaw).toBeTruthy();
   const saved = JSON.parse(savedRaw!);
   expect(saved.version).toBe(1);
-  expect(saved.essential).toBe(true);
-  expect(saved.optionalAnalytics).toBe(true);
+  expect(saved.essentialOnly).toBe(true);
 
   await page.reload();
   await expect(banner).toHaveCount(0);
@@ -643,10 +646,10 @@ test('cookie consent banner saves preferences, persists across reloads, and reop
   // Revisit from footer button: verify Tab/Shift+Tab focus trap and Escape focus restoration
   const footerCookieTrigger = page.getByRole('button', { name: 'Cookie Preferences' });
   await footerCookieTrigger.click();
-  await expect(page.getByRole('dialog', { name: 'Cookie & Storage Preferences' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Browser Storage & Cookie Notice' })).toBeVisible();
 
   await page.keyboard.press('Shift+Tab');
-  await expect(banner.getByRole('button', { name: 'Close' })).toBeFocused();
+  await expect(banner.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(banner.getByRole('link', { name: 'Read Cookie Policy' })).toBeFocused();
 
@@ -654,21 +657,17 @@ test('cookie consent banner saves preferences, persists across reloads, and reop
   await expect(banner).toHaveCount(0);
   await expect(footerCookieTrigger).toBeFocused();
 
-  // Navigate to /cookie-policy, open via button, test Close focus restore, then Reject Optional
+  // Navigate to /cookie-policy, open via button, test Close focus restore
   await page.getByRole('navigation', { name: 'Legal and policy links' }).getByRole('link', { name: 'Cookie Policy' }).click();
   await expect(page).toHaveURL(/\/cookie-policy\/?$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Cookie Policy.' })).toBeVisible();
-  const policyTrigger = page.getByRole('button', { name: 'Manage Cookie Preferences' });
+  await expect(page.locator('main')).toContainText('No Analytics, Advertising, or Optional Cookies');
+  const policyTrigger = page.getByRole('button', { name: 'Review Storage Details' });
   await policyTrigger.click();
-  await banner.getByRole('button', { name: 'Close' }).click();
+  await expect(page.getByRole('dialog', { name: 'Browser Storage & Cookie Notice' })).toBeVisible();
+  await banner.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(banner).toHaveCount(0);
   await expect(policyTrigger).toBeFocused();
-
-  await policyTrigger.click();
-  await banner.getByRole('button', { name: 'Reject Optional' }).click();
-  await expect(banner).toHaveCount(0);
-  const updated = JSON.parse((await page.evaluate(() => localStorage.getItem('ascedency_cookie_consent_v1')))!);
-  expect(updated.optionalAnalytics).toBe(false);
 });
 
 test('all public routes have valid ASCEDENCY metadata, internal links, favicon, robots.txt, and responsive framing', async ({ page }) => {

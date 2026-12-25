@@ -58,7 +58,8 @@ export const siteConfig: SiteConfig = {
   isSiteUrlConfigured: Boolean(siteUrl),
   contactEmail: rawConfiguredEmail,
   isEmailConfigured,
-  contactStatusNotice: 'Official pre-incorporation inquiry and correspondence address.',
+  contactStatusNotice:
+    'Listed pre-incorporation correspondence address; active inbox monitoring cadence and response commitments remain pending founder confirmation.',
   founders: [
     {
       initials: 'PG',

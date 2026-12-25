@@ -91,13 +91,13 @@ export const NewsroomFeed: React.FC<NewsroomFeedProps> = ({
             <div className="lg:col-span-5 bg-footer-surface text-on-footer p-7 sm:p-10 flex flex-col justify-between gap-8 border-t lg:border-t-0 lg:border-l border-outline">
               <div className="flex flex-col gap-2">
                 <span className="text-label-sm uppercase text-accent">
-                  Confirmed Launch Schedule
+                  Announced Launch Schedule
                 </span>
                 <p className="font-display text-3xl sm:text-4xl font-bold text-on-footer">
                   4 January 2027
                 </p>
                 <p className="text-body-sm text-on-footer-muted text-pretty max-w-xs">
-                  Primary commercial launch track for Scarous AI under ASCEDENCY.
+                  Target commercial launch date for Scarous AI; pre-release readiness checks remain in progress.
                 </p>
               </div>
 
@@ -213,7 +213,7 @@ export const NewsroomFeed: React.FC<NewsroomFeedProps> = ({
 
         <div className="lg:col-span-7 flex flex-col gap-3">
           <p className="text-body-md text-on-surface-muted text-pretty max-w-prose">
-            ASCEDENCY has not issued historical third-party press releases or external financing announcements. Dispatches above reflect verified internal milestones—including Scarous AI’s confirmed 4 January 2027 launch date—and direct engineering perspectives.
+            ASCEDENCY has not issued historical third-party press releases or external financing announcements. Dispatches above reflect milestone announcements—including Scarous AI’s target 4 January 2027 launch date (with pre-release readiness checks still underway)—and direct engineering perspectives.
           </p>
           {contactEmail && (
             <p className="text-body-sm text-on-surface-muted text-pretty max-w-prose">

@@ -3,8 +3,7 @@ export const OPEN_COOKIE_SETTINGS_EVENT = 'ascedency:open-cookie-preferences';
 
 export interface CookieConsentState {
   version: 1;
-  essential: true;
-  optionalAnalytics: boolean;
+  essentialOnly: true;
   updatedAt: string;
 }
 
@@ -13,14 +12,21 @@ export function readConsentState(): CookieConsentState | null {
   try {
     const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<CookieConsentState>;
-    if (parsed.version !== 1 || typeof parsed.optionalAnalytics !== 'boolean') {
+    const parsed = JSON.parse(raw) as {
+      version?: unknown;
+      essentialOnly?: unknown;
+      essential?: unknown;
+      updatedAt?: unknown;
+    };
+    if (
+      parsed.version !== 1 ||
+      (parsed.essentialOnly !== true && parsed.essential !== true)
+    ) {
       return null;
     }
     return {
       version: 1,
-      essential: true,
-      optionalAnalytics: parsed.optionalAnalytics,
+      essentialOnly: true,
       updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : '',
     };
   } catch {
@@ -28,11 +34,10 @@ export function readConsentState(): CookieConsentState | null {
   }
 }
 
-export function writeConsentState(optionalAnalytics: boolean): CookieConsentState {
+export function writeConsentState(): CookieConsentState {
   const next: CookieConsentState = {
     version: 1,
-    essential: true,
-    optionalAnalytics,
+    essentialOnly: true,
     updatedAt: new Date().toISOString(),
   };
   if (typeof window !== 'undefined') {
@@ -43,8 +48,4 @@ export function writeConsentState(optionalAnalytics: boolean): CookieConsentStat
     }
   }
   return next;
-}
-
-export function hasOptionalAnalyticsConsent(): boolean {
-  return Boolean(readConsentState()?.optionalAnalytics);
 }

@@ -69,8 +69,8 @@ export const newsroomEntries: NewsEntry[] = [
       {
         heading: 'Pre-Release Engineering & Readiness Scope',
         paragraphs: [
-          'Work leading up to 4 January 2027 centers on core architectural integrity, predictable failure handling, privacy-first technical principles, and verifiable auditing scope.',
-          'ASCEDENCY publishes only confirmed capabilities rather than speculative marketing roadmaps. Technical specifications, interface previews, and release documentation will be published on the Scarous AI product page as each component is finalized.',
+          'Work leading up to the 4 January 2027 target launch date remains in active pre-release development centered on architectural integrity and predictable failure handling. Required launch-readiness checks—including finalized product capabilities, privacy-first technical documentation, auditing scope, and formal legal reviews—are still underway and not yet completed.',
+          'ASCEDENCY separates a scheduled target date from completed release readiness. Confirmed technical specifications, interface previews, and finalized launch documentation will be published on the Scarous AI product page only after verification and founder approval.',
         ],
       },
       {

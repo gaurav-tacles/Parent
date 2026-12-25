@@ -59,7 +59,7 @@ export const ventures: Venture[] = [
     status: 'Upcoming Launch — 4 January 2027',
     stage: 'Pre-Release, Active Development',
     category: 'Digital Infrastructure',
-    launchNote: 'Confirmed launch date: 4 January 2027',
+    launchNote: 'Announced launch target: 4 January 2027 (pre-release readiness in progress)',
     purpose:
       'To build resilient digital infrastructure and disciplined software architecture designed for multi-year operational reliability.',
     problemStatement:
@@ -68,7 +68,7 @@ export const ventures: Venture[] = [
       'ASCEDENCY’s upcoming first commercial launch, scheduled for 4 January 2027, focused on resilient digital systems, foundational infrastructure, and disciplined product architecture built for long-horizon reliability.',
     overview: [
       'Scarous AI investigates how core digital infrastructure can remain legible, durable, and dependable across changing technical environments. Rather than treating foundational architecture as an afterthought, it places structural soundness at the center of product design.',
-      'As ASCEDENCY’s first upcoming commercial launch with a confirmed launch date of 4 January 2027, Scarous AI sets the engineering discipline, operational standards, and product-quality benchmark that will guide subsequent initiatives across the organization.',
+      'As ASCEDENCY’s first planned commercial launch targeting 4 January 2027, Scarous AI is intended to set the engineering discipline, operational standards, and product-quality benchmark for subsequent initiatives while technical, privacy, and legal readiness checks remain in progress.',
     ],
     capabilities: [
       {
@@ -98,7 +98,7 @@ export const ventures: Venture[] = [
       inDevelopment:
         'Core product architecture, reliability standards, and foundational system design under pre-incorporation stewardship.',
       plannedDirection:
-        'Completing release readiness ahead of the 4 January 2027 launch date alongside finalized documentation, privacy, and auditing specifications.',
+        'Advancing pre-release engineering and launch-readiness checks ahead of the 4 January 2027 target launch date; technical specifications, privacy disclosures, auditing scope, and legal reviews are not yet finalized.',
       longTermHorizon:
         'Serving as a durable infrastructure cornerstone that informs technical standards across future ASCEDENCY ventures.',
     },

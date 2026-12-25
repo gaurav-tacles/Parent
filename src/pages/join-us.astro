@@ -93,16 +93,21 @@ const contributionAreas = [
 
         <div class="py-4 border-t border-b border-outline flex flex-col gap-2">
           <span class="text-label-sm uppercase text-on-surface-muted">
-            Official Contact Email
+            Pre-Incorporation Contact Email
           </span>
           {
             siteConfig.isEmailConfigured && siteConfig.contactEmail && (
-              <a
-                href={`mailto:${siteConfig.contactEmail}`}
-                class="font-label text-label-lg text-on-surface hover:text-ocean-deep transition-colors w-fit"
-              >
-                {siteConfig.contactEmail}
-              </a>
+              <>
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  class="font-label text-label-lg text-on-surface hover:text-ocean-deep transition-colors w-fit"
+                >
+                  {siteConfig.contactEmail}
+                </a>
+                <p class="text-body-sm text-on-surface-muted text-pretty">
+                  {siteConfig.contactStatusNotice}
+                </p>
+              </>
             )
           }
         </div>

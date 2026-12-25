@@ -13,13 +13,12 @@ export const CookieConsent: React.FC = () => {
   const [hydrated, setHydrated] = useState(false);
   const [savedState, setSavedState] = useState<CookieConsentState | null>(null);
   const [bannerVisible, setBannerVisible] = useState(false);
-  const [preferencesOpen, setPreferencesOpen] = useState(false);
-  const [optionalAnalytics, setOptionalAnalytics] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
   const dialogRef = useRef<HTMLElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
-  const manageButtonRef = useRef<HTMLButtonElement | null>(null);
+  const detailsButtonRef = useRef<HTMLButtonElement | null>(null);
   const dialogHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   const restoreTriggerFocus = useCallback(() => {
@@ -28,14 +27,14 @@ export const CookieConsent: React.FC = () => {
     window.requestAnimationFrame(() => {
       if (trigger && document.contains(trigger)) {
         trigger.focus();
-      } else if (manageButtonRef.current && document.contains(manageButtonRef.current)) {
-        manageButtonRef.current.focus();
+      } else if (detailsButtonRef.current && document.contains(detailsButtonRef.current)) {
+        detailsButtonRef.current.focus();
       }
     });
   }, []);
 
-  const closePreferences = useCallback(() => {
-    setPreferencesOpen(false);
+  const closeDetails = useCallback(() => {
+    setDetailsOpen(false);
     if (savedState) {
       setBannerVisible(false);
     }
@@ -45,24 +44,17 @@ export const CookieConsent: React.FC = () => {
   useEffect(() => {
     const existing = readConsentState();
     setSavedState(existing);
-    if (existing) {
-      setOptionalAnalytics(existing.optionalAnalytics);
-      setBannerVisible(false);
-    } else {
-      setBannerVisible(true);
-    }
+    setBannerVisible(!existing);
     setHydrated(true);
 
-    const openPreferences = (trigger?: HTMLElement | null) => {
+    const openDetails = (trigger?: HTMLElement | null) => {
       if (trigger) lastTriggerRef.current = trigger;
-      const current = readConsentState();
-      setOptionalAnalytics(current ? current.optionalAnalytics : false);
-      setPreferencesOpen(true);
+      setDetailsOpen(true);
       setBannerVisible(true);
     };
 
     const handleCustomOpen = () => {
-      openPreferences(
+      openDetails(
         document.activeElement instanceof HTMLElement ? document.activeElement : null
       );
     };
@@ -73,7 +65,7 @@ export const CookieConsent: React.FC = () => {
       const button = target.closest('[data-open-cookie-settings]');
       if (!button) return;
       event.preventDefault();
-      openPreferences(button instanceof HTMLElement ? button : null);
+      openDetails(button instanceof HTMLElement ? button : null);
     };
 
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleCustomOpen);
@@ -86,13 +78,13 @@ export const CookieConsent: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (preferencesOpen) {
+    if (detailsOpen) {
       dialogHeadingRef.current?.focus();
     }
-  }, [preferencesOpen]);
+  }, [detailsOpen]);
 
   useEffect(() => {
-    if (!preferencesOpen) return;
+    if (!detailsOpen) return;
 
     const getFocusableElements = (): HTMLElement[] => {
       const container = dialogRef.current;
@@ -105,7 +97,7 @@ export const CookieConsent: React.FC = () => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        closePreferences();
+        closeDetails();
         return;
       }
 
@@ -139,13 +131,12 @@ export const CookieConsent: React.FC = () => {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [preferencesOpen, closePreferences]);
+  }, [detailsOpen, closeDetails]);
 
-  const commitChoice = (enableOptional: boolean, label: string) => {
-    const next = writeConsentState(enableOptional);
+  const acknowledgeStorage = (label: string) => {
+    const next = writeConsentState();
     setSavedState(next);
-    setOptionalAnalytics(next.optionalAnalytics);
-    setPreferencesOpen(false);
+    setDetailsOpen(false);
     setBannerVisible(false);
     setAnnouncement(label);
     restoreTriggerFocus();
@@ -165,8 +156,8 @@ export const CookieConsent: React.FC = () => {
         <aside
           ref={dialogRef}
           id="cookie-consent-banner"
-          role={preferencesOpen ? 'dialog' : 'region'}
-          aria-modal={preferencesOpen ? true : undefined}
+          role={detailsOpen ? 'dialog' : 'region'}
+          aria-modal={detailsOpen ? true : undefined}
           aria-labelledby="cookie-consent-heading"
           className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-lg z-50 bg-surface-elevated border border-control-border rounded-sm p-5 sm:p-6 shadow-sm"
         >
@@ -178,10 +169,10 @@ export const CookieConsent: React.FC = () => {
                 tabIndex={-1}
                 className="text-title-md text-on-surface focus:outline-none"
               >
-                {preferencesOpen ? 'Cookie & Storage Preferences' : 'Privacy & Storage Notice'}
+                {detailsOpen ? 'Browser Storage & Cookie Notice' : 'Essential Browser Storage'}
               </h2>
               <p className="text-body-sm text-on-surface-muted text-pretty">
-                ASCEDENCY does not run advertising cookies or third-party tracking scripts. Choosing a preference saves only an essential setting locally in your browser.{' '}
+                ASCEDENCY does not run analytics, advertising cookies, or third-party measurement scripts. Acknowledging this notice stores only one essential local preference so this message is not repeated on every visit.{' '}
                 <a
                   href="/cookie-policy"
                   className="text-on-surface underline decoration-outline-strong underline-offset-4 hover:decoration-primary"
@@ -191,7 +182,7 @@ export const CookieConsent: React.FC = () => {
               </p>
             </div>
 
-            {preferencesOpen && (
+            {detailsOpen && (
               <div className="border-t border-b border-outline py-3.5 flex flex-col gap-3.5">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-0.5">
@@ -199,58 +190,49 @@ export const CookieConsent: React.FC = () => {
                       Essential Browser Storage
                     </span>
                     <span className="text-body-sm text-on-surface-muted">
-                      Stores only your saved consent preference locally so this banner remembers your choice.
+                      Saves your notice acknowledgment locally under{' '}
+                      <code className="font-mono text-[0.9em] text-on-surface">
+                        ascedency_cookie_consent_v1
+                      </code>{' '}
+                      strictly to remember dismissal.
                     </span>
                   </div>
                   <span className="text-label-sm uppercase text-ocean-deep shrink-0 pt-0.5">
-                    Always Active
+                    Active Only
                   </span>
                 </div>
 
-                <label className="flex items-start justify-between gap-4 cursor-pointer">
-                  <span className="flex flex-col gap-0.5">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col gap-0.5">
                     <span className="text-label-md text-on-surface">
-                      Optional Analytics
+                      Analytics &amp; Optional Tracking
                     </span>
                     <span className="text-body-sm text-on-surface-muted">
-                      Not active on this site. Saving this setting only records whether future optional measurement may initialize.
+                      Not implemented on this website. No analytics scripts, pixels, or third-party cookies are loaded.
                     </span>
+                  </div>
+                  <span className="text-label-sm uppercase text-on-surface-muted shrink-0 pt-0.5">
+                    Not Used
                   </span>
-                  <input
-                    type="checkbox"
-                    checked={optionalAnalytics}
-                    onChange={(e) => setOptionalAnalytics(e.target.checked)}
-                    className="mt-1 w-4 h-4 accent-primary shrink-0 cursor-pointer"
-                  />
-                </label>
+                </div>
               </div>
             )}
 
             <div className="flex flex-wrap items-center gap-2.5">
-              {preferencesOpen ? (
+              {detailsOpen ? (
                 <>
                   <button
                     type="button"
                     onClick={() =>
-                      commitChoice(
-                        optionalAnalytics,
-                        `Cookie preferences saved (${optionalAnalytics ? 'essential and future optional enabled' : 'essential only'}).`
-                      )
+                      acknowledgeStorage('Essential browser storage preference saved.')
                     }
                     className="btn-square-fill min-h-11 sm:min-h-0 px-4 py-2 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md"
                   >
-                    <span>Save Preferences</span>
+                    <span>Acknowledge &amp; Save</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => commitChoice(false, 'Optional cookies rejected. Essential storage only.')}
-                    className="min-h-11 sm:min-h-0 px-4 py-2 bg-surface text-on-surface border border-control-border rounded-sm font-label text-label-md hover:bg-surface-tinted transition-colors"
-                  >
-                    <span>Reject Optional</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={closePreferences}
+                    onClick={closeDetails}
                     className="min-h-11 sm:min-h-0 px-3 py-2 text-on-surface-muted hover:text-on-surface font-label text-label-md ml-auto"
                   >
                     Close
@@ -260,28 +242,23 @@ export const CookieConsent: React.FC = () => {
                 <>
                   <button
                     type="button"
-                    onClick={() => commitChoice(false, 'Essential storage accepted; optional cookies rejected.')}
+                    onClick={() =>
+                      acknowledgeStorage('Essential browser storage preference saved.')
+                    }
                     className="btn-square-fill min-h-11 sm:min-h-0 px-4 py-2 bg-primary text-on-primary border border-primary rounded-sm font-label text-label-md"
                   >
-                    <span>Accept Essential</span>
+                    <span>Understood</span>
                   </button>
                   <button
-                    type="button"
-                    onClick={() => commitChoice(true, 'Cookie preferences accepted.')}
-                    className="min-h-11 sm:min-h-0 px-4 py-2 bg-surface text-on-surface border border-control-border rounded-sm font-label text-label-md hover:bg-surface-tinted transition-colors"
-                  >
-                    <span>Accept All</span>
-                  </button>
-                  <button
-                    ref={manageButtonRef}
+                    ref={detailsButtonRef}
                     type="button"
                     onClick={(event) => {
                       lastTriggerRef.current = event.currentTarget;
-                      setPreferencesOpen(true);
+                      setDetailsOpen(true);
                     }}
                     className="min-h-11 sm:min-h-0 px-3 py-2 text-on-surface-muted hover:text-on-surface underline decoration-outline-strong underline-offset-4 font-label text-label-md"
                   >
-                    Manage
+                    Storage Details
                   </button>
                 </>
               )}

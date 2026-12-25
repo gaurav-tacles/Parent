@@ -6,11 +6,11 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout
   title="Cookie Policy"
-  description="Accurate disclosure of cookie and local browser storage usage, optional technology status, and preference controls for the ASCEDENCY website."
+  description="Accurate disclosure of browser storage usage, absence of analytics or tracking scripts, and storage notice controls for the ASCEDENCY website."
 >
   <PageIntro
     title="Cookie Policy."
-    description="A direct account of what browser storage the ASCEDENCY website currently uses, what optional technologies remain inactive, and how to manage your preferences."
+    description="A direct account of the essential browser storage currently used by ASCEDENCY and confirmation that no optional tracking scripts are active."
   />
 
   <section class="bg-surface-elevated">
@@ -21,29 +21,29 @@ import { siteConfig } from '@/config/site';
       <div class="lg:col-span-4 flex flex-col gap-4">
         <h2 class="text-headline-md text-on-surface">Current storage footprint.</h2>
         <p class="text-body-sm text-on-surface-muted text-pretty">
-          You can inspect or update your saved consent choice at any time using the button below or the Cookie Preferences link in the footer.
+          You can review this site&rsquo;s essential browser storage notice at any time using the button below or the Cookie Preferences link in the footer.
         </p>
         <button
           type="button"
           data-open-cookie-settings
           class="btn-square-fill min-h-11 sm:min-h-0 px-5 py-2.5 bg-primary text-on-primary rounded-sm font-label text-label-md w-fit cursor-pointer"
         >
-          <span>Manage Cookie Preferences</span>
+          <span>Review Storage Details</span>
         </button>
       </div>
 
       <div class="lg:col-span-8 border-t border-outline max-w-3xl">
         <div class="py-6 border-b border-outline flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">Essential Storage Only by Default</h3>
+          <h3 class="text-title-lg text-on-surface">Essential Local Storage Only</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            This pre-incorporation static website does not set advertising cookies, cross-site tracking identifiers, or third-party analytics cookies. When you respond to the consent notice, the site stores a single essential preference object under <code class="font-mono text-[0.9em] text-on-surface">localStorage</code> (<code class="font-mono text-[0.9em] text-on-surface">ascedency_cookie_consent_v1</code>) strictly to remember your decision across visits.
+            This pre-incorporation static website does not set advertising cookies, cross-site tracking identifiers, or third-party analytics cookies. When you acknowledge the storage notice, the site stores one essential object under <code class="font-mono text-[0.9em] text-on-surface">localStorage</code> (<code class="font-mono text-[0.9em] text-on-surface">ascedency_cookie_consent_v1</code>) strictly to remember your dismissal across visits.
           </p>
         </div>
 
         <div class="py-6 border-b border-outline flex flex-col gap-2.5">
-          <h3 class="text-title-lg text-on-surface">Optional Analytics &amp; Measurement</h3>
+          <h3 class="text-title-lg text-on-surface">No Analytics, Advertising, or Optional Cookies</h3>
           <p class="text-body-md text-on-surface-muted text-pretty">
-            Optional analytics, heatmaps, and marketing tags are <strong>not active</strong> on this website. Even if you choose &ldquo;Accept All,&rdquo; no hidden measurement scripts are loaded in this release. Consent state gating exists so that if optional measurement is ever evaluated after formal launch, nothing loads unless explicit prior consent has been recorded.
+            Optional analytics, behavioral measurement, heatmaps, and marketing tags are <strong>not implemented</strong> on this website. Because no optional tracking tools exist in this release, the storage notice does not collect analytics consent or present an optional-tracking toggle.
           </p>
         </div>
 
