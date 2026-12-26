@@ -762,6 +762,8 @@ test('all public routes have valid ASCEDENCY metadata, internal links, favicon, 
   const robots = await page.request.get('/robots.txt');
   expect(robots.status()).toBe(200);
   expect(await robots.text()).toContain('Disallow: /');
+  expect((await page.request.get('/sitemap.xml')).status()).toBe(404);
+  expect((await page.request.get('/google2cc5fb6258783823.html')).status()).toBe(200);
 
   for (const vp of [
     { width: 320, height: 640 },

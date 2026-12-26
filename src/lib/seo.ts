@@ -22,10 +22,14 @@ export interface PageSchemaOptions {
   extraNodes?: Record<string, unknown>[];
 }
 
+export function normalizePublicPath(path: string): string {
+  const trimmed = path.replace(/^\/+|\/+$/g, '');
+  return trimmed === '' ? '/' : `/${trimmed}/`;
+}
+
 function absoluteOrUndefined(path: string): string | undefined {
   if (!siteConfig.siteUrl) return undefined;
-  if (path === '/') return `${siteConfig.siteUrl}/`;
-  return `${siteConfig.siteUrl}${path.replace(/\/+$/, '')}`;
+  return `${siteConfig.siteUrl}${normalizePublicPath(path)}`;
 }
 
 export function buildPageStructuredData(options: PageSchemaOptions): string {

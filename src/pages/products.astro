@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageIntro from '@/components/PageIntro.astro';
 import { ventures, getProductHref } from '@/data/ventures';
 import { siteConfig } from '@/config/site';
+import { normalizePublicPath } from '@/lib/seo';
 
 const primaryLaunch = ventures.find((v) => v.priority === 'primary-launch');
 const foundationalVentures = ventures.filter((v) =>
@@ -26,7 +27,9 @@ const productInitiatives = ventures.filter((v) =>
       position: idx + 1,
       name: v.name,
       description: v.summary,
-      ...(siteConfig.siteUrl ? { url: `${siteConfig.siteUrl}${getProductHref(v.slug)}` } : {}),
+      ...(siteConfig.siteUrl
+        ? { url: `${siteConfig.siteUrl}${normalizePublicPath(getProductHref(v.slug))}` }
+        : {}),
     })),
   }}
 >

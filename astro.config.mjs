@@ -25,8 +25,23 @@ function normalizeEnvSiteUrl(raw) {
 const configuredSiteUrl = normalizeEnvSiteUrl(process.env.PUBLIC_SITE_URL);
 
 /**
+ * Escapes XML special characters inside sitemap elements.
+ * @param {string} value
+ * @returns {string}
+ */
+function escapeXml(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+/**
  * Emits sitemap.xml into dist/ ONLY when PUBLIC_SITE_URL is explicitly supplied,
  * preventing publication of unverified or fabricated canonical URLs.
+ * Emits trailing-slash directory URLs matching Astro's directory output and Cloudflare Pages 200 routes.
  * @param {string | undefined} siteUrl
  * @returns {import('astro').AstroIntegration}
  */
@@ -47,12 +62,16 @@ function conditionalSitemap(siteUrl) {
             pages
               .map((p) => p.pathname)
               .filter((pathname) => !excludedRoutes.has(pathname))
-              .map((pathname) => (pathname === '' ? '/' : `/${pathname.replace(/\/+$/, '')}`))
+              .map((pathname) => {
+                const trimmed = pathname.replace(/^\/+|\/+$/g, '');
+                return trimmed === '' ? '/' : `/${trimmed}/`;
+              })
           )
         ).sort();
 
         const urls = uniquePaths.map(
-          (cleanPath) => `  <url>\n    <loc>${siteUrl}${cleanPath}</loc>\n  </url>`
+          (cleanPath) =>
+            `  <url>\n    <loc>${escapeXml(`${siteUrl}${cleanPath}`)}</loc>\n  </url>`
         );
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;

@@ -6,6 +6,7 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { siteConfig } from '@/config/site';
 import {
   buildPageStructuredData,
+  normalizePublicPath,
   type BreadcrumbEntry,
   type SchemaWebPageType,
 } from '@/lib/seo';
@@ -39,7 +40,7 @@ const fullTitle =
     : `${title} — ${siteConfig.name}`;
 
 // Only emit canonical/og:url and allow search indexing when a verified PUBLIC_SITE_URL is configured
-const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
+const normalizedPath = normalizePublicPath(currentPath);
 const canonicalUrl = siteConfig.siteUrl ? `${siteConfig.siteUrl}${normalizedPath}` : null;
 const shouldIndex = !noIndex && siteConfig.isSiteUrlConfigured;
 
