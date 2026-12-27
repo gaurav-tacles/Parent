@@ -710,6 +710,8 @@ test('all public routes have valid ASCEDENCY metadata, internal links, favicon, 
         title: document.title,
         description: document.querySelector('meta[name="description"]')?.getAttribute('content') || '',
         robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') || '',
+        canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
+        ogUrl: document.querySelector('meta[property="og:url"]')?.getAttribute('content') || '',
         ogTitle: document.querySelector('meta[property="og:title"]')?.getAttribute('content') || '',
         ldJson: ldEl ? JSON.parse(ldEl.textContent || '{}') : null,
         bodyText: document.body.innerText,
@@ -721,8 +723,11 @@ test('all public routes have valid ASCEDENCY metadata, internal links, favicon, 
 
     expect(meta.title).toContain('ASCEDENCY');
     expect(meta.ogTitle).toBe(meta.title);
-    // Default unconfigured preview build (PUBLIC_SITE_URL unset) must prevent search indexing
-    expect(meta.robots).toBe('noindex, nofollow');
+    expect(meta.robots).toBe('index, follow');
+    const expectedCanonical =
+      r === '/' ? 'https://ascedency.pages.dev/' : `https://ascedency.pages.dev${r}/`;
+    expect(meta.canonical).toBe(expectedCanonical);
+    expect(meta.ogUrl).toBe(expectedCanonical);
     expect(meta.description.length).toBeGreaterThanOrEqual(50);
     expect(titles.has(meta.title)).toBe(false);
     expect(descriptions.has(meta.description)).toBe(false);
@@ -761,9 +766,26 @@ test('all public routes have valid ASCEDENCY metadata, internal links, favicon, 
   expect((await page.request.get('/favicon.ico')).status()).toBe(200);
   const robots = await page.request.get('/robots.txt');
   expect(robots.status()).toBe(200);
-  expect(await robots.text()).toContain('Disallow: /');
-  expect((await page.request.get('/sitemap.xml')).status()).toBe(404);
+  const robotsText = await robots.text();
+  expect(robotsText).toContain('User-agent: *');
+  expect(robotsText).toContain('Allow: /');
+  expect(robotsText).toContain('Sitemap: https://ascedency.pages.dev/sitemap-index.xml');
+  expect(robotsText).not.toContain('Disallow: /');
+
+  const sitemapIndex = await page.request.get('/sitemap-index.xml');
+  expect(sitemapIndex.status()).toBe(200);
+  expect(await sitemapIndex.text()).toContain('https://ascedency.pages.dev/sitemap-0.xml');
+
+  const sitemap0 = await page.request.get('/sitemap-0.xml');
+  expect(sitemap0.status()).toBe(200);
+  const sitemap0Xml = await sitemap0.text();
+  expect(sitemap0Xml).toContain('https://ascedency.pages.dev/');
+  expect(sitemap0Xml).toContain('https://ascedency.pages.dev/about/');
+  expect(sitemap0Xml).not.toContain('/404');
+  expect(sitemap0Xml).not.toContain('/accessibility');
+
   expect((await page.request.get('/google2cc5fb6258783823.html')).status()).toBe(200);
+  expect((await page.request.get('/google74082bc2e782eb13.html')).status()).toBe(200);
 
   for (const vp of [
     { width: 320, height: 640 },

@@ -39,10 +39,10 @@ const fullTitle =
     ? `${siteConfig.name} — ${siteConfig.tagline}`
     : `${title} — ${siteConfig.name}`;
 
-// Only emit canonical/og:url and allow search indexing when a verified PUBLIC_SITE_URL is configured
-const normalizedPath = normalizePublicPath(currentPath);
-const canonicalUrl = siteConfig.siteUrl ? `${siteConfig.siteUrl}${normalizedPath}` : null;
-const shouldIndex = !noIndex && siteConfig.isSiteUrlConfigured;
+const normalizedPath = normalizePublicPath(Astro.url.pathname);
+const resolvedSite = Astro.site ?? siteConfig.siteUrl;
+const canonicalUrl = resolvedSite ? new URL(normalizedPath, resolvedSite).toString() : null;
+const shouldIndex = !noIndex;
 
 const structuredData = noIndex
   ? null
