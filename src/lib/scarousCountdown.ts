@@ -10,8 +10,8 @@ export interface ScarousCountdownState {
   headlineDate: string;
 }
 
-export const SCAROUS_LAUNCH_DATE_LABEL = '4 January 2027';
-export const SCAROUS_TARGET_IST_ISO = '2027-01-04T00:00:00+05:30';
+export const SCAROUS_LAUNCH_DATE_LABEL = '11 January 2027';
+export const SCAROUS_TARGET_IST_ISO = '2027-01-11T00:00:00+05:30';
 export const SCAROUS_TARGET_UTC_MS = Date.parse(SCAROUS_TARGET_IST_ISO);
 
 const istDateFormatter = new Intl.DateTimeFormat('en-US', {
@@ -33,14 +33,14 @@ export function getIstCalendarDate(nowMs: number = Date.now()): string {
 }
 
 /**
- * Computes countdown state relative to the beginning of 4 January 2027 in `Asia/Kolkata`.
+ * Computes countdown state relative to the beginning of 11 January 2027 in `Asia/Kolkata`.
  * Handles pre-launch countdown, launch-day transition, and post-date neutral status without negative values.
  */
 export function getScarousCountdownState(
   nowMs: number = Date.now()
 ): ScarousCountdownState {
   const istDate = getIstCalendarDate(nowMs);
-  const targetDate = '2027-01-04';
+  const targetDate = '2027-01-11';
 
   if (istDate < targetDate) {
     const remainingMs = Math.max(0, SCAROUS_TARGET_UTC_MS - nowMs);

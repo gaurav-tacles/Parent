@@ -690,7 +690,7 @@ test('all public routes have valid ASCEDENCY metadata, internal links, favicon, 
     '/products/mycie',
     '/products/roamly',
     '/products/nearnest',
-    '/newsroom/scarous-ai-launch-4-january-2027',
+    '/newsroom/scarous-ai-launch-11-january-2027',
     '/newsroom/why-ascedency-starts-in-software',
     '/newsroom/engineering-discipline-devlead-and-regexvault',
     '/newsroom/calm-information-architecture-in-debpth',
@@ -723,11 +723,10 @@ test('all public routes have valid ASCEDENCY metadata, internal links, favicon, 
 
     expect(meta.title).toContain('ASCEDENCY');
     expect(meta.ogTitle).toBe(meta.title);
-    expect(meta.robots).toBe('index, follow');
-    const expectedCanonical =
-      r === '/' ? 'https://ascedency.pages.dev/' : `https://ascedency.pages.dev${r}/`;
-    expect(meta.canonical).toBe(expectedCanonical);
-    expect(meta.ogUrl).toBe(expectedCanonical);
+    // Default unconfigured preview build (PUBLIC_SITE_URL unset) must prevent search indexing
+    expect(meta.robots).toBe('noindex, nofollow');
+    expect(meta.canonical).toBe('');
+    expect(meta.ogUrl).toBe('');
     expect(meta.description.length).toBeGreaterThanOrEqual(50);
     expect(titles.has(meta.title)).toBe(false);
     expect(descriptions.has(meta.description)).toBe(false);
@@ -766,24 +765,9 @@ test('all public routes have valid ASCEDENCY metadata, internal links, favicon, 
   expect((await page.request.get('/favicon.ico')).status()).toBe(200);
   const robots = await page.request.get('/robots.txt');
   expect(robots.status()).toBe(200);
-  const robotsText = await robots.text();
-  expect(robotsText).toContain('User-agent: *');
-  expect(robotsText).toContain('Allow: /');
-  expect(robotsText).toContain('Sitemap: https://ascedency.pages.dev/sitemap-index.xml');
-  expect(robotsText).not.toContain('Disallow: /');
-
-  const sitemapIndex = await page.request.get('/sitemap-index.xml');
-  expect(sitemapIndex.status()).toBe(200);
-  expect(await sitemapIndex.text()).toContain('https://ascedency.pages.dev/sitemap-0.xml');
-
-  const sitemap0 = await page.request.get('/sitemap-0.xml');
-  expect(sitemap0.status()).toBe(200);
-  const sitemap0Xml = await sitemap0.text();
-  expect(sitemap0Xml).toContain('https://ascedency.pages.dev/');
-  expect(sitemap0Xml).toContain('https://ascedency.pages.dev/about/');
-  expect(sitemap0Xml).not.toContain('/404');
-  expect(sitemap0Xml).not.toContain('/accessibility');
-
+  expect(await robots.text()).toContain('Disallow: /');
+  expect((await page.request.get('/sitemap.xml')).status()).toBe(404);
+  expect((await page.request.get('/sitemap-index.xml')).status()).toBe(404);
   expect((await page.request.get('/google2cc5fb6258783823.html')).status()).toBe(200);
   expect((await page.request.get('/google74082bc2e782eb13.html')).status()).toBe(200);
 
@@ -893,20 +877,20 @@ test('ASCEDENCY wordmark rolls automatically right-to-left without layout shift 
 });
 
 test('Scarous AI upcoming launch countdown handles before, boundary, launch day, and post-date in Asia/Kolkata', async ({ page }) => {
-  // 1. Before 4 January 2027 (25 Dec 2026 12:00:00 IST -> 9d 12h 0m 0s remaining)
-  await page.clock.install({ time: new Date('2026-12-25T11:59:50+05:30') });
-  await page.clock.pauseAt(new Date('2026-12-25T12:00:00+05:30'));
+  // 1. Before 11 January 2027 (2 Jan 2027 12:00:00 IST -> 8d 12h 0m 0s remaining)
+  await page.clock.install({ time: new Date('2027-01-02T11:59:50+05:30') });
+  await page.clock.pauseAt(new Date('2027-01-02T12:00:00+05:30'));
   await page.goto('/');
   const heroLaunch = page.locator('#scarous-launch');
   await expect(heroLaunch).toBeVisible();
   await expect(heroLaunch).toContainText('Scarous AI');
-  await expect(heroLaunch).toContainText('4 January 2027');
+  await expect(heroLaunch).toContainText('11 January 2027');
   await expect(heroLaunch).toContainText('readiness checks remain in progress');
   await expect(heroLaunch.getByRole('link', { name: 'Explore Scarous AI' })).toHaveAttribute('href', '/products/scarous');
 
   const timer = heroLaunch.locator('[data-scarous-countdown]');
   await expect(timer).toHaveAttribute('data-countdown-mode', 'countdown');
-  await expect(timer.locator('[data-countdown-unit="days"]')).toHaveText('09');
+  await expect(timer.locator('[data-countdown-unit="days"]')).toHaveText('08');
   await expect(timer.locator('[data-countdown-unit="hours"]')).toHaveText('12');
   await expect(timer.locator('[data-countdown-unit="minutes"]')).toHaveText('00');
   await expect(timer.locator('[data-countdown-unit="seconds"]')).toHaveText('00');
@@ -916,8 +900,8 @@ test('Scarous AI upcoming launch countdown handles before, boundary, launch day,
   await expect(timer.locator('[data-countdown-unit="minutes"]')).toHaveText('59');
   await expect(timer.locator('[data-countdown-unit="seconds"]')).toHaveText('59');
 
-  // 2. Date boundary in Asia/Kolkata (3 Jan 2027 23:59:58 IST -> 2 seconds before midnight IST)
-  await page.clock.pauseAt(new Date('2027-01-03T23:59:58+05:30'));
+  // 2. Date boundary in Asia/Kolkata (10 Jan 2027 23:59:58 IST -> 2 seconds before midnight IST)
+  await page.clock.pauseAt(new Date('2027-01-10T23:59:58+05:30'));
   await page.goto('/products/scarous');
   const productTimer = page.locator('[data-scarous-countdown]');
   await expect(productTimer).toHaveAttribute('data-countdown-mode', 'countdown');
@@ -928,22 +912,22 @@ test('Scarous AI upcoming launch countdown handles before, boundary, launch day,
 
   await page.clock.runFor(2000);
   await expect(productTimer).toHaveAttribute('data-countdown-mode', 'launch-day');
-  await expect(productTimer).toContainText('Launch day: 4 January 2027');
+  await expect(productTimer).toContainText('Launch day: 11 January 2027');
 
-  // 3. On 4 January 2027 late afternoon IST (does not claim launched automatically)
-  await page.clock.pauseAt(new Date('2027-01-04T15:30:00+05:30'));
+  // 3. On 11 January 2027 late afternoon IST (does not claim launched automatically)
+  await page.clock.pauseAt(new Date('2027-01-11T15:30:00+05:30'));
   await page.goto('/');
   const launchDayTimer = page.locator('#scarous-launch [data-scarous-countdown]');
   await expect(launchDayTimer).toHaveAttribute('data-countdown-mode', 'launch-day');
-  await expect(launchDayTimer).toContainText('Launch day: 4 January 2027');
+  await expect(launchDayTimer).toContainText('Launch day: 11 January 2027');
   await expect(launchDayTimer).not.toContainText('-');
 
-  // 4. After 4 January 2027 IST (no negative countdown, neutral status notice)
-  await page.clock.pauseAt(new Date('2027-01-05T00:00:01+05:30'));
+  // 4. After 11 January 2027 IST (no negative countdown, neutral status notice)
+  await page.clock.pauseAt(new Date('2027-01-12T00:00:01+05:30'));
   await page.goto('/');
   const postTimer = page.locator('#scarous-launch [data-scarous-countdown]');
   await expect(postTimer).toHaveAttribute('data-countdown-mode', 'post-date');
-  await expect(postTimer).toContainText('Announced launch date passed (4 January 2027)');
+  await expect(postTimer).toContainText('Announced launch date passed (11 January 2027)');
   await expect(postTimer.locator('[data-countdown-unit]')).toHaveCount(0);
 });
 
@@ -989,13 +973,13 @@ test('Newsroom features Scarous AI dispatch, populates all editorial categories,
     const visibleArticles = latestUpdates.locator('article');
     expect(await visibleArticles.count()).toBeGreaterThan(0);
     // Featured article must never duplicate inside Latest Updates even when filtering Product Development
-    await expect(latestUpdates.locator('#scarous-ai-launch-4-january-2027')).toHaveCount(0);
+    await expect(latestUpdates.locator('#scarous-ai-launch-11-january-2027')).toHaveCount(0);
   }
 
   await page.getByRole('link', { name: 'Read Full Dispatch' }).click();
-  await expect(page).toHaveURL(/\/newsroom\/scarous-ai-launch-4-january-2027\/?$/);
+  await expect(page).toHaveURL(/\/newsroom\/scarous-ai-launch-11-january-2027\/?$/);
   await expect(page.getByRole('heading', { level: 1, name: /Scarous AI Targeted for Commercial Launch/ })).toBeVisible();
-  await expect(page.locator('main')).toContainText('4 January 2027');
+  await expect(page.locator('main')).toContainText('11 January 2027');
   await expect(page.locator('main')).toContainText('not yet completed');
   const articleSchema = await page.evaluate(() =>
     JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph']

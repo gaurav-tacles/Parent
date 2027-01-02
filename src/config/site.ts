@@ -40,16 +40,13 @@ function normalizeSiteUrl(rawUrl: string | undefined): string | null {
 }
 
 const DEFAULT_CONTACT_EMAIL = 'ascedency.in@gmail.com';
-const DEFAULT_SITE_URL = 'https://ascedency.pages.dev';
 const explicitContactEmail =
   (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || '';
 const isEmailConfigured = explicitContactEmail.length > 0;
 const resolvedContactEmail = isEmailConfigured
   ? explicitContactEmail
   : DEFAULT_CONTACT_EMAIL;
-const siteUrl =
-  normalizeSiteUrl(import.meta.env.PUBLIC_SITE_URL as string | undefined) ??
-  DEFAULT_SITE_URL;
+const siteUrl = normalizeSiteUrl(import.meta.env.PUBLIC_SITE_URL as string | undefined);
 
 export const siteConfig: SiteConfig = {
   name: 'ASCEDENCY',
@@ -60,7 +57,7 @@ export const siteConfig: SiteConfig = {
   description:
     'ASCEDENCY is a pre-incorporation parent organization founded by Patel Gaurav and co-founded by Rana Jayraj, beginning in software and foundational technology while building toward long-term initiatives across additional industries.',
   siteUrl,
-  isSiteUrlConfigured: true,
+  isSiteUrlConfigured: Boolean(siteUrl),
   contactEmail: resolvedContactEmail,
   isEmailConfigured,
   contactStatusNotice:

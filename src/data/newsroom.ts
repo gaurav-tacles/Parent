@@ -48,16 +48,16 @@ export const publishedPressReleasesCount = 0;
  */
 export const newsroomEntries: NewsEntry[] = [
   {
-    id: 'scarous-ai-launch-4-january-2027',
-    slug: 'scarous-ai-launch-4-january-2027',
+    id: 'scarous-ai-launch-11-january-2027',
+    slug: 'scarous-ai-launch-11-january-2027',
     featured: true,
     kind: 'Upcoming Launch Dispatch',
     category: 'Product Development',
-    dateOrStatus: 'Target Launch Date: 4 January 2027',
+    dateOrStatus: 'Target Launch Date: 11 January 2027',
     readingTime: '3 min read',
-    title: 'Scarous AI Targeted for Commercial Launch on 4 January 2027',
+    title: 'Scarous AI Targeted for Commercial Launch on 11 January 2027',
     summary:
-      'Scarous AI is designated as ASCEDENCY’s planned first commercial release targeting 4 January 2027, while pre-release engineering, privacy, auditing, and legal readiness sign-offs remain in progress.',
+      'Scarous AI is designated as ASCEDENCY’s planned first commercial release targeting 11 January 2027, while pre-release engineering, privacy, auditing, and legal readiness sign-offs remain in progress.',
     sections: [
       {
         heading: 'Why Scarous AI Leads the Portfolio',
@@ -69,14 +69,14 @@ export const newsroomEntries: NewsEntry[] = [
       {
         heading: 'Pre-Release Engineering & Readiness Scope',
         paragraphs: [
-          'Work leading up to the 4 January 2027 target launch date remains in active pre-release development centered on architectural integrity and predictable failure handling. Required launch-readiness checks—including finalized product capabilities, privacy-first technical documentation, auditing scope, and formal legal reviews—are still underway and not yet completed.',
+          'Work leading up to the 11 January 2027 target launch date remains in active pre-release development centered on architectural integrity and predictable failure handling. Required launch-readiness checks—including finalized product capabilities, privacy-first technical documentation, auditing scope, and formal legal reviews—are still underway and not yet completed.',
           'ASCEDENCY separates a scheduled target date from completed release readiness. Confirmed technical specifications, interface previews, and finalized launch documentation will be published on the Scarous AI product page only after verification and founder approval.',
         ],
       },
       {
         heading: 'Countdown Calibration & Release Timing',
         paragraphs: [
-          'The announced target launch date is 4 January 2027. Public date-based countdown displays calibrate to the beginning of 4 January 2027 in India Standard Time (Asia/Kolkata) because a specific release hour has not yet been announced.',
+          'The announced target launch date is 11 January 2027. Public date-based countdown displays calibrate to the beginning of 11 January 2027 in India Standard Time (Asia/Kolkata) because a specific release hour has not yet been announced.',
           'Updates on launch availability and direct access links will appear both on the Scarous AI product page and inside this Newsroom.',
         ],
       },
@@ -201,7 +201,7 @@ export const newsroomEntries: NewsEntry[] = [
       {
         heading: 'Stage Integrity Across Eight Initiatives',
         paragraphs: [
-          'Scarous AI carries an announced target launch date of 4 January 2027 (with pre-release engineering, privacy, auditing, and legal sign-offs still underway) and receives primary engineering focus. DevLead Labs, DEBPTH, and RegexVault progress as active engineering, research, and utility initiatives.',
+          'Scarous AI carries an announced target launch date of 11 January 2027 (with pre-release engineering, privacy, auditing, and legal sign-offs still underway) and receives primary engineering focus. DevLead Labs, DEBPTH, and RegexVault progress as active engineering, research, and utility initiatives.',
           'Broader product explorations—Slycie (browser extension awaiting final public scope confirmation), Mycie (prompt enhancement extension concept), Roamly (trip-planning web application concept), and NearNest (local community borrowing concept)—are explicitly identified as early concepts or scoping tracks rather than launched products.',
         ],
       },

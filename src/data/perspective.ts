@@ -56,5 +56,5 @@ export const philosophyPillars: PhilosophyPillar[] = [
 export const heroHighlights = [
   { label: 'Organization Stage', value: 'Pre-Incorporation' },
   { label: 'Primary Discipline', value: 'Software & Infrastructure' },
-  { label: 'Upcoming Launch', value: 'Scarous AI — 4 Jan 2027' },
+  { label: 'Upcoming Launch', value: 'Scarous AI — 11 Jan 2027' },
 ];
